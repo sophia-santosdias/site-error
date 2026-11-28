@@ -1606,14 +1606,13 @@
     });
   }
 
-  // ::: instagram ig01   (+ :comentarios para ativar comentários dos leitores)
+  // ::: instagram ig01   (comentários sempre ativos; compartilhados com a aba Instagram)
   function renderIgBlock(title, inner, igData) {
     var id = (title || "").trim().split(/\s+/)[0].toLowerCase();
     var post = igData && igData.byId ? igData.byId[id] : null;
     if (!post) return null;
-    var comments = inner.some(function (l) { return /^:(?:respostas|comentarios|comentar)$/i.test(l.trim()); });
     var wrap = el("div", { "class": "ig-wrapper" });
-    wrap.appendChild(buildIgPost(post, igData.perfil, { comments: comments }));
+    wrap.appendChild(buildIgPost(post, igData.perfil, { comments: true }));
     return wrap;
   }
 

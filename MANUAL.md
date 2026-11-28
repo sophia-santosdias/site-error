@@ -173,10 +173,9 @@ Os posts ficam no arquivo [`instagram.json`](instagram.json) e aparecem na aba *
 #### Post dentro do capítulo:
 ```text
 ::: instagram ig01
-:comentarios
 :::
 ```
-`:comentarios` é opcional e ativa os comentários dos leitores no post.
+Os comentários e as curtidas são **os mesmos** da aba Instagram: o que o leitor comentar no capítulo aparece no post da aba, e vice-versa (os dois usam o `id` do post). Não precisa de nenhuma opção extra.
 
 #### Stories (só aparecem no capítulo, não na aba):
 ```text
