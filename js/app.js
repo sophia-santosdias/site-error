@@ -1057,7 +1057,7 @@
   }
 
   // ---------- reações por capítulo ----------
-  var REACTIONS = ["💔", "😭", "👀", "🔥", "🥺"];
+  var REACTIONS = ["\u2764\uFE0F", "😭", "👀", "🔥", "🥺"];
 
   function reactionsEnabled() { return commentsEnabled(); }
 
