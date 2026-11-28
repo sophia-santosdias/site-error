@@ -44,9 +44,14 @@ create policy "enviar comentarios"
 create table if not exists public.reactions (
   id         bigint generated always as identity primary key,
   chapter_id text        not null check (chapter_id ~ '^[A-Za-z0-9_-]{1,20}$'),
-  emoji      text        not null check (emoji in ('💔','😭','👀','🔥','🥺')),
+  emoji      text        not null check (emoji in ('💔','😭','👀','🔥','🥺','❤️')),
   created_at timestamptz not null default now()
 );
+
+-- Se a tabela já existia, libere o ❤️ (curtidas dos posts do Instagram, chapter_id = 'ig-<id>'):
+-- alter table public.reactions drop constraint if exists reactions_emoji_check;
+-- alter table public.reactions add constraint reactions_emoji_check
+--   check (emoji in ('💔','😭','👀','🔥','🥺','❤️'));
 
 create index if not exists reactions_chapter_idx on public.reactions (chapter_id, emoji);
 

@@ -112,6 +112,21 @@ Se o grupo mudou de nome ou de foto naquele momento da história, você pode pas
 - **`> Mensagem | hora`** (ou `> Você: Mensagem | hora`) — Mensagem **enviada** (verde à direita com duplo check azul).
 - **`<Nome> Mensagem | hora`** — Mensagem **recebida** (branca à esquerda com avatar e nome colorido automático).
 - **`<Nome :foto caminho.jpg :cor #b842bd> Mensagem | hora`** — Customiza foto ou cor do remetente manualmente caso necessário.
+- **`<Nome> [sticker img/stickers/x.webp] | hora`** e **`> [sticker img/stickers/x.webp] | hora`** — Envia uma **figurinha** (veja abaixo).
+
+#### Stickers (figurinhas) nas mensagens:
+Coloque a imagem na pasta `img/stickers/` (de preferência `.webp` ou `.png` com fundo transparente) e envie na mensagem com `[sticker caminho]`, sozinho na linha:
+
+```text
+::: grupo manezinhas
+<Mãe> Bom dia! | 08:00
+<Irmã> [sticker img/stickers/gato-feliz.webp] | 08:01
+> [sticker img/stickers/joinha.webp] | 08:02
+:::
+```
+> Funciona em `::: grupo` e em `::: whatsapp`. O sticker aparece sem balão, com o horário embaixo. Nas mensagens do `personagens.json` use `"sticker": "img/stickers/x.webp"`.
+
+
 
 ---
 
@@ -128,6 +143,56 @@ Simula chats diretos e compactos:
 < Grossa | 14:33
 :::
 ```
+
+---
+
+### 1.3.1. Instagram da Eduarda: post e stories
+
+Os posts ficam no arquivo [`instagram.json`](instagram.json) e aparecem na aba **Instagram** (perfil no topo e grade de 3 colunas; clicar abre o post com curtir e comentar).
+
+```json
+{
+  "perfil": { "usuario": "dudafragoso", "nome": "Eduarda Fragoso", "foto": "img/...", "bio": "linha 1\nlinha 2", "seguidores": "10,1 mil", "seguindo": "1.509" },
+  "posts": [
+    {
+      "id": "ig01",
+      "imagens": ["img/instagram/ig01.jpg", "img/instagram/ig01-b.jpg"],
+      "legenda": "Texto com #hashtag e @mencao",
+      "data": "12 de março",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 482
+    }
+  ]
+}
+```
+- **`id`**: curto (até 17 letras, números, `-` ou `_`). É a chave dos comentários e curtidas no Supabase, então **não mude depois de publicado**.
+- **`imagens`**: uma ou mais fotos (várias viram carrossel). Guarde em `img/instagram/`.
+- **`curtidas_base`**: curtidas "de fachada"; as curtidas reais dos leitores são somadas a esse número.
+- Os posts aparecem na ordem do arquivo (o primeiro é o mais recente).
+
+#### Post dentro do capítulo:
+```text
+::: instagram ig01
+:comentarios
+:::
+```
+`:comentarios` é opcional e ativa os comentários dos leitores no post.
+
+#### Stories (só aparecem no capítulo, não na aba):
+```text
+::: story dudafragoso
+:imagem img/instagram/stories/s1.jpg
+:texto Chegando na festa
+:hora 2h
+:slide
+:imagem img/instagram/stories/s2.jpg
+:hora 1h
+:::
+```
+- `:slide` separa os slides; o leitor toca nos lados para voltar ou avançar.
+- `:foto caminho` troca o avatar (por padrão usa a foto do perfil, se o usuário for o mesmo do `instagram.json`).
+
+> Para liberar as curtidas (❤️) no Supabase, rode o `alter` comentado em [`supabase/setup.sql`](supabase/setup.sql), na seção de reações.
 
 ---
 

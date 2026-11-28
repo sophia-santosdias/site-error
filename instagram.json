@@ -1,0 +1,20 @@
+{
+  "perfil": {
+    "usuario": "dudafragoso",
+    "nome": "Eduarda Fragoso",
+    "foto": "img/personagens/apresentacao/eduarda-fragoso-2.jpeg",
+    "bio": "Fotógrafa 📷\nRio de Janeiro",
+    "seguidores": "10,1 mil",
+    "seguindo": "1.509"
+  },
+  "posts": [
+    {
+      "id": "ig01",
+      "imagens": ["img/instagram/ig01.jpg"],
+      "legenda": "Exemplo de post. Troque a imagem, a legenda e a data. #fotografia",
+      "data": "12 de março",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 482
+    }
+  ]
+}

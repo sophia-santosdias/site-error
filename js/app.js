@@ -89,13 +89,33 @@
     chat.appendChild(body);
     return chat;
   }
+  // Aceita só caminhos relativos do site ou URLs https (bloqueia javascript:, data:, etc.)
+  function safeImgSrc(u) {
+    u = (u || "").trim();
+    if (!u) return "";
+    if (/^https:\/\//i.test(u)) return u;
+    if (/^[a-z][a-z0-9+.\-]*:/i.test(u) || u.indexOf("//") === 0) return "";
+    return u;
+  }
+
+  // "[sticker img/stickers/gato.webp]" -> "img/stickers/gato.webp" (ou "" se não for sticker)
+  function stickerSrc(text) {
+    var m = (text || "").trim().match(/^\[sticker\s+([^\]\s]+)\]$/i);
+    return m ? safeImgSrc(m[1]) : "";
+  }
+
   function waBubble(dir, sender, raw) {
     var t = splitTime(raw);
-    var b = el("div", { "class": "wa-msg " + dir });
+    var st = stickerSrc(t.text);
+    var b = el("div", { "class": "wa-msg " + dir + (st ? " wa-msg-sticker" : "") });
     if (sender) b.appendChild(el("span", { "class": "wa-sender" }, sender));
-    var p = el("span", { "class": "wa-text" });
-    inline(p, t.text);
-    b.appendChild(p);
+    if (st) {
+      b.appendChild(el("img", { "class": "wa-sticker", src: st, alt: "Sticker", loading: "lazy" }));
+    } else {
+      var p = el("span", { "class": "wa-text" });
+      inline(p, t.text);
+      b.appendChild(p);
+    }
     if (t.time) b.appendChild(el("span", { "class": "wa-time" }, t.time));
     return b;
   }
@@ -239,12 +259,17 @@
         return;
       }
 
+      var stk = m.sticker ? safeImgSrc(m.sticker) : stickerSrc(m.texto);
       var isOut = m.tipo === "out" || (!m.tipo && !m.autor);
       if (isOut) {
-        var bubbleOut = el("div", { "class": "wa-group-bubble out" });
-        var txtOut = el("span", { "class": "wa-group-msg-text" });
-        inline(txtOut, m.texto || "");
-        bubbleOut.appendChild(txtOut);
+        var bubbleOut = el("div", { "class": "wa-group-bubble out" + (stk ? " wa-group-sticker" : "") });
+        if (stk) {
+          bubbleOut.appendChild(el("img", { "class": "wa-sticker", src: stk, alt: "Sticker", loading: "lazy" }));
+        } else {
+          var txtOut = el("span", { "class": "wa-group-msg-text" });
+          inline(txtOut, m.texto || "");
+          bubbleOut.appendChild(txtOut);
+        }
 
         var metaOut = el("span", { "class": "wa-group-msg-meta" });
         if (m.hora) metaOut.appendChild(el("span", { "class": "wa-group-msg-time" }, m.hora));
@@ -264,15 +289,19 @@
         }
         rowIn.appendChild(senderAvatar);
 
-        var bubbleIn = el("div", { "class": "wa-group-bubble in" });
+        var bubbleIn = el("div", { "class": "wa-group-bubble in" + (stk ? " wa-group-sticker" : "") });
         if (m.autor) {
           var authorEl = el("div", { "class": "wa-group-msg-author" }, m.autor);
           if (m.autor_cor) authorEl.style.color = m.autor_cor;
           bubbleIn.appendChild(authorEl);
         }
-        var txtIn = el("span", { "class": "wa-group-msg-text" });
-        inline(txtIn, m.texto || "");
-        bubbleIn.appendChild(txtIn);
+        if (stk) {
+          bubbleIn.appendChild(el("img", { "class": "wa-sticker", src: stk, alt: "Sticker", loading: "lazy" }));
+        } else {
+          var txtIn = el("span", { "class": "wa-group-msg-text" });
+          inline(txtIn, m.texto || "");
+          bubbleIn.appendChild(txtIn);
+        }
 
         var metaIn = el("span", { "class": "wa-group-msg-meta" });
         if (m.hora) metaIn.appendChild(el("span", { "class": "wa-group-msg-time" }, m.hora));
@@ -857,7 +886,7 @@
     return wrap;
   }
 
-  function renderText(raw, chapterId, pData) {
+  function renderText(raw, chapterId, pData, igData) {
     resetParaCount();
     var box = el("div", { "class": "text" });
     var buf = [];
@@ -885,6 +914,14 @@
         }
         wrap.appendChild(twNode);
         box.appendChild(wrap);
+      }
+      else if (kind === "instagram" || kind === "insta" || kind === "ig") {
+        var igNode = renderIgBlock(title, inner, igData);
+        if (igNode) box.appendChild(igNode);
+      }
+      else if (kind === "story" || kind === "stories") {
+        var stNode = renderStory(title, inner, igData);
+        if (stNode) box.appendChild(stNode);
       }
       else if (kind === "spotify") box.appendChild(renderSpotify(title, inner));
       else if (kind === "nota") {
@@ -1267,6 +1304,396 @@
         view.replaceChildren(el("p", { "class": "notice" }, "Não foi possível carregar os personagens."));
       });
   }
+  // ---------- Instagram ----------
+  var _igCache = null;
+  function loadInstagramData() {
+    if (_igCache) return Promise.resolve(_igCache);
+    return fetch("instagram.json" + _bv)
+      .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+      .then(function (d) {
+        d.perfil = d.perfil || {};
+        d.posts = Array.isArray(d.posts) ? d.posts : [];
+        d.byId = {};
+        d.posts.forEach(function (p) { if (p && p.id) d.byId[String(p.id).toLowerCase()] = p; });
+        _igCache = d;
+        return d;
+      })
+      .catch(function () { return { perfil: {}, posts: [], byId: {} }; });
+  }
+
+  var IG_SVG = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  var IG_ICONS = {
+    logo: '<svg ' + IG_SVG + ' width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    heart: '<svg ' + IG_SVG + ' width="24" height="24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    comment: '<svg ' + IG_SVG + ' width="24" height="24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+    prev: '<svg ' + IG_SVG + ' width="18" height="18"><polyline points="15 18 9 12 15 6"/></svg>',
+    next: '<svg ' + IG_SVG + ' width="18" height="18"><polyline points="9 18 15 12 9 6"/></svg>',
+    multi: '<svg ' + IG_SVG + ' width="18" height="18"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>'
+  };
+  function igIcon(name) {
+    var s = el("span", { "class": "ig-icon", "aria-hidden": "true" });
+    s.innerHTML = IG_ICONS[name];
+    return s;
+  }
+
+  function igImages(post) {
+    var list = post.imagens || (post.imagem ? [post.imagem] : []);
+    return list.map(safeImgSrc).filter(Boolean);
+  }
+
+  // Imagem(ns) do post, com carrossel quando houver mais de uma
+  function buildIgMedia(post) {
+    var imgs = igImages(post);
+    var media = el("div", { "class": "ig-media" });
+    var slides = [], dots = [], cur = 0;
+    if (!imgs.length) imgs = [""];
+    imgs.forEach(function (src, i) {
+      var slide = el("div", { "class": "ig-slide" + (i === 0 ? " active" : "") });
+      function missing() { slide.classList.add("ig-missing"); slide.appendChild(igIcon("logo")); }
+      if (src) {
+        var im = el("img", { src: src, alt: (post.legenda || "Foto").slice(0, 80), loading: "lazy" });
+        im.addEventListener("error", function () { im.remove(); missing(); });
+        slide.appendChild(im);
+      } else { missing(); }
+      media.appendChild(slide);
+      slides.push(slide);
+    });
+    if (slides.length > 1) {
+      var dotsBox = el("div", { "class": "ig-dots" });
+      slides.forEach(function (s, i) {
+        var d = el("span", { "class": "ig-dot" + (i === 0 ? " active" : "") });
+        dots.push(d); dotsBox.appendChild(d);
+      });
+      var go = function (n) {
+        cur = (n + slides.length) % slides.length;
+        slides.forEach(function (s, i) {
+          s.classList.toggle("active", i === cur);
+          dots[i].classList.toggle("active", i === cur);
+        });
+      };
+      var prev = el("button", { type: "button", "class": "ig-nav ig-nav-prev", "aria-label": "Foto anterior" });
+      prev.appendChild(igIcon("prev"));
+      prev.addEventListener("click", function () { go(cur - 1); });
+      var next = el("button", { type: "button", "class": "ig-nav ig-nav-next", "aria-label": "Próxima foto" });
+      next.appendChild(igIcon("next"));
+      next.addEventListener("click", function () { go(cur + 1); });
+      media.appendChild(prev); media.appendChild(next); media.appendChild(dotsBox);
+    }
+    return media;
+  }
+
+  function igCommentItem(c) {
+    var raw = (c.author || "Anônimo").trim();
+    var name = raw.indexOf("|") !== -1 ? (raw.split("|")[1] || raw.split("|")[0]).trim() : raw;
+    var li = el("li", { "class": "ig-comment" });
+    li.appendChild(el("strong", null, name.replace(/^@/, "")));
+    li.appendChild(document.createTextNode(" "));
+    var t = el("span");
+    inlineTweet(t, c.body || "");
+    li.appendChild(t);
+    return li;
+  }
+
+  // Post completo (usado na aba, no modal e nos capítulos)
+  // opts.comments: mostra lista e formulário de comentários dos leitores
+  function buildIgPost(post, perfil, opts) {
+    opts = opts || {};
+    var id = String(post.id || "");
+    var cid = /^[A-Za-z0-9_-]{1,17}$/.test(id) ? "ig-" + id : "";
+    var online = !!cid && commentsEnabled();
+    var user = perfil.usuario || "usuario";
+    var card = el("article", { "class": "ig-post" });
+
+    var head = el("div", { "class": "ig-head" });
+    var av = el("div", { "class": "ig-avatar" });
+    var foto = safeImgSrc(perfil.foto);
+    if (foto) av.appendChild(el("img", { src: foto, alt: user, loading: "lazy" }));
+    else av.textContent = user.charAt(0).toUpperCase();
+    head.appendChild(av);
+    var who = el("div", { "class": "ig-who" });
+    who.appendChild(el("span", { "class": "ig-user" }, user));
+    if (post.local) who.appendChild(el("span", { "class": "ig-local" }, post.local));
+    head.appendChild(who);
+    card.appendChild(head);
+
+    card.appendChild(buildIgMedia(post));
+
+    // ações + curtidas
+    var actions = el("div", { "class": "ig-actions" });
+    var likeBtn = el("button", { type: "button", "class": "ig-like", "aria-label": "Curtir" });
+    likeBtn.appendChild(igIcon("heart"));
+    actions.appendChild(likeBtn);
+    actions.appendChild(igIcon("comment"));
+    card.appendChild(actions);
+
+    var likesEl = el("div", { "class": "ig-likes" });
+    card.appendChild(likesEl);
+
+    var base = parseInt(post.curtidas_base, 10) || 0;
+    var real = 0;
+    var lk = "ig_l_" + id, pk = "ig_p_" + id;
+    var liked = store(lk) === "1", posted = store(pk) === "1";
+    function paintLikes() {
+      var n = Math.max(0, base + real - (posted && !liked ? 1 : 0));
+      likesEl.textContent = n === 1 ? "1 curtida" : n.toLocaleString("pt-BR") + " curtidas";
+      likeBtn.classList.toggle("liked", liked);
+    }
+    paintLikes();
+    if (online) {
+      api("reactions?chapter_id=eq." + cid + "&emoji=eq." + encodeURIComponent("\u2764\uFE0F") + "&select=id")
+        .then(function (r) { return r.json(); })
+        .then(function (rows) { real = rows.length; paintLikes(); })
+        .catch(function () {});
+    }
+    likeBtn.addEventListener("click", function () {
+      if (!liked) {
+        liked = true;
+        if (!posted) {
+          posted = true; real++; store(pk, "1");
+          if (online) {
+            api("reactions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+              body: JSON.stringify({ chapter_id: cid, emoji: "\u2764\uFE0F" })
+            }).catch(function () {});
+          }
+        }
+      } else { liked = false; }
+      store(lk, liked ? "1" : "0");
+      paintLikes();
+    });
+
+    // legenda e data
+    if (post.legenda) {
+      var cap = el("div", { "class": "ig-caption" });
+      cap.appendChild(el("strong", null, user));
+      cap.appendChild(document.createTextNode(" "));
+      var capText = el("span");
+      inlineTweet(capText, post.legenda);
+      cap.appendChild(capText);
+      card.appendChild(cap);
+    }
+    if (post.data) card.appendChild(el("div", { "class": "ig-date" }, post.data));
+
+    // comentários dos leitores
+    if (opts.comments && online) {
+      var list = el("ul", { "class": "ig-comments" });
+      card.appendChild(list);
+      api("comments?select=author,body,created_at&chapter_id=eq." + cid + "&order=created_at.asc&limit=100")
+        .then(function (r) { return r.json(); })
+        .then(function (rows) { rows.forEach(function (row) { list.appendChild(igCommentItem(row)); }); })
+        .catch(function () {});
+
+      var form = el("form", { "class": "ig-form", autocomplete: "off" });
+      var nameIn = el("input", { type: "text", maxlength: "35", required: "required", placeholder: "Seu nome ou @usuario", "aria-label": "Nome", "class": "ig-form-name", value: store("author_handle") || store("author_name") || store("author") || "" });
+      var row = el("div", { "class": "ig-form-row" });
+      var bodyIn = el("input", { type: "text", maxlength: "500", required: "required", placeholder: "Adicione um comentário...", "aria-label": "Comentário", "class": "ig-form-body" });
+      var send = el("button", { type: "submit", "class": "ig-form-send" }, "Publicar");
+      row.appendChild(bodyIn); row.appendChild(send);
+      var msg = el("p", { "class": "ig-form-msg", role: "status" });
+      form.appendChild(nameIn); form.appendChild(row); form.appendChild(msg);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var last = parseInt(store("lastComment"), 10) || 0;
+        if (Date.now() - last < 30000) { msg.textContent = "Aguarde alguns segundos."; return; }
+        var author = nameIn.value.trim(), text = bodyIn.value.trim();
+        if (!author || !text) return;
+        send.disabled = true; msg.textContent = "";
+        api("comments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({ chapter_id: cid, paragraph_index: 0, author: author, body: text })
+        }).then(function () {
+          store("lastComment", String(Date.now()));
+          store("author", author);
+          list.appendChild(igCommentItem({ author: author, body: text }));
+          bodyIn.value = "";
+        }).catch(function () {
+          msg.textContent = "Erro ao publicar. Tente novamente.";
+        }).then(function () { send.disabled = false; });
+      });
+      card.appendChild(form);
+    }
+    return card;
+  }
+
+  // Modal com o post expandido
+  function openIgModal(post, perfil) {
+    var prevFocus = document.activeElement;
+    var overlay = el("div", { "class": "ig-modal", role: "dialog", "aria-modal": "true", "aria-label": "Post do Instagram" });
+    var box = el("div", { "class": "ig-modal-box" });
+    var closeBtn = el("button", { type: "button", "class": "ig-modal-close", "aria-label": "Fechar" }, "×");
+    box.appendChild(closeBtn);
+    box.appendChild(buildIgPost(post, perfil, { comments: true }));
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+    document.body.classList.add("ig-modal-open");
+    function close() {
+      overlay.remove();
+      document.body.classList.remove("ig-modal-open");
+      document.removeEventListener("keydown", onKey);
+      if (prevFocus && prevFocus.focus) prevFocus.focus();
+    }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    document.addEventListener("keydown", onKey);
+    closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    closeBtn.focus();
+  }
+
+  function instagramPage() {
+    document.title = "Instagram · " + cfg.title;
+    loadInstagramData().then(function (d) {
+      var p = d.perfil;
+      var page = el("section", { "class": "ig-page" });
+
+      var top = el("header", { "class": "ig-profile" });
+      var av = el("div", { "class": "ig-profile-avatar" });
+      var foto = safeImgSrc(p.foto);
+      if (foto) av.appendChild(el("img", { src: foto, alt: p.usuario || "", loading: "lazy" }));
+      else av.appendChild(igIcon("logo"));
+      top.appendChild(av);
+
+      var info = el("div", { "class": "ig-profile-info" });
+      info.appendChild(el("h1", { "class": "ig-profile-user" }, p.usuario || "instagram"));
+      var stats = el("div", { "class": "ig-profile-stats" });
+      [[p.posts != null ? p.posts : d.posts.length, "posts"], [p.seguidores, "seguidores"], [p.seguindo, "seguindo"]].forEach(function (s) {
+        if (s[0] == null || s[0] === "") return;
+        var sp = el("span");
+        sp.appendChild(el("b", null, String(s[0])));
+        sp.appendChild(document.createTextNode(" " + s[1]));
+        stats.appendChild(sp);
+      });
+      info.appendChild(stats);
+      if (p.nome) info.appendChild(el("div", { "class": "ig-profile-name" }, p.nome));
+      if (p.bio) {
+        var bio = el("div", { "class": "ig-profile-bio" });
+        String(p.bio).split("\n").forEach(function (line, i) {
+          if (i) bio.appendChild(el("br"));
+          inlineTweet(bio, line);
+        });
+        info.appendChild(bio);
+      }
+      top.appendChild(info);
+      page.appendChild(top);
+
+      if (!d.posts.length) {
+        page.appendChild(el("p", { "class": "notice" }, "Nenhum post ainda."));
+      } else {
+        var grid = el("div", { "class": "ig-grid" });
+        d.posts.forEach(function (post) {
+          var cell = el("button", { type: "button", "class": "ig-cell", "aria-label": "Abrir post: " + (post.legenda || post.id || "").slice(0, 60) });
+          var imgs = igImages(post);
+          if (imgs.length) {
+            var im = el("img", { src: imgs[0], alt: "", loading: "lazy" });
+            im.addEventListener("error", function () { im.remove(); cell.classList.add("ig-missing"); cell.appendChild(igIcon("logo")); });
+            cell.appendChild(im);
+          } else {
+            cell.classList.add("ig-missing");
+            cell.appendChild(igIcon("logo"));
+          }
+          if (imgs.length > 1) {
+            var mk = igIcon("multi"); mk.classList.add("ig-cell-multi");
+            cell.appendChild(mk);
+          }
+          cell.addEventListener("click", function () { openIgModal(post, p); });
+          grid.appendChild(cell);
+        });
+        page.appendChild(grid);
+      }
+      view.replaceChildren(page);
+      window.scrollTo(0, 0);
+    });
+  }
+
+  // ::: instagram ig01   (+ :comentarios para ativar comentários dos leitores)
+  function renderIgBlock(title, inner, igData) {
+    var id = (title || "").trim().split(/\s+/)[0].toLowerCase();
+    var post = igData && igData.byId ? igData.byId[id] : null;
+    if (!post) return null;
+    var comments = inner.some(function (l) { return /^:(?:respostas|comentarios|comentar)$/i.test(l.trim()); });
+    var wrap = el("div", { "class": "ig-wrapper" });
+    wrap.appendChild(buildIgPost(post, igData.perfil, { comments: comments }));
+    return wrap;
+  }
+
+  // ::: story usuario
+  //   :foto img/x.jpg   (opcional)
+  //   :imagem img/instagram/stories/s1.jpg
+  //   :texto Legenda sobre a imagem
+  //   :hora 2h
+  //   :slide            (separa os slides)
+  function renderStory(title, inner, igData) {
+    var user = (title || "").trim().replace(/^@/, "") || (igData && igData.perfil.usuario) || "usuario";
+    var foto = (igData && igData.perfil.usuario === user) ? igData.perfil.foto : "";
+    var slides = [{}];
+    inner.forEach(function (l) {
+      var lt = l.trim(), m;
+      if (/^:slide$/i.test(lt)) { slides.push({}); return; }
+      var cur = slides[slides.length - 1];
+      if ((m = lt.match(/^:foto\s+(\S+)$/i))) foto = m[1];
+      else if ((m = lt.match(/^:imagem\s+(\S+)$/i))) cur.imagem = m[1];
+      else if ((m = lt.match(/^:texto\s+(.+)$/i))) cur.texto = m[1];
+      else if ((m = lt.match(/^:hora\s+(.+)$/i))) cur.hora = m[1];
+    });
+    slides = slides.filter(function (s) { return s.imagem || s.texto; });
+    if (!slides.length) return null;
+
+    var story = el("div", { "class": "ig-story" });
+    var bars = el("div", { "class": "ig-story-bars" });
+    var barEls = slides.map(function () {
+      var b = el("span", { "class": "ig-story-bar" });
+      bars.appendChild(b);
+      return b;
+    });
+    story.appendChild(bars);
+
+    var head = el("div", { "class": "ig-story-head" });
+    var av = el("div", { "class": "ig-avatar ig-story-ring" });
+    var fotoSafe = safeImgSrc(foto);
+    if (fotoSafe) av.appendChild(el("img", { src: fotoSafe, alt: user, loading: "lazy" }));
+    else av.textContent = user.charAt(0).toUpperCase();
+    head.appendChild(av);
+    head.appendChild(el("span", { "class": "ig-user" }, user));
+    var horaEl = el("span", { "class": "ig-story-hora" });
+    head.appendChild(horaEl);
+    story.appendChild(head);
+
+    var stage = el("div", { "class": "ig-story-stage" });
+    var imgEl = null;
+    var textEl = el("div", { "class": "ig-story-text" });
+    story.appendChild(stage);
+
+    var cur = 0;
+    function show(n) {
+      cur = Math.max(0, Math.min(slides.length - 1, n));
+      var s = slides[cur];
+      stage.replaceChildren();
+      var src = safeImgSrc(s.imagem);
+      if (src) {
+        imgEl = el("img", { src: src, alt: s.texto || "Story", loading: "lazy" });
+        imgEl.addEventListener("error", function () { imgEl.remove(); stage.classList.add("ig-missing"); });
+        stage.classList.remove("ig-missing");
+        stage.appendChild(imgEl);
+      } else { stage.classList.add("ig-missing"); }
+      textEl.textContent = s.texto || "";
+      textEl.style.display = s.texto ? "" : "none";
+      stage.appendChild(textEl);
+      horaEl.textContent = s.hora || "";
+      barEls.forEach(function (b, i) { b.classList.toggle("done", i <= cur); });
+    }
+    if (slides.length > 1) {
+      var prev = el("button", { type: "button", "class": "ig-story-tap ig-story-tap-prev", "aria-label": "Story anterior" });
+      var next = el("button", { type: "button", "class": "ig-story-tap ig-story-tap-next", "aria-label": "Próximo story" });
+      prev.addEventListener("click", function () { show(cur - 1); });
+      next.addEventListener("click", function () { show(cur + 1); });
+      story.appendChild(prev); story.appendChild(next);
+    }
+    show(0);
+    var wrap = el("div", { "class": "ig-story-wrap" });
+    wrap.appendChild(story);
+    return wrap;
+  }
 
   // ---------- páginas ----------
   function home() {
@@ -1413,7 +1840,8 @@
     document.title = c.title + " · " + cfg.title;
     store("last", c.id);
 
-    loadPersonagensData().then(function (pData) {
+    Promise.all([loadPersonagensData(), loadInstagramData()]).then(function (res) {
+      var pData = res[0], igData = res[1];
       return fetch("chapters/" + encodeURIComponent(c.file) + _bv)
         .then(function (r) { if (!r.ok) throw new Error("http"); return r.text(); })
         .then(function (raw) {
@@ -1424,7 +1852,7 @@
           var viewsEl = el("span", { "class": "meta-views" });
           metaEl.appendChild(viewsEl);
           art.appendChild(metaEl);
-          art.appendChild(renderText(raw, c.id, pData));
+          art.appendChild(renderText(raw, c.id, pData, igData));
           trackView(c.id, viewsEl);
 
           art.appendChild(renderReactions(c));
@@ -1463,10 +1891,13 @@
   function updateMobileBar() {
     var mbHome  = document.getElementById("mb-home");
     var mbChars = document.getElementById("mb-chars");
+    var mbIg = document.getElementById("mb-ig");
     if (!mbHome) return;
     var isChars = location.hash === "#/personagens";
-    mbHome.classList.toggle("active", !isChars);
+    var isIg = location.hash === "#/instagram";
+    mbHome.classList.toggle("active", !isChars && !isIg);
     mbChars.classList.toggle("active", isChars);
+    if (mbIg) mbIg.classList.toggle("active", isIg);
   }
 
   var mbTheme = document.getElementById("mb-theme-toggle");
@@ -1484,6 +1915,7 @@
   function route() {
     updateMobileBar();
     if (location.hash === "#/personagens") { personagensPage(); return; }
+    if (location.hash === "#/instagram") { instagramPage(); return; }
     var m = location.hash.match(/^#\/cap\/([\w-]+)$/);
     if (m) chapterPage(m[1]); else home();
   }
