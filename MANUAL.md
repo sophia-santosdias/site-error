@@ -95,7 +95,7 @@ Se o grupo mudou de nome ou de foto naquele momento da história, você pode pas
 ::: grupo Amigos da Faculdade
 :foto img/personagens/apresentacao/eduarda-fragoso.jpg
 :membros Duda, Paulinho, Maggye, Você
-:fundo img/personagens/apresentacao/wallpaper-fragoso.jpeg
+:fundo img/personagens/apresentacao/wallpaper-fragoso.png
 <Paulinho> Bora pro barzinho hoje? | 20:00
 <Maggye> Partiu! | 20:01
 > Chego em 10 minutos | 20:02

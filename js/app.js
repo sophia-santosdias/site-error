@@ -55,39 +55,41 @@
   function renderWhatsapp(title, lines) {
     // extrai :foto se presente (deve ser a primeira linha de conteúdo)
     var photoUrl = "";
+    var bgUrl = "";
     var contentLines = [];
     lines.forEach(function (line) {
       var m = line.trim().match(/^:foto\s+(\S+)$/i);
+      var mf = line.trim().match(/^:(?:fundo|wallpaper)\s+(\S+)$/i);
       if (m) { photoUrl = m[1]; }
+      else if (mf) { bgUrl = mf[1]; }
       else { contentLines.push(line); }
     });
 
-    var chat = el("div", { "class": "chat wa" });
-    var head = el("div", { "class": "chat-head" });
-    if (photoUrl) {
-      head.appendChild(el("img", { "class": "avatar wa-avatar-img", src: photoUrl, alt: title || "avatar", loading: "lazy" }));
-    } else {
-      head.appendChild(el("span", { "class": "avatar" }, (title || "?").charAt(0).toUpperCase()));
-    }
-    head.appendChild(el("span", { "class": "chat-title" }, title || "Conversa"));
-    chat.appendChild(head);
-    var body = el("div", { "class": "chat-body" });
+    // Conversa individual usa o mesmo card do grupo (cabeçalho, fundo fixo com rolagem, balões escuros e barra de mensagem)
+    var msgs = [];
     contentLines.forEach(function (line) {
       line = line.trim();
       if (!line) return;
-      var m;
+      var m, t;
       if (line.charAt(0) === "=") {
-        body.appendChild(el("div", { "class": "wa-date" }, line.slice(1).trim()));
+        msgs.push({ tipo: "data", texto: line.slice(1).trim() });
       } else if ((m = line.match(/^<(?:([^\s>][^>]{0,29})>)?\s*(.*)$/))) {
-        body.appendChild(waBubble("in", m[1], m[2]));
+        t = splitTime(m[2]);
+        msgs.push({ tipo: "in", autor: m[1] || "", texto: t.text, hora: t.time });
       } else if ((m = line.match(/^>\s*(.*)$/))) {
-        body.appendChild(waBubble("out", null, m[1]));
+        t = splitTime(m[1]);
+        msgs.push({ tipo: "out", texto: t.text, hora: t.time });
       } else {
-        body.appendChild(el("div", { "class": "wa-date" }, line));
+        msgs.push({ tipo: "data", texto: line });
       }
     });
-    chat.appendChild(body);
-    return chat;
+    return renderWhatsappGrupo({
+      nome: title || "Conversa",
+      foto: photoUrl,
+      fundo: bgUrl,
+      individual: true,
+      mensagens: msgs
+    });
   }
   // Aceita só caminhos relativos do site ou URLs https (bloqueia javascript:, data:, etc.)
   function safeImgSrc(u) {
@@ -104,20 +106,16 @@
     return m ? safeImgSrc(m[1]) : "";
   }
 
-  function waBubble(dir, sender, raw) {
-    var t = splitTime(raw);
-    var st = stickerSrc(t.text);
-    var b = el("div", { "class": "wa-msg " + dir + (st ? " wa-msg-sticker" : "") });
-    if (sender) b.appendChild(el("span", { "class": "wa-sender" }, sender));
-    if (st) {
-      b.appendChild(el("img", { "class": "wa-sticker", src: st, alt: "Sticker", loading: "lazy" }));
-    } else {
-      var p = el("span", { "class": "wa-text" });
-      inline(p, t.text);
-      b.appendChild(p);
-    }
-    if (t.time) b.appendChild(el("span", { "class": "wa-time" }, t.time));
-    return b;
+  // "[foto img/whatsapp/jantar.jpg] Legenda opcional" -> { src, caption } (ou null)
+  function photoParts(text) {
+    var m = (text || "").trim().match(/^\[foto\s+([^\]\s]+)\]\s*([\s\S]*)$/i);
+    if (!m) return null;
+    var src = safeImgSrc(m[1]);
+    return src ? { src: src, caption: m[2].trim() } : null;
+  }
+
+  function photoEl(src) {
+    return el("img", { "class": "wa-photo", src: src, alt: "Foto enviada", loading: "lazy" });
   }
 
   // Cache de personagens e grupos
@@ -144,10 +142,12 @@
                 var firstWord = kName.split(/\s+/)[0];
                 if (!sendersMap[firstWord]) sendersMap[firstWord] = { foto: p.foto, cor: c };
               }
-              if (p.apelido) {
-                var kAp = p.apelido.toLowerCase();
-                if (!sendersMap[kAp]) sendersMap[kAp] = { foto: p.foto, cor: c };
-              }
+              // "apelido" (texto) e/ou "apelidos" (lista): todos viram remetentes válidos no WhatsApp
+              var apelidos = [].concat(p.apelido || [], p.apelidos || []);
+              apelidos.forEach(function (ap) {
+                var kAp = String(ap).toLowerCase();
+                if (kAp && !sendersMap[kAp]) sendersMap[kAp] = { foto: p.foto, cor: c };
+              });
             });
           }
           var gList = n.grupos ? (Array.isArray(n.grupos) ? n.grupos : [n.grupos]) : (n.grupo ? [n.grupo] : []);
@@ -182,6 +182,14 @@
         return { nucleos: [], gruposById: {}, sendersMap: {} };
       });
   }
+
+  var WA_WALLPAPERS = {
+    "lorena": "img/personagens/apresentacao/wallpaper-ferette.jpeg",
+    "ferette": "img/personagens/apresentacao/wallpaper-ferette.jpeg",
+    "duda": "img/personagens/apresentacao/wallpaper-fragoso.png",
+    "eduarda": "img/personagens/apresentacao/wallpaper-fragoso.png",
+    "fragoso": "img/personagens/apresentacao/wallpaper-fragoso.png"
+  };
 
   // Renderiza grupo do WhatsApp no estilo celular/dark mode
   function renderWhatsappGrupo(g) {
@@ -226,6 +234,14 @@
 
     // Imagem de fundo personalizada ou arte padrão (Nuvem + Chuva Binária)
     var bgImg = g.fundo || g.wallpaper || g.imagem_fundo;
+    // atalhos: "lorena" (wallpaper Ferette) e "duda" (wallpaper Fragoso)
+    var bgKey = typeof bgImg === "string" ? bgImg.trim().toLowerCase() : "";
+    if (WA_WALLPAPERS[bgKey]) bgImg = WA_WALLPAPERS[bgKey];
+    if (typeof bgImg === "string" && bgImg !== "nuvem" && bgImg !== "padrao" && bgImg !== "none") {
+      bgImg = safeImgSrc(bgImg).replace(/['"()\\\s]/g, function (ch) {
+        return "%" + ("0" + ch.charCodeAt(0).toString(16).toUpperCase()).slice(-2);
+      });
+    }
     if (bgImg && bgImg !== "nuvem" && bgImg !== "padrao") {
       body.style.backgroundImage = "url('" + bgImg + "')";
       body.style.backgroundSize = g.fundo_fit || "cover";
@@ -260,11 +276,24 @@
       }
 
       var stk = m.sticker ? safeImgSrc(m.sticker) : stickerSrc(m.texto);
+      var ph = null;
+      if (!stk) {
+        if (m.foto_msg) { var fsrc = safeImgSrc(m.foto_msg); ph = fsrc ? { src: fsrc, caption: (m.texto || "").trim() } : null; }
+        else ph = photoParts(m.texto);
+      }
+      var phCls = ph ? " wa-group-photo" + (ph.caption ? "" : " wa-photo-only") : "";
       var isOut = m.tipo === "out" || (!m.tipo && !m.autor);
       if (isOut) {
-        var bubbleOut = el("div", { "class": "wa-group-bubble out" + (stk ? " wa-group-sticker" : "") });
+        var bubbleOut = el("div", { "class": "wa-group-bubble out" + (stk ? " wa-group-sticker" : "") + phCls });
         if (stk) {
           bubbleOut.appendChild(el("img", { "class": "wa-sticker", src: stk, alt: "Sticker", loading: "lazy" }));
+        } else if (ph) {
+          bubbleOut.appendChild(photoEl(ph.src));
+          if (ph.caption) {
+            var capOut = el("span", { "class": "wa-group-msg-text" });
+            inline(capOut, ph.caption);
+            bubbleOut.appendChild(capOut);
+          }
         } else {
           var txtOut = el("span", { "class": "wa-group-msg-text" });
           inline(txtOut, m.texto || "");
@@ -281,15 +310,17 @@
         msgsBox.appendChild(bubbleOut);
       } else {
         var rowIn = el("div", { "class": "wa-group-msg-row in" });
-        var senderAvatar = el("div", { "class": "wa-group-sender-avatar" });
-        if (m.foto) {
-          senderAvatar.appendChild(el("img", { src: m.foto, alt: m.autor || "", loading: "lazy" }));
-        } else {
-          senderAvatar.appendChild(el("span", null, (m.autor || "?").charAt(0).toUpperCase()));
+        if (!g.individual) {
+          var senderAvatar = el("div", { "class": "wa-group-sender-avatar" });
+          if (m.foto) {
+            senderAvatar.appendChild(el("img", { src: m.foto, alt: m.autor || "", loading: "lazy" }));
+          } else {
+            senderAvatar.appendChild(el("span", null, (m.autor || "?").charAt(0).toUpperCase()));
+          }
+          rowIn.appendChild(senderAvatar);
         }
-        rowIn.appendChild(senderAvatar);
 
-        var bubbleIn = el("div", { "class": "wa-group-bubble in" + (stk ? " wa-group-sticker" : "") });
+        var bubbleIn = el("div", { "class": "wa-group-bubble in" + (stk ? " wa-group-sticker" : "") + phCls });
         if (m.autor) {
           var authorEl = el("div", { "class": "wa-group-msg-author" }, m.autor);
           if (m.autor_cor) authorEl.style.color = m.autor_cor;
@@ -297,6 +328,13 @@
         }
         if (stk) {
           bubbleIn.appendChild(el("img", { "class": "wa-sticker", src: stk, alt: "Sticker", loading: "lazy" }));
+        } else if (ph) {
+          bubbleIn.appendChild(photoEl(ph.src));
+          if (ph.caption) {
+            var capIn = el("span", { "class": "wa-group-msg-text" });
+            inline(capIn, ph.caption);
+            bubbleIn.appendChild(capIn);
+          }
         } else {
           var txtIn = el("span", { "class": "wa-group-msg-text" });
           inline(txtIn, m.texto || "");
@@ -314,6 +352,20 @@
 
     body.appendChild(msgsBox);
     card.appendChild(body);
+
+    // Barra de mensagem decorativa (emoji, campo, clipe, câmera e microfone)
+    var composer = el("div", { "class": "wa-group-composer", "aria-hidden": "true" });
+    var field = el("div", { "class": "wa-composer-field" });
+    field.innerHTML =
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2c1 1.4 2.4 2.1 4 2.1s3-.7 4-2.1"/><circle cx="9" cy="9.8" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="9.8" r=".9" fill="currentColor" stroke="none"/></svg>' +
+      '<span class="wa-composer-placeholder">Mensagem</span>' +
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6l-8.1 8.1a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>' +
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.3-2h6l1.3 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>';
+    composer.appendChild(field);
+    var mic = el("div", { "class": "wa-composer-mic" });
+    mic.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 14.5a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5.5a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.9V21h2v-2.6a7 7 0 0 0 6-6.9z"/></svg>';
+    composer.appendChild(mic);
+    card.appendChild(composer);
     return card;
   }
 

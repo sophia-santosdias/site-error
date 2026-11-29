@@ -112,7 +112,7 @@
             "banner": "img/personagens/apresentacao/eduarda-bannerpriv.jpeg",
             "banner_position": "center 50%",
             "banner_fit": "contain",
-            "avatar": "img/personagens/apresentacao/eduarda-iconpriv.jpeg",
+            "avatar": "img/personagens/apresentacao/eduarda-iconpriv.png",
             "seguindo": "0",
             "seguidores": "0"
           }
@@ -125,6 +125,7 @@
       },
       {
         "nome": "Alice Fragoso",
+        "apelidos": ["Lice"],
         "foto": "img/personagens/apresentacao/alice-fragoso.jpeg",
         "twitter": {
           "handle": "@bestfragoso",
@@ -145,6 +146,7 @@
       {
         "nome": "Paulo Fragoso",
         "apelido": "Paulinho",
+        "apelidos": ["Mano"],
         "foto": "img/personagens/apresentacao/paulo-fragoso.jpeg",
         "twitter": {
           "handle": "@littlepaulo",
@@ -224,8 +226,8 @@
         "id": "cade-a-lorena",
         "nome": "Cadê a Lorena",
         "membros": "Maninho, Maninha, Cunha, Best, Você",
-        "foto": "img/personagens/apresentacao/catarina-fragoso.jpeg",
-        "fundo": "img/personagens/apresentacao/wallpaper-fragoso.jpeg",
+        "foto": "img/personagens/apresentacao/cade-a-lorena.png",
+        "fundo": "img/personagens/apresentacao/wallpaper-fragoso.png",
         "mensagens": [
           {
             "tipo": "out",
@@ -272,7 +274,7 @@
         "nome": "Bença, Seu Agenor",
         "membros": "Papaizinho, Mamãe, Maninho, Maninha, Você",
         "foto": "img/personagens/apresentacao/catarina-fragoso.jpeg",
-        "fundo": "img/personagens/apresentacao/wallpaper-fragoso.jpeg",
+        "fundo": "img/personagens/apresentacao/wallpaper-fragoso.png",
         "mensagens": [
           {
             "tipo": "out",

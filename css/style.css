@@ -1075,9 +1075,9 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 
 .wa-group-body {
   position: relative;
-  min-height: 520px;
+  height: 600px;            /* tamanho fixo: o fundo não muda, as mensagens rolam */
   background: #202020;
-  padding: 18px 12px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1115,16 +1115,24 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 .wa-group-messages {
   position: relative;
   z-index: 1;
+  flex: 1;
+  min-height: 0;            /* permite a rolagem dentro do flex */
+  overflow-y: auto;
+  padding: 18px 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .25) transparent;
 }
+.wa-group-messages::-webkit-scrollbar { width: 6px; }
+.wa-group-messages::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .25); border-radius: 3px; }
 
 /* balão enviado (out) */
 .wa-group-bubble.out {
   align-self: flex-end;
-  background: #dcf8c6;
-  color: #111b21;
+  background: #005c4b;
+  color: #e9edef;
   border-radius: 8px;
   border-top-right-radius: 2px;
   padding: 6px 9px 4px 10px;
@@ -1139,7 +1147,7 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 .wa-group-bubble.out .wa-group-msg-text {
   font-size: 14.5px;
   line-height: 1.35;
-  color: #111b21;
+  color: #e9edef;
   font-weight: 500;
   padding-right: 18px;
 }
@@ -1154,7 +1162,15 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 
 .wa-group-msg-time {
   font-size: 10.5px;
-  color: #667781;
+  color: #8696a0;
+}
+.wa-group-bubble.out .wa-group-msg-time { color: #99beb7; }
+.wa-group-messages .wa-date {
+  background: #182229;
+  color: #8696a0;
+  border-radius: 8px;
+  padding: 4px 12px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .3);
 }
 
 .wa-group-checks {
@@ -1196,8 +1212,8 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 
 /* balão recebido (in) */
 .wa-group-bubble.in {
-  background: #ffffff;
-  color: #111b21;
+  background: #202c33;
+  color: #e9edef;
   border-radius: 8px;
   border-top-left-radius: 2px;
   padding: 5px 9px 4px 10px;
@@ -1217,7 +1233,7 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 .wa-group-bubble.in .wa-group-msg-text {
   font-size: 14.5px;
   line-height: 1.35;
-  color: #111b21;
+  color: #e9edef;
   font-weight: 500;
 }
 
@@ -1228,12 +1244,48 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
   margin-top: 1px;
 }
 
+/* barra de mensagem (só visual, como no app) */
+.wa-group-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 10px;
+  background: #0b141a;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+.wa-composer-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  background: #202c33;
+  border-radius: 24px;
+  color: #8696a0;
+}
+.wa-composer-field svg { flex: none; display: block; }
+.wa-composer-placeholder { flex: 1; font-size: 15px; line-height: 1.2; color: #8696a0; }
+.wa-composer-mic {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #00a884;
+  color: #0b141a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (max-width: 600px) {
   .wa-group-card {
     max-width: 100%;
     margin-left: 0;
     margin-right: 0;
   }
+  .wa-group-body { height: min(560px, 70vh); }
 }
 
 /* ---------- telas pequenas ---------- */
@@ -1581,3 +1633,27 @@ body.ig-modal-open { overflow: hidden; }
   .ig-profile-avatar { width: 76px; height: 76px; }
   .btn[href="#/instagram"] { display: none; }
 }
+
+/* ---------- foto normal nas mensagens: [foto caminho] legenda ---------- */
+.wa-photo { display: block; width: 260px; max-width: 100%; height: auto; border-radius: 6px; margin-bottom: 3px; }
+.wa-msg.wa-msg-photo,
+.wa-group-bubble.wa-group-photo { padding: 3px; position: relative; }
+.wa-msg-photo .wa-text,
+.wa-group-photo .wa-group-msg-text { padding: 2px 6px 0; }
+.wa-msg-photo .wa-sender { padding: 2px 6px 0; }
+.wa-group-photo .wa-group-msg-author { padding: 2px 6px 0; }
+.wa-group-photo .wa-group-msg-meta,
+.wa-msg-photo .wa-time { padding-right: 4px; }
+/* sem legenda: horário e checks por cima do canto da foto */
+.wa-group-photo.wa-photo-only .wa-photo,
+.wa-msg-photo.wa-photo-only .wa-photo { margin-bottom: 0; }
+.wa-group-photo.wa-photo-only .wa-group-msg-meta {
+  position: absolute; right: 9px; bottom: 7px; margin: 0; padding: 1px 6px;
+  background: rgba(0, 0, 0, .45); border-radius: 8px; gap: 3px;
+}
+.wa-group-photo.wa-photo-only .wa-group-msg-time { color: #fff; }
+.wa-msg-photo.wa-photo-only .wa-time {
+  position: absolute; right: 9px; bottom: 7px; margin: 0; padding: 1px 6px;
+  background: rgba(0, 0, 0, .45); border-radius: 8px; color: #fff; opacity: 1;
+}
+@media (max-width: 600px) { .wa-photo { width: 220px; } }
