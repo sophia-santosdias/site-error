@@ -107,12 +107,18 @@ Se o grupo mudou de nome ou de foto naquele momento da história, você pode pas
 - **`:nome ...`** — Sobrescreve o nome do grupo.
 - **`:foto ...`** — Sobrescreve a foto de perfil do grupo.
 - **`:membros ...`** — Altera a lista de participantes do subtítulo.
-- **`:fundo ...`** — Altera o wallpaper de fundo (ou `"nuvem"` para a arte padrão).
+- **`:fundo ...`** — Altera o wallpaper de fundo. Aceita um caminho de imagem, os atalhos `lorena` (wallpaper Ferette) e `duda` (wallpaper Fragoso), `"nuvem"` para a arte padrão ou `none` para fundo liso.
 - **`= Texto`** — Adiciona chip de data centralizado (ex: `= Hoje`, `= Ontem`).
 - **`> Mensagem | hora`** (ou `> Você: Mensagem | hora`) — Mensagem **enviada** (verde à direita com duplo check azul).
-- **`<Nome> Mensagem | hora`** — Mensagem **recebida** (branca à esquerda com avatar e nome colorido automático).
+- **`<Nome> Mensagem | hora`** — Mensagem **recebida** (cinza-escura à esquerda, com avatar e nome colorido automático).
 - **`<Nome :foto caminho.jpg :cor #b842bd> Mensagem | hora`** — Customiza foto ou cor do remetente manualmente caso necessário.
 - **`<Nome> [sticker img/stickers/x.webp] | hora`** e **`> [sticker img/stickers/x.webp] | hora`** — Envia uma **figurinha** (veja abaixo).
+- **`<Nome> [foto img/whatsapp/x.jpg] Legenda | hora`** e **`> [foto img/whatsapp/x.jpg] | hora`** — Envia uma **foto** (veja abaixo).
+
+> O card tem **altura fixa** e as mensagens **rolam por dentro**. Embaixo aparece a barra de mensagem do app (só visual, não dá para digitar).
+
+#### Nomes e apelidos nos grupos:
+`<Mano>`, `<Lice>`, `<Paulinho>` etc. funcionam quando o nome está cadastrado no `personagens.json`: pode ser o nome completo, o primeiro nome, o `"apelido"` ou qualquer item da lista `"apelidos"` do personagem (ex.: `"apelidos": ["Mano"]` no Paulo e `"apelidos": ["Lice"]` na Alice). Assim a foto e a cor vêm sozinhas.
 
 #### Stickers (figurinhas) nas mensagens:
 Coloque a imagem na pasta `img/stickers/` (de preferência `.webp` ou `.png` com fundo transparente) e envie na mensagem com `[sticker caminho]`, sozinho na linha:
@@ -126,23 +132,43 @@ Coloque a imagem na pasta `img/stickers/` (de preferência `.webp` ou `.png` com
 ```
 > Funciona em `::: grupo` e em `::: whatsapp`. O sticker aparece sem balão, com o horário embaixo. Nas mensagens do `personagens.json` use `"sticker": "img/stickers/x.webp"`.
 
+#### Fotos nas mensagens:
+Coloque a imagem na pasta `img/whatsapp/` e envie com `[foto caminho]` no começo da mensagem. O texto depois do `]` vira a **legenda** (opcional):
 
+```text
+::: grupo manezinhas
+<Mãe> [foto img/whatsapp/jantar.jpg] Olha o jantar! | 19:00
+<Irmã> [foto img/whatsapp/gato.jpg] | 19:01
+> [foto img/whatsapp/resposta.jpg] Que lindo | 19:02
+:::
+```
+> Funciona em `::: grupo` e em `::: whatsapp`. A foto fica dentro do balão. Sem legenda, o horário aparece sobre o canto da imagem. Nas mensagens do `personagens.json` use `"foto_msg": "img/whatsapp/x.jpg"` (o `"texto"` vira a legenda).
+> **Foto x sticker:** `[foto ...]` é imagem grande dentro do balão; `[sticker ...]` é figurinha pequena, sem balão.
 
 ---
 
 ### 1.3. Conversas Individuais de WhatsApp (`::: whatsapp`)
 
-Simula chats diretos e compactos:
+Simula chats diretos com o **mesmo visual dos grupos**: cabeçalho com foto e nome, card de altura fixa com rolagem, balões escuros e barra de mensagem. Não mostra avatar ao lado do balão, como no app.
 
 ```text
 ::: whatsapp Eduarda Fragoso
 :foto img/personagens/eduarda-fragoso.png
+:fundo duda
 = Hoje
 < Ei, tá ocupada agora? | 14:32
 > Depende de quem tá perguntando | 14:33
 < Grossa | 14:33
+< [sticker img/stickers/gatoreclamao.png] | 14:34
+> [foto img/whatsapp/lauradutra.png] Olha isso | 14:35
 :::
 ```
+
+- **Nome depois de `whatsapp`:** é o nome do contato no cabeçalho (sem nome, aparece "Conversa"). Não é ligado ao `personagens.json`.
+- **`:foto caminho`** — Foto do contato. Sem ela, aparece um círculo com a inicial do nome.
+- **`:fundo ...`** — Wallpaper do chat: `lorena` (Ferette), `duda` (Fragoso), um caminho de imagem ou `none`. Sem a linha, usa a nuvem com chuva binária.
+- **`< texto | hora`** — Mensagem do contato. **`> texto | hora`** — Mensagem sua (verde, com duplo check). **`= Texto`** — Chip de data.
+- **`[sticker ...]`** e **`[foto ...]`** funcionam como nos grupos.
 
 ---
 
@@ -191,7 +217,7 @@ Os comentários e as curtidas são **os mesmos** da aba Instagram: o que o leito
 - `:slide` separa os slides; o leitor toca nos lados para voltar ou avançar.
 - `:foto caminho` troca o avatar (por padrão usa a foto do perfil, se o usuário for o mesmo do `instagram.json`).
 
-> Para liberar as curtidas (❤️) no Supabase, rode o `alter` comentado em [`supabase/setup.sql`](supabase/setup.sql), na seção de reações.
+> As curtidas (❤️) do Instagram usam a tabela `reactions` do Supabase, que precisa aceitar o ❤️ (o `alter` está comentado em [`supabase/setup.sql`](supabase/setup.sql)). O mesmo ❤️ é a primeira reação dos capítulos.
 
 ---
 
@@ -315,12 +341,20 @@ O arquivo `personagens.json` contém os núcleos, os personagens e os grupos de 
 - **`membros`**: Subtítulo com os integrantes (ex: `"Irmã, Mãe, Você"`).
 - **`foto`**: Foto de perfil circular do grupo.
 - **`fundo`** *(opcional)*:
-  - Caminho de uma imagem (ex: `"img/wallpaper.jpeg"`).
+  - Caminho de uma imagem (ex: `"img/wallpaper.jpeg"`) ou os atalhos `"lorena"` e `"duda"`.
   - `"nuvem"` ou omitido: exibe a **nuvem cinza com chuva binária** padrão.
   - `"none"`: fundo escuro liso.
 - **`mensagens`**: Lista de mensagens:
   - **Mensagem enviada:** `"tipo": "out"`, `"texto": "..."`, `"hora": "18:09"`, `"status": "lido"`.
   - **Mensagem recebida:** `"tipo": "in"`, `"autor": "Mãe"`, `"autor_cor": "#b842bd"`, `"foto": "caminho.jpg"`, `"texto": "..."`, `"hora": "18:10"`.
+  - **Figurinha:** acrescente `"sticker": "img/stickers/x.webp"`. **Foto:** acrescente `"foto_msg": "img/whatsapp/x.jpg"` (o `"texto"` vira a legenda).
+
+### Apelidos dos personagens:
+Cada personagem pode ter `"apelido"` (texto) e/ou `"apelidos"` (lista). Todos viram nomes válidos para `<Apelido>` nas mensagens dos grupos e das conversas:
+
+```json
+{ "nome": "Paulo Fragoso", "apelido": "Paulinho", "apelidos": ["Mano"], "foto": "img/personagens/apresentacao/paulo-fragoso.jpeg" }
+```
 
 ---
 
