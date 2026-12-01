@@ -53,15 +53,18 @@
   //   :foto https://url.jpg             (opcional — foto de perfil)
   //   < recebida | 14:32      <Fulano> recebida (grupo)      > enviada | 14:33      = Hoje
   function renderWhatsapp(title, lines) {
-    // extrai :foto se presente (deve ser a primeira linha de conteúdo)
+    // extrai :foto, :fundo e :eu (quem está na 1ª pessoa do chat)
     var photoUrl = "";
     var bgUrl = "";
+    var euNome = "";
     var contentLines = [];
     lines.forEach(function (line) {
       var m = line.trim().match(/^:foto\s+(\S+)$/i);
       var mf = line.trim().match(/^:(?:fundo|wallpaper)\s+(\S+)$/i);
+      var me = line.trim().match(/^:eu\s+(.+)$/i);
       if (m) { photoUrl = m[1]; }
       else if (mf) { bgUrl = mf[1]; }
+      else if (me) { euNome = me[1].trim(); }
       else { contentLines.push(line); }
     });
 
@@ -87,6 +90,7 @@
       nome: title || "Conversa",
       foto: photoUrl,
       fundo: bgUrl,
+      eu: euNome,
       individual: true,
       mensagens: msgs
     });
@@ -191,6 +195,13 @@
     "fragoso": "img/personagens/apresentacao/wallpaper-fragoso.png"
   };
 
+  // Cor do balão de quem está na 1ª pessoa do chat (":eu nome")
+  var WA_OUT_COLORS = {
+    "eduarda": "#486631e3", "duda": "#486631e3", "fragoso": "#486631e3",
+    "lorena": "#66635ef5", "lo": "#66635ef5", "ferette": "#66635ef5",
+    "emilia": "#1c6f94e3", "emília": "#1c6f94e3", "emi": "#1c6f94e3"
+  };
+
   // Renderiza grupo do WhatsApp no estilo celular/dark mode
   function renderWhatsappGrupo(g) {
     var card = el("div", { "class": "wa-group-card" });
@@ -268,6 +279,7 @@
 
     // Mensagens
     var msgsBox = el("div", { "class": "wa-group-messages" });
+    var outColor = WA_OUT_COLORS[String(g.eu || "").trim().toLowerCase()] || "";
     var msgs = g.mensagens || [];
     msgs.forEach(function (m) {
       if (m.tipo === "data" || m.tipo === "divider") {
@@ -285,6 +297,7 @@
       var isOut = m.tipo === "out" || (!m.tipo && !m.autor);
       if (isOut) {
         var bubbleOut = el("div", { "class": "wa-group-bubble out" + (stk ? " wa-group-sticker" : "") + phCls });
+        if (outColor && !stk) bubbleOut.style.background = outColor;
         if (stk) {
           bubbleOut.appendChild(el("img", { "class": "wa-sticker", src: stk, alt: "Sticker", loading: "lazy" }));
         } else if (ph) {
@@ -400,7 +413,9 @@
       var mFoto = lt.match(/^:foto\s+(\S+)$/i);
       var mMembros = lt.match(/^:(?:membros|subtitulo)\s+(.+)$/i);
       var mFundo = lt.match(/^:(?:fundo|wallpaper)\s+(\S+)$/i);
-      if (mNome) { grupoObj.nome = mNome[1].trim(); }
+      var mEu = lt.match(/^:eu\s+(.+)$/i);
+      if (mEu) { grupoObj.eu = mEu[1].trim(); }
+      else if (mNome) { grupoObj.nome = mNome[1].trim(); }
       else if (mFoto) { grupoObj.foto = mFoto[1].trim(); }
       else if (mMembros) { grupoObj.membros = mMembros[1].trim(); }
       else if (mFundo) { grupoObj.fundo = mFundo[1].trim(); }

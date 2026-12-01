@@ -77,7 +77,7 @@ Eram muitas perguntas e, no fundo, Eduarda já parecia saber as respostas de tod
 
 
 ::: grupo cade-a-lorena
-= Hoje
+:eu eduarda
 <Lice> Eduarda, tu não cansa? | 21:26
 <Mano> Postando foto bonita de pôr do sol como se os seguidores dela não tivessem visto ela sendo gada pela 34632 só essa semana | 21:26
 > [sticker img/stickers/brancadeneveviado.png] | 21:29
@@ -109,8 +109,8 @@ Eram muitas perguntas e, no fundo, Eduarda já parecia saber as respostas de tod
 <Lice> [sticker img/stickers/chatavaifalar.png] | 21:42
 > 👌💥 | 21:42
 <Mag> O amor de irmãos é realmente lindo ❤️🩷🧡💜 | 21:44
-> gente | 21:44
-<Mag> Tá | 21:44
+> GENTE | 21:44
+<Mag> TÁ | 21:44
 > Então, eu tava conversando mais cedo com a Lorena, né? E aproveitando que o dia dos namorados tá chegando e que esse será o nosso primeiro, eu perguntei se podia ir até São Paulo... | 21:45
 <Lice> Se é que ela mora em São Paulo pra começo de conversa, né? | 21:46
 <Mano> Imagina se essa garota, na verdade, for um careca barrigudo que é secretamente apaixonado pela Juquinha e usa IA para gerar uma voz | 21:47
@@ -179,6 +179,7 @@ Né?
 ::: whatsapp Meu bem
 :foto img/personagens/apresentacao/lorena-whats.png
 :fundo fragoso
+:eu eduarda
 < Duda? | 22:02
 < Tá muito ocupada? | 22:02
 < Desculpa não ter te dado muita atenção mais cedo, hoje o trabalho exigiu mais de mim, mas agora tô aqui, pode falar? | 22:03
