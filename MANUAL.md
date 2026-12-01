@@ -2,7 +2,7 @@
 
 Este manual contém todas as instruções e exemplos práticos para criar capítulos, formatar posts do X/Twitter, diálogos de WhatsApp, trilhas sonoras do Spotify, pontos de vista e cadastrar personagens com seus perfis e grupos.
 
-> O site tem várias histórias, cada uma em sua pasta (`error/`, `espadotea/`). Todos os caminhos citados abaixo (`chapters/`, `personagens.json`, `instagram.json`, `img/`) são **dentro da pasta da história**. Veja o [README](README.md) para criar uma nova história.
+> O site tem várias histórias, cada uma em sua pasta (`error/`, `espatodea/`). Todos os caminhos citados abaixo (`chapters/`, `personagens.json`, `instagram.json`, `img/`) são **dentro da pasta da história**. Veja o [README](README.md) para criar uma nova história.
 
 ---
 
@@ -368,7 +368,7 @@ Cada personagem pode ter `"apelido"` (texto) e/ou `"apelidos"` (lista). Todos vi
 
 ```javascript
 window.SITE_CONFIG = Object.assign(window.SITE_CONFIG || {}, {
-  title: "ESPADOTEA",
+  title: "ESPATÓDEA",
   subtitle: "",              // opcional; ~trecho~ vira texto riscado na digitação
   sinopse: ["Parágrafo 1", "Parágrafo 2"],
   idPrefix: "esp-"           // separa comentários/reações/leituras e progresso entre histórias

@@ -7,12 +7,12 @@ Site estático (HTML/CSS/JS puro) para publicar no GitHub Pages. A página inici
     css/, js/app.js     código compartilhado por todas as histórias
     js/config.js        config compartilhada (autora, Supabase)
     error/              história "Error 404" (com a animação de intro 404)
-    espadotea/          história "Espadotea"
+    espatodea/          história "Espatódea"
 
 Cada pasta de história contém: `index.html`, `story.js` (título, sinopse, `idPrefix`), `chapters/`, e opcionalmente `personagens.json`, `instagram.json` e `img/`. Os caminhos de imagem nos capítulos e JSONs são relativos à pasta da história (ex.: `img/personagens/x.png`).
 
 ## Adicionar uma nova história
-1. Copie a pasta `espadotea/` para `minha-historia/` e edite `story.js` (use um `idPrefix` único, ex.: `"minha-"`, para separar comentários/reações/leituras no Supabase e o progresso de leitura).
+1. Copie a pasta `espatodea/` para `minha-historia/` e edite `story.js` (use um `idPrefix` único, ex.: `"minha-"`, para separar comentários/reações/leituras no Supabase e o progresso de leitura).
 2. Ajuste o `<title>` e o texto do `.brand` no `index.html` da pasta.
 3. Adicione um card em `index.html` (raiz) apontando para `minha-historia/`.
 
@@ -57,7 +57,7 @@ Os capítulos são carregados via `fetch`, então é preciso um servidor (não a
 
     python -m http.server 8000 --bind 127.0.0.1
 
-Acesse http://127.0.0.1:8000 (hub), `/error/` ou `/espadotea/`.
+Acesse http://127.0.0.1:8000 (hub), `/error/` ou `/espatodea/`.
 
 ## Publicar no GitHub Pages
 1. Crie um repositório **público** e suba o conteúdo desta pasta.
