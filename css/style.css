@@ -288,6 +288,10 @@ a { color: var(--accent); }
 .para-panel > .notice { padding-top: 10px; padding-bottom: 0; }
 .para-panel > .comment-form { padding-bottom: 14px; }
 
+/* comentários do capítulo (fim da página) */
+.chapter-comments { margin: 0 0 32px; }
+.chapter-comments-btn { width: 100%; text-align: center; padding: 10px 14px; }
+
 .comment-list { list-style: none; padding: 0; margin: 0 0 12px; }
 .para-comment-list { margin-bottom: 12px; }
 .comment { padding: 10px 12px; border: 1px solid var(--border); border-left: 2px solid var(--code); border-radius: 1px; background: var(--bg); margin-bottom: 6px; }

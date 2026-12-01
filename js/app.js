@@ -1217,8 +1217,15 @@
     return wrap;
   }
 
+  // Comentários do capítulo inteiro, no fim da página (paragraph_index = -1, o padrão da tabela).
+  // Os comentários por parágrafo usam índices >= 0, então não se misturam.
   function renderComments(chapter) {
-    return document.createDocumentFragment(); // comentários agora são por parágrafo
+    if (!commentsEnabled()) return document.createDocumentFragment();
+    var wrap = el("section", { "class": "chapter-comments" });
+    var btn = el("button", { type: "button", "class": "btn chapter-comments-btn" }, "Comentar o capítulo");
+    btn.addEventListener("click", function () { toggleParaPanel(wrap, chapter.id, -1); });
+    wrap.appendChild(btn);
+    return wrap;
   }
 
   // ---------- nota da autora ----------
@@ -1942,7 +1949,7 @@
           nav.appendChild(el("a", { "class": "btn", href: "#/" }, "Índice"));
           nav.appendChild(navLink("Próximo →", chapters[idx + 1]));
           art.appendChild(nav);
-          art.appendChild(renderComments(c));
+          art.appendChild(renderComments({ id: cid }));
 
           view.replaceChildren(art);
           window.scrollTo(0, 0);
