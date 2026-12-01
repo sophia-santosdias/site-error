@@ -1048,14 +1048,153 @@
     return !!(c && /^https:\/\/[\w-]+\.supabase\.co$/.test(c.url || "") && c.anonKey);
   }
 
-  function commentItem(c) {
-    var li = el("li", { "class": "comment" });
+  // ---------- sessão da autora (Supabase Auth) ----------
+  // Leitores comentam sem login. Só a autora entra (e-mail + senha, conta criada por você no Supabase).
+  // A senha nunca é guardada aqui: o Supabase devolve tokens, e quem decide o que a autora pode fazer
+  // são as regras do banco (supabase/setup.sql) — a checagem abaixo só esconde/mostra botões.
+  var SESSION_KEY = "author_session"; // compartilhada entre as histórias (sem prefixo)
+  var AUTHOR_NAME = (cfg.author && cfg.author.name) || "Autora";
+
+  function readSession() {
+    try { return JSON.parse(store(SESSION_KEY) || "null"); } catch (e) { return null; }
+  }
+  function saveSession(s) { store(SESSION_KEY, s ? JSON.stringify(s) : ""); }
+
+  function jwtClaims(token) {
+    try {
+      return JSON.parse(atob(String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    } catch (e) { return null; }
+  }
+  function authorLoggedIn() {
+    var s = readSession();
+    var cl = s && jwtClaims(s.access_token);
+    return !!(cl && cl.app_metadata && cl.app_metadata.role === "author");
+  }
+
+  function authApi(path, body, token) {
+    var c = cfg.comments;
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 10000);
+    var headers = { apikey: c.anonKey, "Content-Type": "application/json" };
+    if (token) headers.Authorization = "Bearer " + token;
+    return fetch(c.url + "/auth/v1/" + path, {
+      method: "POST", headers: headers, body: JSON.stringify(body || {}), signal: ctrl.signal
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("http");
+      return r;
+    });
+  }
+  function storeTokens(d) {
+    saveSession({
+      access_token: d.access_token,
+      refresh_token: d.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600)
+    });
+  }
+
+  function authorLogin(email, password) {
+    return authApi("token?grant_type=password", { email: email, password: password })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        storeTokens(d);
+        if (!authorLoggedIn()) { saveSession(null); throw new Error("not author"); }
+      });
+  }
+  function authorLogout() {
+    var s = readSession();
+    saveSession(null);
+    if (s) authApi("logout", {}, s.access_token).catch(function () {});
+  }
+
+  // token válido (renova pelo refresh_token quando falta menos de 1 min)
+  function freshToken() {
+    var s = readSession();
+    if (!s) return Promise.reject(new Error("no session"));
+    if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s.access_token);
+    return authApi("token?grant_type=refresh_token", { refresh_token: s.refresh_token })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { storeTokens(d); return d.access_token; })
+      .catch(function (e) { saveSession(null); throw e; });
+  }
+  // como api(), mas autenticada como autora
+  function authorApi(path, options) {
+    return freshToken().then(function (tok) {
+      options = options || {};
+      options.headers = Object.assign({ Authorization: "Bearer " + tok }, options.headers || {});
+      return api(path, options);
+    });
+  }
+
+  // ctx = { chapterId, paraIdx, reload }. replies = lista de respostas (null = já é uma resposta).
+  function commentItem(c, replies, ctx) {
+    var li = el("li", { "class": "comment" + (c.is_author ? " comment-author" : "") });
     var head = el("div", { "class": "comment-head" });
-    head.appendChild(el("strong", null, c.author));
+    var who = el("span");
+    who.appendChild(el("strong", null, c.author));
+    if (c.is_author) who.appendChild(el("span", { "class": "comment-badge" }, "autora"));
+    head.appendChild(who);
     head.appendChild(el("span", { "class": "comment-date" }, new Date(c.created_at).toLocaleDateString("pt-BR")));
     li.appendChild(head);
     li.appendChild(el("p", null, c.body));
+
+    if (ctx && c.id != null && authorLoggedIn()) {
+      var actions = el("div", { "class": "comment-actions" });
+      var replyForm = null;
+      if (replies) { // só comentário raiz recebe resposta (uma camada)
+        var rbtn = el("button", { type: "button", "class": "comment-action" }, "Responder");
+        rbtn.addEventListener("click", function () {
+          if (replyForm) { replyForm.remove(); replyForm = null; return; }
+          replyForm = buildReplyForm(c, ctx);
+          li.appendChild(replyForm);
+          replyForm.querySelector("textarea").focus({ preventScroll: true });
+        });
+        actions.appendChild(rbtn);
+      }
+      var dbtn = el("button", { type: "button", "class": "comment-action comment-action-del" }, "Apagar");
+      dbtn.addEventListener("click", function () {
+        if (!window.confirm(replies && replies.length ? "Apagar este comentário e as respostas dele?" : "Apagar este comentário?")) return;
+        dbtn.disabled = true;
+        authorApi("comments?id=eq." + encodeURIComponent(c.id), { method: "DELETE", headers: { Prefer: "return=representation" } })
+          .then(function (r) { return r.json(); })
+          .then(function (rows) { if (!rows.length) throw new Error("nada apagado"); ctx.reload(); })
+          .catch(function () { dbtn.disabled = false; dbtn.textContent = "Erro ao apagar"; });
+      });
+      actions.appendChild(dbtn);
+      li.appendChild(actions);
+    }
+
+    if (replies && replies.length) {
+      var ul = el("ul", { "class": "comment-replies" });
+      replies.forEach(function (r) { ul.appendChild(commentItem(r, null, ctx)); });
+      li.appendChild(ul);
+    }
     return li;
+  }
+
+  function buildReplyForm(parent, ctx) {
+    var form = el("form", { "class": "comment-form comment-reply-form", autocomplete: "off" });
+    var ta = el("textarea", { maxlength: "2000", required: "required", rows: "2", placeholder: "Responder como autora...", "aria-label": "Resposta" });
+    var btn = el("button", { type: "submit", "class": "btn primary" }, "Publicar resposta");
+    var msg = el("p", { "class": "notice", role: "status" });
+    [ta, btn, msg].forEach(function (n) { form.appendChild(n); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = ta.value.trim();
+      if (!text) return;
+      btn.disabled = true;
+      msg.textContent = "Enviando...";
+      authorApi("comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({
+          chapter_id: ctx.chapterId, paragraph_index: ctx.paraIdx,
+          author: AUTHOR_NAME, body: text, parent_id: parent.id, is_author: true
+        })
+      }).then(function () { ctx.reload(); })
+        .catch(function () { msg.textContent = "Erro ao responder. Entre de novo e tente outra vez."; btn.disabled = false; });
+    });
+    return form;
   }
 
   // ---------- comentários por parágrafo ----------
@@ -1088,14 +1227,21 @@
     function loadComments() {
       list.innerHTML = "";
       status.textContent = "Carregando...";
-      api("comments?select=author,body,created_at&chapter_id=eq." +
+      api("comments?select=id,author,body,created_at,parent_id,is_author&chapter_id=eq." +
           encodeURIComponent(chapterId) +
           "&paragraph_index=eq." + paraIdx +
-          "&order=created_at.asc&limit=100")
+          "&order=created_at.asc&limit=200")
         .then(function (r) { return r.json(); })
         .then(function (rows) {
           status.textContent = rows.length ? "" : "Nenhum comentário ainda.";
-          rows.forEach(function (row) { list.appendChild(commentItem(row)); });
+          var kids = {};
+          rows.forEach(function (row) {
+            if (row.parent_id != null) (kids[row.parent_id] = kids[row.parent_id] || []).push(row);
+          });
+          var ctx = { chapterId: chapterId, paraIdx: paraIdx, reload: loadComments };
+          rows.forEach(function (row) {
+            if (row.parent_id == null) list.appendChild(commentItem(row, kids[row.id] || [], ctx));
+          });
         })
         .catch(function () { status.textContent = "Não foi possível carregar."; });
     }
@@ -2019,6 +2165,45 @@
   });
 
   document.getElementById("brand").textContent = cfg.title;
+
+  // ---------- login da autora (rodapé) ----------
+  function initAuthorLogin() {
+    var foot = document.querySelector(".footer");
+    if (!foot || !commentsEnabled()) return;
+    var box = el("div", { "class": "author-login" });
+    foot.appendChild(box);
+
+    if (authorLoggedIn()) {
+      box.appendChild(el("span", null, "autora conectada · "));
+      var out = el("button", { type: "button", "class": "author-login-link" }, "sair");
+      out.addEventListener("click", function () { authorLogout(); location.reload(); });
+      box.appendChild(out);
+      return;
+    }
+
+    var open = el("button", { type: "button", "class": "author-login-link" }, "entrar (autora)");
+    box.appendChild(open);
+    open.addEventListener("click", function () {
+      open.remove();
+      var form = el("form", { "class": "author-login-form" });
+      var email = el("input", { type: "email", required: "required", autocomplete: "username", placeholder: "e-mail", "aria-label": "E-mail" });
+      var pass = el("input", { type: "password", required: "required", autocomplete: "current-password", placeholder: "senha", "aria-label": "Senha" });
+      var go = el("button", { type: "submit", "class": "btn" }, "Entrar");
+      var msg = el("p", { "class": "notice", role: "status" });
+      [email, pass, go, msg].forEach(function (n) { form.appendChild(n); });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        go.disabled = true;
+        msg.textContent = "";
+        authorLogin(email.value.trim(), pass.value)
+          .then(function () { location.reload(); })
+          .catch(function () { msg.textContent = "Não foi possível entrar."; go.disabled = false; });
+      });
+      box.appendChild(form);
+      email.focus();
+    });
+  }
+  initAuthorLogin();
 
   fetch("chapters/chapters.json" + _bv)
     .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })

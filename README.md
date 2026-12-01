@@ -74,5 +74,23 @@ O leitor informa só nome e comentário. Todo comentário entra como **pendente*
 
 A chave anon é pública por natureza. A segurança vem das regras do banco: o público só consegue ler comentários aprovados e enviar novos (sempre pendentes), nunca editar, apagar nem se auto-aprovar.
 
+## Respostas da autora (login só para ela)
+
+Os leitores continuam comentando sem login. Uma única conta, a da autora, vale para todas as histórias e permite **responder** (uma camada) e **apagar** comentários.
+
+1. Rode de novo `supabase/setup.sql` no SQL Editor (o bloco "RESPOSTAS DA AUTORA" é seguro de repetir).
+2. No Supabase: **Authentication → Users → Add user**, com o e-mail e uma senha forte e única da autora.
+3. Marque a conta como autora, rodando uma vez no SQL Editor (troque o e-mail):
+   ```sql
+   update auth.users
+     set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"author"}'::jsonb
+     where email = 'email-da-autora@exemplo.com';
+   ```
+   Use `app_metadata`, nunca `user_metadata` (o próprio usuário consegue editar esse).
+4. **Authentication → Sign In / Providers**: desligue **Allow new users to sign up**. Sem isso, qualquer pessoa poderia criar conta.
+5. No site, rodapé: **entrar (autora)**. Depois de entrar, cada comentário ganha **Responder** e **Apagar**. A resposta aparece com o selo "autora" para todos os leitores.
+
+A autora é identificada pelo papel no token, e quem impõe isso é o banco (RLS), não o navegador: o leitor (`anon`) não consegue gravar `parent_id` nem `is_author`, e só a autora consegue inserir respostas e apagar.
+
 ## Ideias de interações futuras
 Reações por capítulo, favoritar trechos, busca, contagem de palavras/tempo de leitura, mapa de personagens, notas do autor no fim do capítulo.

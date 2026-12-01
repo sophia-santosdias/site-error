@@ -288,6 +288,39 @@ a { color: var(--accent); }
 .para-panel > .notice { padding-top: 10px; padding-bottom: 0; }
 .para-panel > .comment-form { padding-bottom: 14px; }
 
+/* resposta da autora */
+.comment-author { border-left-color: var(--accent); }
+.comment-badge {
+  margin-left: 8px; padding: 1px 6px; border-radius: 2px;
+  background: var(--accent); color: var(--on-accent);
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.comment-replies { list-style: none; margin: 8px 0 0; padding: 0 0 0 14px; border-left: 1px dashed var(--border); }
+.comment-replies .comment { margin-bottom: 4px; }
+.comment-actions { display: flex; gap: 12px; margin-top: 6px; }
+.comment-action {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font-family: var(--mono); font-size: .74rem; color: var(--muted);
+}
+.comment-action:hover { color: var(--accent); }
+.comment-action:disabled { opacity: .5; cursor: default; }
+.comment-reply-form { margin-top: 8px; }
+
+/* login da autora (rodapé) */
+.author-login { margin-top: 10px; }
+.author-login-link {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; color: var(--muted); text-decoration: underline;
+}
+.author-login-link:hover { color: var(--accent); }
+.author-login-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+.author-login-form input {
+  font: inherit; font-size: 13px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 2px; padding: 6px 9px; max-width: 180px;
+}
+.author-login-form input:focus { border-color: var(--accent); outline: none; }
+.author-login-form .notice { width: 100%; margin: 0; }
+
 /* comentários do capítulo (fim da página) */
 .chapter-comments { margin: 0 0 32px; }
 .chapter-comments-btn { width: 100%; text-align: center; padding: 10px 14px; }
@@ -315,6 +348,7 @@ a { color: var(--accent); }
   text-align: center; color: var(--muted); font-family: var(--mono); font-size: 11px;
   padding: 24px; border-top: 1px solid var(--border); letter-spacing: .06em;
 }
+@media (max-width: 520px) { .footer { padding-bottom: 72px; } } /* a barra fixa do mobile não cobre o login da autora */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
