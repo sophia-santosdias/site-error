@@ -1058,7 +1058,11 @@
     if (existing) { existing.remove(); return; }
     var panel = buildParaPanel(chapterId, paraIdx);
     wrap.appendChild(panel);
-    panel.querySelector(".para-panel-name") && panel.querySelector(".para-panel-name").focus();
+    // preventScroll: o foco não pode rolar a página por conta própria (com scroll suave ele passava do ponto).
+    // Depois, rolagem mínima e instantânea só se o painel estiver cortado.
+    var nameInput = panel.querySelector(".para-panel-name");
+    if (nameInput) nameInput.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "nearest", behavior: "instant" });
   }
 
   function buildParaPanel(chapterId, paraIdx) {
