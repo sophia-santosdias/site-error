@@ -131,7 +131,7 @@ a { color: var(--accent); }
 }
 .sinopse p {
   font-family: var(--serif); font-size: 1rem; line-height: 1.75;
-  color: var(--text); margin: 0 0 .8em;
+  color: var(--text); margin: 0 0 .8em; text-align: justify; hyphens: auto;
 }
 .sinopse p:last-child { margin: 0; }
 .sinopse p:first-child { font-style: italic; }
@@ -201,6 +201,8 @@ a { color: var(--accent); }
 .meta-views { opacity: .75; }
 .chapter .text { font-size: var(--fs); }
 .chapter .text p { margin: 0 0 1.15em; hyphens: auto; }
+/* texto corrido justificado (só os parágrafos da narrativa; tweets, legendas e comentários ficam como estão) */
+.chapter .text .para-wrap > p { text-align: justify; }
 .chapter .text .para-wrap:first-child > p::first-letter {
   float: left; font-size: 3.6em; line-height: .8; padding: 8px 10px 0 0;
   color: var(--accent); font-weight: 900; font-family: var(--mono);
@@ -822,7 +824,7 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 }
 .author-note-body p {
   font-family: var(--serif); font-size: .93rem; line-height: 1.7;
-  color: var(--text); margin: .9em 0 0;
+  color: var(--text); margin: .9em 0 0; text-align: justify; hyphens: auto;
 }
 .author-note-body p:first-child { margin-top: .8em; }
 

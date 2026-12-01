@@ -197,9 +197,9 @@
 
   // Cor do balão de quem está na 1ª pessoa do chat (":eu nome")
   var WA_OUT_COLORS = {
-    "eduarda": "#486631e3", "duda": "#486631e3", "fragoso": "#486631e3",
-    "lorena": "#66635ef5", "lo": "#66635ef5", "ferette": "#66635ef5",
-    "emilia": "#1c6f94e3", "emília": "#1c6f94e3", "emi": "#1c6f94e3"
+    "eduarda": "#485e0f", "duda": "#485e0f", "fragoso": "#485e0f",
+    "lorena": "#66635e", "lo": "#66635e", "ferette": "#66635e",
+    "emilia": "#1c6f94", "emília": "#1c6f94", "emi": "#1c6f94"
   };
 
   // Renderiza grupo do WhatsApp no estilo celular/dark mode

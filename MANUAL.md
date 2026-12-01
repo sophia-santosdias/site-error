@@ -168,7 +168,7 @@ Simula chats diretos com o **mesmo visual dos grupos**: cabeçalho com foto e no
 - **Nome depois de `whatsapp`:** é o nome do contato no cabeçalho (sem nome, aparece "Conversa"). Não é ligado ao `personagens.json`.
 - **`:foto caminho`** — Foto do contato. Sem ela, aparece um círculo com a inicial do nome.
 - **`:fundo ...`** — Wallpaper do chat: `lorena` (Ferette), `duda` (Fragoso), um caminho de imagem ou `none`. Sem a linha, usa a nuvem com chuva binária.
-- **`:eu nome`** — Quem está na 1ª pessoa do chat (dona das mensagens `>`). Define a cor do balão enviado: `eduarda`/`duda` = `#486631e3`, `lorena` = `#66635ef5`, `emilia` = `#1c6f94e3`. Sem a linha, o balão fica no verde padrão. Também funciona em `::: grupo`.
+- **`:eu nome`** — Quem está na 1ª pessoa do chat (dona das mensagens `>`). Define a cor do balão enviado: `eduarda`/`duda` = `#485e0f`, `lorena` = `#66635e`, `emilia` = `#1c6f94`. Sem a linha, o balão fica no verde padrão. Também funciona em `::: grupo`.
 - **`< texto | hora`** — Mensagem do contato. **`> texto | hora`** — Mensagem sua (verde, com duplo check). **`= Texto`** — Chip de data.
 - **`[sticker ...]`** e **`[foto ...]`** funcionam como nos grupos.
 
