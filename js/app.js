@@ -956,6 +956,22 @@
     return wrap;
   }
 
+  // Cada bloco de tweet tem o seu próprio índice e o seu próprio painel de comentários.
+  // Fica em função separada para que wrap/pIdx não sejam compartilhados entre os blocos (closure).
+  function buildTweetBlock(title, inner, chapterId) {
+    var pIdx = _paraCount++;
+    var twNode = renderTweet(title, inner, chapterId, pIdx);
+    var wrap = el("div", { "class": "para-wrap" });
+    if (twNode.dataset.interactive !== "true" && commentsEnabled() && chapterId != null) {
+      var btn = el("button", { type: "button", "class": "para-comment-btn", "aria-label": "Comentar este trecho", "data-idx": String(pIdx) });
+      btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+      btn.addEventListener("click", function () { toggleParaPanel(wrap, chapterId, pIdx); });
+      wrap.appendChild(btn);
+    }
+    wrap.appendChild(twNode);
+    return wrap;
+  }
+
   function renderText(raw, chapterId, pData, igData) {
     resetParaCount();
     var box = el("div", { "class": "text" });
@@ -973,17 +989,7 @@
       }
       else if (kind === "whatsapp") box.appendChild(wrapWithComment(renderWhatsapp(title, inner), chapterId));
       else if (kind === "tweet" || kind === "twitter" || kind === "thread") {
-        var pIdx = _paraCount++;
-        var twNode = renderTweet(title, inner, chapterId, pIdx);
-        var wrap = el("div", { "class": "para-wrap" });
-        if (twNode.dataset.interactive !== "true" && commentsEnabled() && chapterId != null) {
-          var btn = el("button", { type: "button", "class": "para-comment-btn", "aria-label": "Comentar este trecho", "data-idx": String(pIdx) });
-          btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
-          btn.addEventListener("click", function () { toggleParaPanel(wrap, chapterId, pIdx); });
-          wrap.appendChild(btn);
-        }
-        wrap.appendChild(twNode);
-        box.appendChild(wrap);
+        box.appendChild(buildTweetBlock(title, inner, chapterId));
       }
       else if (kind === "instagram" || kind === "insta" || kind === "ig") {
         var igNode = renderIgBlock(title, inner, igData);
