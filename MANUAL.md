@@ -1,6 +1,8 @@
-# Manual de Criação de Capítulos e Personagens — Site Error 404
+# Manual de Criação de Capítulos e Personagens
 
 Este manual contém todas as instruções e exemplos práticos para criar capítulos, formatar posts do X/Twitter, diálogos de WhatsApp, trilhas sonoras do Spotify, pontos de vista e cadastrar personagens com seus perfis e grupos.
+
+> O site tem várias histórias, cada uma em sua pasta (`error/`, `espadotea/`). Todos os caminhos citados abaixo (`chapters/`, `personagens.json`, `instagram.json`, `img/`) são **dentro da pasta da história**. Veja o [README](README.md) para criar uma nova história.
 
 ---
 
@@ -360,18 +362,15 @@ Cada personagem pode ter `"apelido"` (texto) e/ou `"apelidos"` (lista). Todos vi
 
 ---
 
-## 3. Configurações Globais (`js/config.js`)
+## 3. Configurações (`js/config.js` e `<historia>/story.js`)
 
-No arquivo `js/config.js` você define os metadados da história e a lista de capítulos:
+`js/config.js` guarda o que é **compartilhado** (autora e Supabase). Os dados de cada história ficam em `<historia>/story.js`; a lista de capítulos fica em `<historia>/chapters/chapters.json`:
 
 ```javascript
-window.CONFIG = {
-  title: "Error 404",
-  author: "Sophia Dias",
-  sinopse: "Sinopse da história...",
-  chapters: [
-    { id: "01", title: "Capítulo 1", file: "chapters/01.txt" },
-    { id: "02", title: "Capítulo 2", file: "chapters/02.txt" }
-  ]
-};
+window.SITE_CONFIG = Object.assign(window.SITE_CONFIG || {}, {
+  title: "ESPADOTEA",
+  subtitle: "",              // opcional; ~trecho~ vira texto riscado na digitação
+  sinopse: ["Parágrafo 1", "Parágrafo 2"],
+  idPrefix: "esp-"           // separa comentários/reações/leituras e progresso entre histórias
+});
 ```

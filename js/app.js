@@ -5,6 +5,9 @@
   var _bv = BUILD_VER ? "?v=" + BUILD_VER : "";
 
   var cfg = window.SITE_CONFIG;
+  // Prefixo por história: separa comentários/reações/views (Supabase) e o progresso (localStorage)
+  // entre histórias. Vazio na história "Error" para manter os dados já existentes.
+  var P = cfg.idPrefix || "";
   var view = document.getElementById("view");
   var progress = document.getElementById("progress");
   var chapters = [];
@@ -17,11 +20,11 @@
     } catch (e) { return null; }
   }
   function readSet() {
-    try { return JSON.parse(store("read") || "[]"); } catch (e) { return []; }
+    try { return JSON.parse(store(P + "read") || "[]"); } catch (e) { return []; }
   }
   function markRead(id) {
     var s = readSet();
-    if (s.indexOf(id) === -1) { s.push(id); store("read", JSON.stringify(s)); }
+    if (s.indexOf(id) === -1) { s.push(id); store(P + "read", JSON.stringify(s)); }
   }
 
   // ---------- helpers de DOM (sem innerHTML => sem XSS) ----------
@@ -1873,7 +1876,7 @@
       box.appendChild(sinopseEl);
     }
 
-    var last = store("last");
+    var last = store(P + "last");
     var target = chapters.filter(function (c) { return c.id === last; })[0];
     if (target) box.appendChild(el("a", { "class": "btn primary", href: "#/cap/" + target.id }, "Continuar: " + target.title));
     else if (chapters.length) box.appendChild(el("a", { "class": "btn primary", href: "#/cap/" + chapters[0].id }, "Começar a ler"));
@@ -1904,7 +1907,7 @@
     if (idx === -1) { location.hash = "#/"; return; }
     var c = chapters[idx];
     document.title = c.title + " · " + cfg.title;
-    store("last", c.id);
+    store(P + "last", c.id);
 
     Promise.all([loadPersonagensData(), loadInstagramData()]).then(function (res) {
       var pData = res[0], igData = res[1];
@@ -1918,10 +1921,11 @@
           var viewsEl = el("span", { "class": "meta-views" });
           metaEl.appendChild(viewsEl);
           art.appendChild(metaEl);
-          art.appendChild(renderText(raw, c.id, pData, igData));
-          trackView(c.id, viewsEl);
+          var cid = P + c.id; // id usado no Supabase
+          art.appendChild(renderText(raw, cid, pData, igData));
+          trackView(cid, viewsEl);
 
-          art.appendChild(renderReactions(c));
+          art.appendChild(renderReactions({ id: cid }));
 
           var nav = el("nav", { "class": "nav" });
           nav.appendChild(navLink("← Anterior", chapters[idx - 1]));
@@ -1962,7 +1966,7 @@
     var isChars = location.hash === "#/personagens";
     var isIg = location.hash === "#/instagram";
     mbHome.classList.toggle("active", !isChars && !isIg);
-    mbChars.classList.toggle("active", isChars);
+    if (mbChars) mbChars.classList.toggle("active", isChars);
     if (mbIg) mbIg.classList.toggle("active", isIg);
   }
 

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error 404</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-theme="light">
+
+  <!-- ── INTRO OVERLAY (erro 404 → site) ─────────────────────────────── -->
+  <div id="intro-overlay" aria-hidden="true">
+    <p class="intro-label">// página não encontrada</p>
+    <div class="intro-code">404</div>
+    <p class="intro-msg">PAGE AND PHOTO NOT FOUND</p>
+  </div>
+  <!-- ──────────────────────────────────────────────────────────────────── -->
+
+  <div id="progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#/" id="brand">Minha História</a>
+    <div class="tools">
+      <a class="btn" href="../">Histórias</a>
+      <a class="btn" href="#/personagens">Personagens</a>
+      <a class="btn" href="#/instagram">Instagram</a>
+      <button type="button" id="font-down" aria-label="Diminuir fonte">A−</button>
+      <button type="button" id="font-up" aria-label="Aumentar fonte">A+</button>
+      <select id="theme" aria-label="Tema">
+        <option value="light">Glitch</option>
+        <option value="dark">Neon</option>
+        <option value="claro">Claro</option>
+        <option value="acessivel">Acessível</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="view" class="container" tabindex="-1"></main>
+
+  <footer class="footer">// use ← → para trocar de capítulo</footer>
+
+  <nav class="mobile-bar" id="mobile-bar" aria-label="Navegação">
+    <a href="#/" id="mb-home">
+      <span class="mb-icon">⌂</span>
+      <span>Início</span>
+    </a>
+    <a href="#/personagens" id="mb-chars">
+      <span class="mb-icon">◉</span>
+      <span>Personagens</span>
+    </a>
+    <a href="#/instagram" id="mb-ig">
+      <span class="mb-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+      <span>Instagram</span>
+    </a>
+    <a href="#/" id="mb-theme-toggle">
+      <span class="mb-icon" id="mb-theme-icon">◑</span>
+      <span>Tema</span>
+    </a>
+  </nav>
+
+  <script src="../js/config.js?v=BUILD"></script>
+  <!-- config.local.js é ignorado pelo git; use-o para chaves locais/produção -->
+  <script src="../js/config.local.js?v=BUILD" onerror="void 0"></script>
+  <script src="story.js?v=BUILD"></script>
+  <script src="../js/app.js?v=BUILD"></script>
+
+  <script>
+  /* ── Intro overlay: tela de erro 404 → site ─────────────────────── */
+  (function () {
+    var overlay = document.getElementById('intro-overlay');
+    if (!overlay) return;
+
+    // aplica tema salvo antes de qualquer coisa
+    try {
+      var t = localStorage.getItem('theme');
+      if (t && ['light','dark','claro','acessivel','terminal'].indexOf(t) !== -1)
+        document.body.setAttribute('data-theme', t);
+    } catch(e) {}
+
+    // trava scroll do site enquanto a intro está ativa
+    document.body.style.overflow = 'hidden';
+
+    var dismissed = false;
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+      // fase 1: glitch rápido
+      overlay.classList.add('intro-glitch');
+      // fase 2: depois do glitch, fade + remove
+      setTimeout(function () {
+        overlay.classList.add('intro-out');
+        document.body.style.overflow = '';
+        overlay.addEventListener('transitionend', function () {
+          overlay.classList.add('intro-gone');
+        }, { once: true });
+      }, 500);
+    }
+
+    // auto-dismiss após 3.8s se o usuário não interagir
+    var autoTimer = setTimeout(dismiss, 3800);
+
+    // clique, toque ou qualquer tecla dispensa a intro
+    overlay.addEventListener('click', function () { clearTimeout(autoTimer); dismiss(); });
+    document.addEventListener('keydown', function () { clearTimeout(autoTimer); dismiss(); }, { once: true });
+    document.addEventListener('touchstart', function () { clearTimeout(autoTimer); dismiss(); }, { once: true, passive: true });
+  })();
+  </script>
+</body>
+</html>

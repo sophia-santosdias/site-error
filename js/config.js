@@ -1,15 +1,8 @@
-// Configurações do site. Edite aqui.
+// Configurações COMPARTILHADAS por todas as histórias do site.
+// Título, sinopse e demais dados de cada história ficam em <historia>/story.js.
 // Para desenvolvimento local: copie este arquivo como js/config.local.js
 // e preencha url e anonKey lá. O arquivo config.local.js é ignorado pelo git.
 window.SITE_CONFIG = {
-  title: "ERROR 404",
-  subtitle: "~PAGE~ PHOTO NOT FOUND",
-  sinopse: [
-    "\"Lo, eu amo sua voz, amo seu jeito, amo o que a gente tem, mas eu cansei de namorar uma tela estática\".",
-    "Depois de dez meses, Eduarda conhece quase tudo sobre a mulher por quem está apaixonada.",
-    "Tudo, exceto a verdade."
-  ],
-
   // Nome e avatar da autora (aparecem nas notas de autoria nos capítulos)
   author: {
     name: "Sophia",      // seu nome / apelido

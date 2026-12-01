@@ -1659,3 +1659,34 @@ body.ig-modal-open { overflow: hidden; }
   background: rgba(0, 0, 0, .45); border-radius: 8px; color: #fff; opacity: 1;
 }
 @media (max-width: 600px) { .wa-photo { width: 220px; } }
+
+/* ══════════════════════════════════════════════
+   HUB — página inicial com as histórias
+   ══════════════════════════════════════════════ */
+.hub-title {
+  font-family: var(--mono); font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 900; text-transform: uppercase; letter-spacing: .04em;
+  line-height: 1.1; margin: 8px 0 4px;
+  color: #ffffff;
+  text-shadow: 3px 0 0 var(--accent), -3px 0 0 var(--code);
+}
+.hub-sub { font-family: var(--mono); font-size: .9rem; color: var(--code); margin: 0 0 28px; }
+.hub-sub::before { content: "> "; color: var(--muted); }
+.story-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.story-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px 20px;
+  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--code);
+  color: var(--text); text-decoration: none; border-radius: 2px;
+  transition: transform .15s, border-color .15s;
+}
+.story-card:hover, .story-card:focus-visible { border-left-color: var(--accent); transform: translateX(4px); }
+.story-card-name {
+  font-family: var(--mono); font-size: 1.3rem; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--accent);
+}
+.story-card-desc { font-size: .95rem; line-height: 1.6; color: var(--text); }
+.story-card-go { font-family: var(--mono); font-size: .8rem; color: var(--code); }
+.story-card--error .story-card-name { text-shadow: 2px 0 0 var(--code); }
+@media (prefers-reduced-motion: reduce) { .story-card { transition: none; } }
+.story-card--soon { opacity: .55; border-left-color: var(--border); }
+.story-card--soon:hover { transform: none; border-left-color: var(--border); }

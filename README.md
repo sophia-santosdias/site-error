@@ -1,10 +1,24 @@
-# Site de leitura de história
+# Site de leitura de histórias
 
-Site estático (HTML/CSS/JS puro) para publicar no GitHub Pages.
+Site estático (HTML/CSS/JS puro) para publicar no GitHub Pages. A página inicial (`index.html`) lista as histórias; cada uma vive na sua pasta.
+
+## Estrutura
+    index.html          página inicial (links para as histórias)
+    css/, js/app.js     código compartilhado por todas as histórias
+    js/config.js        config compartilhada (autora, Supabase)
+    error/              história "Error 404" (com a animação de intro 404)
+    espadotea/          história "Espadotea"
+
+Cada pasta de história contém: `index.html`, `story.js` (título, sinopse, `idPrefix`), `chapters/`, e opcionalmente `personagens.json`, `instagram.json` e `img/`. Os caminhos de imagem nos capítulos e JSONs são relativos à pasta da história (ex.: `img/personagens/x.png`).
+
+## Adicionar uma nova história
+1. Copie a pasta `espadotea/` para `minha-historia/` e edite `story.js` (use um `idPrefix` único, ex.: `"minha-"`, para separar comentários/reações/leituras no Supabase e o progresso de leitura).
+2. Ajuste o `<title>` e o texto do `.brand` no `index.html` da pasta.
+3. Adicione um card em `index.html` (raiz) apontando para `minha-historia/`.
 
 ## Adicionar um capítulo
-1. Crie `chapters/03.txt` com o texto. Parágrafos são separados por linha em branco; `---` sozinho vira separador de cena; `*itálico*` e `**negrito**` funcionam.
-2. Registre em `chapters/chapters.json`:
+1. Crie `<historia>/chapters/03.txt` com o texto. Parágrafos são separados por linha em branco; `---` sozinho vira separador de cena; `*itálico*` e `**negrito**` funcionam.
+2. Registre em `<historia>/chapters/chapters.json`:
    `{ "id": "3", "title": "Capítulo 3 – Título", "file": "03.txt" }`
 
 O `id` é usado na URL e no mapeamento dos comentários, então não o altere depois de publicado.
@@ -43,7 +57,7 @@ Os capítulos são carregados via `fetch`, então é preciso um servidor (não a
 
     python -m http.server 8000 --bind 127.0.0.1
 
-Acesse http://127.0.0.1:8000
+Acesse http://127.0.0.1:8000 (hub), `/error/` ou `/espadotea/`.
 
 ## Publicar no GitHub Pages
 1. Crie um repositório **público** e suba o conteúdo desta pasta.
@@ -55,7 +69,7 @@ O leitor informa só nome e comentário. Todo comentário entra como **pendente*
 1. Crie uma conta gratuita em https://supabase.com e um novo projeto.
 2. No projeto: **SQL Editor → New query**, cole o conteúdo de `supabase/setup.sql` e clique em **Run**.
 3. Em **Project Settings → API**, copie a *Project URL* e a chave **anon / publishable**.
-4. Preencha `js/config.js` (`url` e `anonKey`). Nunca use a chave `service_role` / `secret` no site.
+4. Preencha `js/config.js` (`url` e `anonKey`). Nunca use a chave `service_role` / `secret` no site. Os ids de capítulo aceitos pelo banco têm até 20 caracteres (`idPrefix` + `id`).
 5. Para moderar: **Table Editor → comments**. Marque `approved` para publicar, ou apague a linha para remover.
 
 A chave anon é pública por natureza. A segurança vem das regras do banco: o público só consegue ler comentários aprovados e enviar novos (sempre pendentes), nunca editar, apagar nem se auto-aprovar.
