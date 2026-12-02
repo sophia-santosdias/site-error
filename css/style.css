@@ -6,7 +6,7 @@
 :root {
   --fs: 19px;
   --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, Menlo, monospace;
-  --serif: "Aptos", "Nunito", system-ui, sans-serif;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
 }
 
 /* Glitch (padrão) */
