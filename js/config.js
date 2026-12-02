@@ -3,9 +3,9 @@
 // Para desenvolvimento local: copie este arquivo como js/config.local.js
 // e preencha url e anonKey lá. O arquivo config.local.js é ignorado pelo git.
 window.SITE_CONFIG = {
-  // Nome e avatar da autora (aparecem nas notas de autoria nos capítulos)
+  // Nome da autora: aparece nas respostas aos comentários (ao lado do selo "autora")
   author: {
-    name: "Sophia",      // seu nome / apelido
+    name: "usuária anônima",      // seu nome / apelido
     avatar: ""           // caminho para uma foto (ex: "img/autora.jpg") — deixe "" para usar inicial
   },
 
