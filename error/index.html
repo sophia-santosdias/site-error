@@ -8,14 +8,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="intro.css?v=BUILD">
 </head>
 <body data-theme="light">
 
   <!-- ── INTRO OVERLAY (erro 404 → site) ─────────────────────────────── -->
   <div id="intro-overlay" aria-hidden="true">
-    <p class="intro-label">// página não encontrada</p>
-    <div class="intro-code">404</div>
-    <p class="intro-msg">PAGE AND PHOTO NOT FOUND</p>
+    <div class="intro-page">
+      <p class="intro-label">// página não encontrada</p>
+      <div class="intro-code">404</div>
+      <p class="intro-msg">PAGE AND PHOTO NOT FOUND</p>
+      <p class="intro-err">ERR_PHOTO_NOT_FOUND</p>
+      <span class="intro-reload">Recarregar</span>
+    </div>
+    <div class="intro-noise"></div>
+    <div class="intro-tear"></div>
   </div>
   <!-- ──────────────────────────────────────────────────────────────────── -->
 
@@ -99,8 +106,8 @@
       }, 500);
     }
 
-    // auto-dismiss após 3.8s se o usuário não interagir
-    var autoTimer = setTimeout(dismiss, 3800);
+    // auto-dismiss após 4.5s se o usuário não interagir (tempo para o susto "pegar")
+    var autoTimer = setTimeout(dismiss, 4500);
 
     // clique, toque ou qualquer tecla dispensa a intro
     overlay.addEventListener('click', function () { clearTimeout(autoTimer); dismiss(); });

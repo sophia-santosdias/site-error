@@ -1,0 +1,141 @@
+/* Intro da história "Error 404": parece uma página de erro de verdade (fundo branco),
+   treme, tem ruído e uma barra de inversão. Só o Error usa este arquivo.
+   Segurança: no máximo 1 flash na entrada e 1 na saída (< 3 por segundo, WCAG 2.3.1);
+   com "reduzir movimento" ativo nada pisca nem treme. */
+
+#intro-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #ffffff; color: #000000;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; cursor: pointer;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  transition: opacity .35s ease;
+  animation: intro-enter .5s steps(1) forwards;
+}
+#intro-overlay.intro-out  { opacity: 0; pointer-events: none; }
+#intro-overlay.intro-gone { display: none; }
+
+/* um único quadro preto na entrada, como uma página que "quebrou" ao carregar */
+@keyframes intro-enter {
+  0%   { background: #000; }
+  7%   { background: #fff; }
+  100% { background: #fff; }
+}
+
+.intro-page {
+  position: relative; z-index: 2; text-align: center;
+  padding: 24px; max-width: 640px;
+  opacity: 0; animation: intro-show 0s steps(1) .12s forwards, intro-shake 2.4s steps(1) .9s infinite;
+}
+@keyframes intro-show { to { opacity: 1; } }
+
+/* o conjunto todo treme em rajadas curtas */
+@keyframes intro-shake {
+  0%, 62%, 100% { transform: none; }
+  64% { transform: translate(-10px, 3px) skewX(-4deg); }
+  66% { transform: translate(12px, -4px) skewX(3deg); }
+  68% { transform: translate(-6px, 6px); }
+  70% { transform: translate(9px, -2px) skewX(-2deg); }
+  72% { transform: none; }
+  88% { transform: translate(14px, 0) skewX(5deg); }
+  90% { transform: translate(-16px, 2px) skewX(-5deg); }
+  92% { transform: none; }
+}
+
+.intro-label {
+  margin: 0 0 4px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: #5f6368;
+}
+
+.intro-code {
+  position: relative; display: inline-block;
+  font-size: clamp(6.5rem, 28vw, 14rem); font-weight: 800; line-height: 1; letter-spacing: -.04em;
+  color: #000; user-select: none;
+  /* separação de canais: vermelho e ciano */
+  text-shadow: 5px 0 0 rgba(255, 0, 60, .85), -5px 0 0 rgba(0, 200, 255, .85);
+}
+/* fatias deslocadas do número */
+.intro-code::before, .intro-code::after {
+  content: "404"; position: absolute; inset: 0; color: #000; letter-spacing: inherit;
+  background: #fff; text-shadow: none;
+}
+.intro-code::before {
+  clip-path: polygon(0 18%, 100% 18%, 100% 34%, 0 34%);
+  transform: translateX(-14px);
+  animation: intro-slice-a 1.7s steps(1) infinite;
+}
+.intro-code::after {
+  clip-path: polygon(0 62%, 100% 62%, 100% 80%, 0 80%);
+  transform: translateX(16px);
+  animation: intro-slice-b 2.1s steps(1) .4s infinite;
+}
+@keyframes intro-slice-a {
+  0%, 100% { clip-path: polygon(0 18%, 100% 18%, 100% 34%, 0 34%); transform: translateX(-14px); }
+  25% { clip-path: polygon(0 4%, 100% 4%, 100% 14%, 0 14%);   transform: translateX(22px); }
+  50% { clip-path: polygon(0 46%, 100% 46%, 100% 60%, 0 60%); transform: translateX(-26px); }
+  75% { clip-path: polygon(0 80%, 100% 80%, 100% 92%, 0 92%); transform: translateX(10px); }
+}
+@keyframes intro-slice-b {
+  0%, 100% { clip-path: polygon(0 62%, 100% 62%, 100% 80%, 0 80%); transform: translateX(16px); }
+  30% { clip-path: polygon(0 8%, 100% 8%, 100% 26%, 0 26%);  transform: translateX(-24px); }
+  60% { clip-path: polygon(0 36%, 100% 36%, 100% 52%, 0 52%); transform: translateX(28px); }
+}
+
+.intro-msg {
+  margin: 14px 0 0; font-size: clamp(1rem, 3.6vw, 1.35rem); font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.intro-err {
+  margin: 10px 0 22px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: .8rem; color: #80868b;
+}
+/* botão falso de "recarregar" (o clique em qualquer lugar fecha a intro) */
+.intro-reload {
+  display: inline-block; padding: 9px 22px; border-radius: 18px;
+  background: #1a73e8; color: #fff; font-size: .9rem; font-weight: 600;
+}
+
+/* ruído de TV por cima de tudo */
+.intro-noise {
+  position: absolute; inset: -20px; z-index: 3; pointer-events: none; opacity: .09;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: intro-noise .25s steps(1) infinite;
+}
+@keyframes intro-noise {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-30px, 12px); }
+  50%  { transform: translate(18px, -22px); }
+  75%  { transform: translate(-12px, -8px); }
+}
+
+/* barra que varre a tela invertendo as cores (branco -> preto onde passa) */
+.intro-tear {
+  position: absolute; left: 0; right: 0; top: -22vh; height: 16vh; z-index: 4; pointer-events: none;
+  background: #fff; mix-blend-mode: difference;
+  animation: intro-sweep 2.4s steps(14) 1.1s infinite;
+}
+@keyframes intro-sweep {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(150vh); }
+  100% { transform: translateY(150vh); }
+}
+
+/* saída: treme forte, um quadro invertido e desfaz */
+#intro-overlay.intro-glitch { animation: intro-exit .6s steps(1) forwards; }
+@keyframes intro-exit {
+  0%   { transform: none; filter: none; }
+  12%  { transform: translate(-18px, 4px) skewX(-7deg); filter: hue-rotate(40deg); }
+  24%  { transform: translate(22px, -6px) skewX(5deg); }
+  36%  { transform: translate(-10px, 10px) skewX(-3deg); filter: none; }
+  48%  { transform: translate(0, 0); filter: invert(1); }  /* único quadro preto */
+  58%  { transform: translate(16px, -3px) skewX(6deg); filter: none; }
+  72%  { transform: translate(-24px, 2px) skewX(-8deg); }
+  100% { transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro-overlay, #intro-overlay.intro-glitch { animation: none; }
+  .intro-page { animation: none; opacity: 1; }
+  .intro-code::before, .intro-code::after, .intro-noise, .intro-tear { display: none; }
+  .intro-code { text-shadow: none; }
+}
