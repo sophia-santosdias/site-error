@@ -748,6 +748,10 @@
     var rootHandle = (groups[0].title.split("|")[1] || "").trim();
     var replyCountRef = allowInteractive ? { el: null } : null;
 
+    // Tweets são sempre claros; só os de quem está em darkTweetHandles (story.js) ficam escuros
+    var darkHandles = (cfg.darkTweetHandles || []).map(function (h) { return String(h).trim().toLowerCase(); });
+    if (rootHandle && darkHandles.indexOf(rootHandle.toLowerCase()) !== -1) wrapper.classList.add("tw-dark");
+
     groups.forEach(function (g, i) {
       var isReply = i > 0;
       var hasNext = (i < groups.length - 1) || allowInteractive;
