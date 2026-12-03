@@ -1223,6 +1223,7 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
   color: #8696a0;
 }
 .wa-group-bubble.out .wa-group-msg-time { color: #99beb7; }
+.wa-group-bubble.in .wa-group-msg-time { color: #9b9b9b; }
 .wa-group-messages .wa-date {
   background: #182229;
   color: #8696a0;
@@ -1270,7 +1271,7 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 
 /* balão recebido (in) */
 .wa-group-bubble.in {
-  background: #202c33;
+  background: #272727;
   color: #e9edef;
   border-radius: 10px;
   border-top-left-radius: 3px;
