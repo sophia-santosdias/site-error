@@ -175,6 +175,17 @@ Acrescente `| fav` no final da linha, depois do horário:
 ```
 
 > Aparece uma estrela cinza antes do horário. Funciona em mensagens recebidas e enviadas. No `personagens.json`: `"favorita": true`.
+#### Tique de enviada, entregue ou lida:
+Nas mensagens **enviadas** (`>`), o padrão é o tique duplo **azul** (lida). Para mudar, acrescente um marcador depois do horário:
+
+```text
+> Já viu? | 22:31
+> Chegou, mas ainda não leu | 22:32 | entregue
+> Mandei agora | 22:33 | enviada
+> Entregue e favorita | 22:34 | entregue | fav
+```
+
+> `| enviada` = um tique cinza. `| entregue` = dois tiques cinza. Sem marcador (ou `| lido`) = dois tiques azuis. A ordem entre `entregue`/`enviada` e `fav` não importa. No `personagens.json`: `"status": "enviada"`, `"entregue"` ou `"lido"`.
 ---
 
 ### 1.3. Conversas Individuais de WhatsApp (`::: whatsapp`)

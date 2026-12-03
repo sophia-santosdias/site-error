@@ -47,12 +47,23 @@
 
   // Separa " | 14:32" do final de uma linha.
   // Aceita também "| fav" no fim (mensagem favoritada): "texto | 22:29 | fav"
+  // e o estado dos tiques das mensagens enviadas: "| enviada" (1 cinza), "| entregue" (2 cinzas); sem marcador = lido (2 azuis).
+  // Os marcadores podem vir em qualquer ordem depois do horário.
   function splitTime(s) {
-    var fav = false;
-    s = s.replace(/\s+\|\s*fav\s*$/i, function () { fav = true; return ""; });
+    var fav = false, status = "";
+    var again = true;
+    while (again) {
+      again = false;
+      s = s.replace(/\s+\|\s*(fav|enviada|entregue|lido)\s*$/i, function (_, w) {
+        w = w.toLowerCase();
+        if (w === "fav") fav = true; else status = w;
+        again = true;
+        return "";
+      });
+    }
     var i = s.lastIndexOf(" | ");
-    if (i === -1) return { text: s.trim(), time: "", fav: fav };
-    return { text: s.slice(0, i).trim(), time: s.slice(i + 3).trim(), fav: fav };
+    if (i === -1) return { text: s.trim(), time: "", fav: fav, status: status };
+    return { text: s.slice(0, i).trim(), time: s.slice(i + 3).trim(), fav: fav, status: status };
   }
 
   // ::: whatsapp Contato
@@ -87,7 +98,7 @@
         msgs.push({ tipo: "in", autor: m[1] || "", texto: t.text, hora: t.time, fav: t.fav });
       } else if ((m = line.match(/^>\s*(.*)$/))) {
         t = splitTime(m[1]);
-        msgs.push({ tipo: "out", texto: t.text, hora: t.time, fav: t.fav });
+        msgs.push({ tipo: "out", texto: t.text, hora: t.time, fav: t.fav, status: t.status });
       } else {
         msgs.push({ tipo: "data", texto: line });
       }
@@ -284,6 +295,15 @@
     return q;
   }
 
+  // Tiques das mensagens enviadas: "enviada" = 1 cinza, "entregue" = 2 cinzas, "lido" (padrão) = 2 azuis
+  function waTicksSvg(status) {
+    var st = String(status || "lido").toLowerCase();
+    var cor = st === "lido" ? "#53bdeb" : "#8fa6a1";
+    var a = 'stroke="' + cor + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+    var p1 = '<path d="M11.5 1L5.5 8L2 4.5" ' + a + '/>';
+    var p2 = '<path d="M14.5 1L8.5 8L7 6.5" ' + a + '/>';
+    return '<svg viewBox="0 0 16 11" width="16" height="11" fill="none">' + p1 + (st === "enviada" ? "" : p2) + '</svg>';
+  }
   function waFavEl() {
     var s = el("span", { "class": "wa-fav", "aria-label": "Favoritada" });
     s.innerHTML = '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
@@ -405,7 +425,7 @@
         if (m.fav) metaOut.appendChild(waFavEl());
         if (m.hora) metaOut.appendChild(el("span", { "class": "wa-group-msg-time" }, m.hora));
         var checkSvg = el("span", { "class": "wa-group-checks" });
-        checkSvg.innerHTML = '<svg viewBox="0 0 16 11" width="16" height="11" fill="none"><path d="M11.5 1L5.5 8L2 4.5" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 1L8.5 8L7 6.5" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        checkSvg.innerHTML = waTicksSvg(m.status);
         metaOut.appendChild(checkSvg);
         bubbleOut.appendChild(metaOut);
 
@@ -562,7 +582,7 @@
             texto: tOut.text,
             hora: tOut.time,
             fav: tOut.fav,
-            status: "lido"
+            status: tOut.status || "lido"
           });
           return;
         }
