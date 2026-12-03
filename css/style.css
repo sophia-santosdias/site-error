@@ -1302,6 +1302,10 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
   margin-top: 1px;
 }
 
+/* texto de uma linha só: horário ao lado do texto, balão mais fino */
+.wa-group-bubble.wa-inline-time { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding-top: 6px; padding-bottom: 6px; }
+.wa-group-bubble.wa-inline-time .wa-group-msg-author { flex: 0 0 100%; }
+.wa-group-bubble.wa-inline-time .wa-group-msg-meta { margin: 0 0 0 auto; }
 /* barra de mensagem (só visual, como no app) */
 .wa-group-composer {
   display: flex;

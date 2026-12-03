@@ -366,25 +366,38 @@
       }
     });
 
-    // Encolhe o texto até a linha mais comprida, para o balão não ficar com vazio à direita quando quebra
+    // Ajusta o balão ao texto: se quebra em várias linhas, encolhe até a linha mais comprida;
+    // se cabe em uma linha só, o horário vai ao lado do texto (balão mais fino)
     function fitBubbles() {
-      var spans = msgsBox.querySelectorAll(".wa-group-bubble:not(.wa-group-sticker):not(.wa-group-photo) > .wa-group-msg-text");
-      Array.prototype.forEach.call(spans, function (s) { s.style.width = ""; });
-      Array.prototype.forEach.call(spans, function (s) {
+      var bubbles = msgsBox.querySelectorAll(".wa-group-bubble:not(.wa-group-sticker):not(.wa-group-photo)");
+      var info = [];
+      Array.prototype.forEach.call(bubbles, function (b) {
+        var s = b.querySelector(":scope > .wa-group-msg-text");
+        if (!s) return;
+        s.style.width = "";
+        b.classList.remove("wa-inline-time");
+      });
+      Array.prototype.forEach.call(bubbles, function (b) {
+        var s = b.querySelector(":scope > .wa-group-msg-text");
+        if (!s) return;
         var r = document.createRange();
         r.selectNodeContents(s);
-        var rects = r.getClientRects();
-        if (rects.length < 2) return;
-        var min = Infinity, max = 0;
-        for (var i = 0; i < rects.length; i++) {
-          if (rects[i].width === 0) continue;
-          if (rects[i].left < min) min = rects[i].left;
-          if (rects[i].right > max) max = rects[i].right;
-        }
-        if (max > min) s.style.width = Math.ceil(max - min) + 1 + "px";
+        var rects = Array.prototype.filter.call(r.getClientRects(), function (q) { return q.width > 0; });
+        if (!rects.length) return;
+        var min = Infinity, max = 0, firstBottom = Infinity;
+        rects.forEach(function (q) {
+          if (q.left < min) min = q.left;
+          if (q.right > max) max = q.right;
+          if (q.bottom < firstBottom) firstBottom = q.bottom;
+        });
+        var multi = rects.some(function (q) { return q.top >= firstBottom - 2; });
+        info.push({ b: b, s: s, multi: multi, w: Math.ceil(max - min) + 1 });
       });
-    }
-    if (typeof ResizeObserver === "function") new ResizeObserver(fitBubbles).observe(card);
+      info.forEach(function (i) {
+        if (i.multi) i.s.style.width = i.w + "px";
+        else i.b.classList.add("wa-inline-time");
+      });
+    }    if (typeof ResizeObserver === "function") new ResizeObserver(fitBubbles).observe(card);
     body.appendChild(msgsBox);
     card.appendChild(body);
 
