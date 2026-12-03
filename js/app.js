@@ -200,7 +200,7 @@
 
   // Cor do balão de quem está na 1ª pessoa do chat (":eu nome")
   var WA_OUT_COLORS = {
-    "eduarda": "#485e0f", "duda": "#485e0f", "fragoso": "#485e0f",
+    "eduarda": "#405334", "duda": "#405334", "fragoso": "#405334",
     "lorena": "#66635e", "lo": "#66635e", "ferette": "#66635e",
     "emilia": "#1c6f94", "emília": "#1c6f94", "emi": "#1c6f94"
   };
@@ -366,6 +366,25 @@
       }
     });
 
+    // Encolhe o texto até a linha mais comprida, para o balão não ficar com vazio à direita quando quebra
+    function fitBubbles() {
+      var spans = msgsBox.querySelectorAll(".wa-group-bubble:not(.wa-group-sticker):not(.wa-group-photo) > .wa-group-msg-text");
+      Array.prototype.forEach.call(spans, function (s) { s.style.width = ""; });
+      Array.prototype.forEach.call(spans, function (s) {
+        var r = document.createRange();
+        r.selectNodeContents(s);
+        var rects = r.getClientRects();
+        if (rects.length < 2) return;
+        var min = Infinity, max = 0;
+        for (var i = 0; i < rects.length; i++) {
+          if (rects[i].width === 0) continue;
+          if (rects[i].left < min) min = rects[i].left;
+          if (rects[i].right > max) max = rects[i].right;
+        }
+        if (max > min) s.style.width = Math.ceil(max - min) + 1 + "px";
+      });
+    }
+    if (typeof ResizeObserver === "function") new ResizeObserver(fitBubbles).observe(card);
     body.appendChild(msgsBox);
     card.appendChild(body);
 
