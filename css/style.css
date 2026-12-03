@@ -895,6 +895,13 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
   text-align: center; margin: .5em 0 0; letter-spacing: .03em;
 }
 
+/* ---------- imagem no corpo do texto (::: imagem) ---------- */
+.text-figure { margin: 1.8em auto; max-width: 100%; text-align: center; }
+.text-figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 14px; }
+.text-figure figcaption {
+  font-family: var(--mono); font-size: .78rem; color: var(--muted);
+  margin: .6em 0 0; letter-spacing: .03em;
+}
 /* ---------- personagens ---------- */
 .personagens-page { padding-bottom: 48px; }
 .personagens-titulo {
@@ -1307,6 +1314,23 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 .wa-group-bubble.wa-inline-time { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding-top: 6px; padding-bottom: 6px; }
 .wa-group-bubble.wa-inline-time .wa-group-msg-author { flex: 0 0 100%; }
 .wa-group-bubble.wa-inline-time .wa-group-msg-meta { margin: 0 0 0 auto; }
+/* resposta (citação) dentro do balão */
+.wa-quote {
+  border-left: 4px solid #b48cf2; border-radius: 6px;
+  background: rgba(0, 0, 0, .22); padding: 4px 8px 5px 8px; margin: 2px 0 4px;
+  min-width: 0; max-width: 100%;
+}
+.wa-quote-author { font-size: 12px; font-weight: 600; line-height: 1.25; }
+.wa-quote-text {
+  font-size: 12.5px; line-height: 1.3; color: rgba(233, 237, 239, .78);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+.wa-group-photo .wa-quote { margin: 2px 3px 4px; }
+/* mensagem favoritada: estrelinha antes do horário */
+.wa-fav { display: inline-flex; align-items: center; color: #8696a0; margin-right: 1px; }
+.wa-group-bubble.out .wa-fav { color: #99beb7; }
+.wa-group-bubble.wa-inline-time .wa-group-msg-meta { gap: 3px; }
 /* barra de mensagem (só visual, como no app) */
 .wa-group-composer {
   display: flex;

@@ -46,10 +46,13 @@
   }
 
   // Separa " | 14:32" do final de uma linha.
+  // Aceita também "| fav" no fim (mensagem favoritada): "texto | 22:29 | fav"
   function splitTime(s) {
+    var fav = false;
+    s = s.replace(/\s+\|\s*fav\s*$/i, function () { fav = true; return ""; });
     var i = s.lastIndexOf(" | ");
-    if (i === -1) return { text: s.trim(), time: "" };
-    return { text: s.slice(0, i).trim(), time: s.slice(i + 3).trim() };
+    if (i === -1) return { text: s.trim(), time: "", fav: fav };
+    return { text: s.slice(0, i).trim(), time: s.slice(i + 3).trim(), fav: fav };
   }
 
   // ::: whatsapp Contato
@@ -81,10 +84,10 @@
         msgs.push({ tipo: "data", texto: line.slice(1).trim() });
       } else if ((m = line.match(/^<(?:([^\s>][^>]{0,29})>)?\s*(.*)$/))) {
         t = splitTime(m[2]);
-        msgs.push({ tipo: "in", autor: m[1] || "", texto: t.text, hora: t.time });
+        msgs.push({ tipo: "in", autor: m[1] || "", texto: t.text, hora: t.time, fav: t.fav });
       } else if ((m = line.match(/^>\s*(.*)$/))) {
         t = splitTime(m[1]);
-        msgs.push({ tipo: "out", texto: t.text, hora: t.time });
+        msgs.push({ tipo: "out", texto: t.text, hora: t.time, fav: t.fav });
       } else {
         msgs.push({ tipo: "data", texto: line });
       }
@@ -205,6 +208,87 @@
     "emilia": "#1c6f94", "emília": "#1c6f94", "emi": "#1c6f94"
   };
 
+  // ---------- responder (citar) e favoritar mensagens ----------
+  var WA_EU_COR = "#b48cf2";      // cor de "Eu" nas citações
+  var WA_CONTATO_COR = "#53bdeb"; // cor do contato em conversa individual (sem nome por mensagem)
+
+  function waNorm(s) {
+    s = String(s || "").toLowerCase().replace(/\*/g, "");
+    try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  // texto "de prévia" de uma mensagem (para citar)
+  function waPreview(m) {
+    var raw = String(m.texto || "").trim();
+    if (m.sticker || stickerSrc(raw)) return "Figurinha";
+    var ph = m.foto_msg ? { caption: raw } : photoParts(raw);
+    if (ph) return ph.caption || "Foto";
+    return raw.replace(/\s+/g, " ").slice(0, 200);
+  }
+
+  // Sintaxe: "[resp começo da mensagem] resposta" ou "[resp Autor: começo] resposta".
+  // Procura para trás a mensagem mais recente que começa com esse trecho e anexa m.resp.
+  function waPrepareMessages(g) {
+    var src = g.mensagens || [];
+    var out = [];
+    var authorOf = function (m) {
+      if (m.tipo === "out" || (!m.tipo && !m.autor)) return "Eu";
+      return m.autor || g.nome || "";
+    };
+    var colorOf = function (m) {
+      if (m.tipo === "out" || (!m.tipo && !m.autor)) return WA_EU_COR;
+      return m.autor ? (m.autor_cor || "") : WA_CONTATO_COR;
+    };
+    var knownAuthors = { "eu": 1, "voce": 1 };
+    src.forEach(function (m) { if (m.tipo !== "data" && m.tipo !== "divider") knownAuthors[waNorm(authorOf(m))] = 1; });
+
+    src.forEach(function (orig) {
+      var m = Object.assign({}, orig);
+      if (m.favorita) m.fav = true;
+      var spec = m.responde_a ? String(m.responde_a) : "";
+      var mr = String(m.texto || "").match(/^\[resp\s+([^\]]+)\]\s*([\s\S]*)$/i);
+      if (mr) { spec = mr[1].trim(); m.texto = mr[2]; }
+      if (spec && m.tipo !== "data" && m.tipo !== "divider") {
+        var who = "", frag = spec;
+        var ci = spec.indexOf(":");
+        if (ci > 0) {
+          var head = waNorm(spec.slice(0, ci));
+          if (knownAuthors[head]) { who = head; frag = spec.slice(ci + 1).trim(); }
+        }
+        var nf = waNorm(frag), hit = null;
+        for (var j = out.length - 1; j >= 0 && !hit; j--) {
+          var c = out[j];
+          if (c.tipo === "data" || c.tipo === "divider") continue;
+          if (who && waNorm(authorOf(c)) !== who && !(who === "voce" && authorOf(c) === "Eu")) continue;
+          if (waNorm(waPreview(c)).indexOf(nf) === 0) hit = c;
+        }
+        m.resp = hit
+          ? { autor: authorOf(hit), cor: colorOf(hit), texto: waPreview(hit) }
+          : { autor: "", cor: "", texto: frag };
+      }
+      out.push(m);
+    });
+    return out;
+  }
+
+  function waQuoteEl(r) {
+    var q = el("div", { "class": "wa-quote" });
+    if (r.cor) q.style.borderLeftColor = r.cor;
+    if (r.autor) {
+      var a = el("div", { "class": "wa-quote-author" }, r.autor);
+      if (r.cor) a.style.color = r.cor;
+      q.appendChild(a);
+    }
+    q.appendChild(el("div", { "class": "wa-quote-text" }, r.texto));
+    return q;
+  }
+
+  function waFavEl() {
+    var s = el("span", { "class": "wa-fav", "aria-label": "Favoritada" });
+    s.innerHTML = '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+    return s;
+  }
   // Renderiza grupo do WhatsApp no estilo celular/dark mode
   function renderWhatsappGrupo(g) {
     var card = el("div", { "class": "wa-group-card" });
@@ -283,7 +367,7 @@
     // Mensagens
     var msgsBox = el("div", { "class": "wa-group-messages" });
     var outColor = WA_OUT_COLORS[String(g.eu || "").trim().toLowerCase()] || "";
-    var msgs = g.mensagens || [];
+    var msgs = waPrepareMessages(g);
     msgs.forEach(function (m) {
       if (m.tipo === "data" || m.tipo === "divider") {
         msgsBox.appendChild(el("div", { "class": "wa-date" }, m.texto || m.data));
@@ -301,6 +385,7 @@
       if (isOut) {
         var bubbleOut = el("div", { "class": "wa-group-bubble out" + (stk ? " wa-group-sticker" : "") + phCls });
         if (outColor && !stk) bubbleOut.style.background = outColor;
+        if (m.resp && !stk) { bubbleOut.classList.add("wa-has-quote"); bubbleOut.appendChild(waQuoteEl(m.resp)); }
         if (stk) {
           bubbleOut.appendChild(el("img", { "class": "wa-sticker", src: stk, alt: "Sticker", loading: "lazy" }));
         } else if (ph) {
@@ -317,6 +402,7 @@
         }
 
         var metaOut = el("span", { "class": "wa-group-msg-meta" });
+        if (m.fav) metaOut.appendChild(waFavEl());
         if (m.hora) metaOut.appendChild(el("span", { "class": "wa-group-msg-time" }, m.hora));
         var checkSvg = el("span", { "class": "wa-group-checks" });
         checkSvg.innerHTML = '<svg viewBox="0 0 16 11" width="16" height="11" fill="none"><path d="M11.5 1L5.5 8L2 4.5" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 1L8.5 8L7 6.5" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -342,6 +428,7 @@
           if (m.autor_cor) authorEl.style.color = m.autor_cor;
           bubbleIn.appendChild(authorEl);
         }
+        if (m.resp && !stk) { bubbleIn.classList.add("wa-has-quote"); bubbleIn.appendChild(waQuoteEl(m.resp)); }
         if (stk) {
           bubbleIn.appendChild(el("img", { "class": "wa-sticker", src: stk, alt: "Sticker", loading: "lazy" }));
         } else if (ph) {
@@ -358,6 +445,7 @@
         }
 
         var metaIn = el("span", { "class": "wa-group-msg-meta" });
+        if (m.fav) metaIn.appendChild(waFavEl());
         if (m.hora) metaIn.appendChild(el("span", { "class": "wa-group-msg-time" }, m.hora));
         bubbleIn.appendChild(metaIn);
 
@@ -395,7 +483,7 @@
       });
       info.forEach(function (i) {
         if (i.multi) i.s.style.width = i.w + "px";
-        else i.b.classList.add("wa-inline-time");
+        else if (!i.b.classList.contains("wa-has-quote")) i.b.classList.add("wa-inline-time");
       });
     }    if (typeof ResizeObserver === "function") new ResizeObserver(fitBubbles).observe(card);
     body.appendChild(msgsBox);
@@ -473,6 +561,7 @@
             tipo: "out",
             texto: tOut.text,
             hora: tOut.time,
+            fav: tOut.fav,
             status: "lido"
           });
           return;
@@ -514,7 +603,8 @@
             autor_cor: senderColor || "#25d366",
             foto: senderPhoto,
             texto: tIn.text,
-            hora: tIn.time
+            hora: tIn.time,
+            fav: tIn.fav
           });
           return;
         }
@@ -525,7 +615,8 @@
           grupoObj.mensagens.push({
             tipo: "in",
             texto: tSimple.text,
-            hora: tSimple.time
+            hora: tSimple.time,
+            fav: tSimple.fav
           });
           return;
         }
@@ -957,6 +1048,23 @@
     });
   }
 
+  // ::: imagem caminho/da/imagem.jpg
+  //   Legenda opcional (uma linha)
+  // :::
+  // Não entra na contagem de parágrafos (sem botão de comentário), para não deslocar comentários já feitos.
+  function renderImagem(title, inner) {
+    var src = safeImgSrc(title);
+    if (!src) return null;
+    var caption = inner.join(" ").trim();
+    var fig = el("figure", { "class": "text-figure" });
+    fig.appendChild(el("img", { src: src, alt: caption.slice(0, 120), loading: "lazy" }));
+    if (caption) {
+      var cap = el("figcaption");
+      inline(cap, caption);
+      fig.appendChild(cap);
+    }
+    return fig;
+  }
   function renderSpotify(title, inner) {
     // título é a URL ou ID do Spotify (track, album, playlist, episode)
     // inner pode ter uma linha de legenda opcional
@@ -1034,6 +1142,10 @@
       else if (kind === "story" || kind === "stories") {
         var stNode = renderStory(title, inner, igData);
         if (stNode) box.appendChild(stNode);
+      }
+      else if (kind === "imagem" || kind === "image" || kind === "img") {
+        var figNode = renderImagem(title, inner);
+        if (figNode) box.appendChild(figNode);
       }
       else if (kind === "spotify") box.appendChild(renderSpotify(title, inner));
       else if (kind === "nota") {

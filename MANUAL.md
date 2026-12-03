@@ -149,6 +149,34 @@ Coloque a imagem na pasta `img/whatsapp/` e envie com `[foto caminho]` no começ
 
 ---
 
+#### Responder uma mensagem (citação):
+Para "puxar" uma mensagem anterior e responder a ela, como no WhatsApp, comece a mensagem com `[resp ...]` contendo **o começo** da mensagem que está sendo respondida:
+
+```text
+< Eu preciso saber onde eu caibo na sua vida | 22:27
+> [resp Eu preciso saber] Você é uma das pessoas mais importantes da minha vida | 22:29
+
+<Lice> [resp Mano: Postando foto] E quando você tá? | 21:30
+```
+
+- O site procura, **para trás**, a mensagem mais recente que comece com esse trecho e copia o autor e o texto dela (cortado em 2 linhas). Maiúsculas, acentos e `*` são ignorados na busca.
+- **`[resp Autor: trecho]`** restringe a busca a uma pessoa, útil quando duas mensagens começam igual. `Eu` e `Você` valem para as suas mensagens (`>`).
+- A caixa usa a **cor do nome** do autor (a mesma do balão no grupo). Mensagens suas aparecem como **Eu** (lilás). Em `::: whatsapp`, a mensagem da outra pessoa aparece com o **título do chat**.
+- Se não achar nenhuma mensagem com aquele começo, mostra o próprio trecho digitado como citação, sem nome, e nada quebra.
+- Funciona em `::: grupo` e `::: whatsapp`, em balões de texto e de foto com legenda. Em figurinhas não aparece. O `[resp ...]` vem **antes** do `[foto ...]` se os dois forem usados.
+- No `personagens.json`: `"responde_a": "começo da mensagem"` na mensagem.
+
+#### Favoritar uma mensagem (estrelinha):
+Acrescente `| fav` no final da linha, depois do horário:
+
+```text
+< É claro que significaram, significa muito | 22:28 | fav
+> [resp Eu preciso saber] Você é uma das... | 22:29 | fav
+```
+
+> Aparece uma estrela cinza antes do horário. Funciona em mensagens recebidas e enviadas. No `personagens.json`: `"favorita": true`.
+---
+
 ### 1.3. Conversas Individuais de WhatsApp (`::: whatsapp`)
 
 Simula chats diretos com o **mesmo visual dos grupos**: cabeçalho com foto e nome, card de altura fixa com rolagem, balões escuros e barra de mensagem. Não mostra avatar ao lado do balão, como no app.
@@ -239,6 +267,19 @@ Trilha sonora: girl in red — we fell in love in october
 
 ---
 
+### 1.4.1. Imagem no Corpo do Texto (`::: imagem`)
+
+Coloca uma imagem solta entre os parágrafos, centralizada, com cantos arredondados. A legenda é opcional.
+
+#### Exemplo:
+```text
+::: imagem img/cenas/praia.jpg
+Praia do Flamengo, às seis da manhã.
+:::
+```
+> O caminho vem logo depois de `::: imagem` e é relativo à pasta da história (ou uma URL `https://`). A legenda é a linha de baixo e aceita `*itálico*` e `**negrito**`. Sem legenda, basta deixar o bloco só com a primeira e a última linha. Também funciona como `::: img`. Esse bloco **não tem botão de comentário**, então não muda a numeração dos comentários dos parágrafos.
+
+---
 ### 1.5. Notas da Autora (`::: nota`)
 
 Caixa destacada para avisos, recados ou notas de rodapé da autora.
