@@ -1,1 +1,543 @@
-Segundo capítulo de exemplo.
+::: whatsapp Meu bem
+:foto img/personagens/apresentacao/lorena-whats.png
+:fundo fragoso
+:eu eduarda
+< [foto img/whatsapp/lauradutra.png] | 22:09 | entregue
+> Nada demais? | 22:09 | entregue
+> NADA DEMAIS? | 22:09 | entregue
+> [sticker img/stickers/olhoscoracao.png] | 22:10 | entregue
+> [sticker img/stickers/lagartadeiphone.png] | 22:10 | entregue
+> [sticker img/stickers/ursoamoroso.png] | 22:10 | entregue
+> [sticker img/stickers/tomemocionado.png] | 22:10 | entregue
+> [sticker img/stickers/bichobobesponjacoracoes.png] | 22:10 | entregue
+> [sticker img/stickers/bichoverdecoracoes.png] | 22:10 | entregue
+< Eduardaaa | 22:11 | entregue
+< Meu Deus, é só uma foto | 22:11 | entregue
+> GAROTA? | 22:11 | entregue
+> Como pode dizer isso? | 22:11 | entregue
+> Primeiro que é uma foto SUA | 22:11 | entregue
+> E olha essa carinha😻 | 22:12 | entregue
+> Segundo, sabe há quanto tempo eu te peço isso??? | 22:12 | entregue
+< Me desculpa, eu tô tentando melhorar... | 22:13 | entregue
+> Eu amei a surpresa, pode fazer sempre 😌 | 22:13 | entregue
+< Boba kkkkk | 22:13 | entregue
+< Como foi seu dia? | 22:13 | entregue
+> Tranquilo, fiz umas fotos mais cedo lá na Urca pra uma agência de turismo | 22:14 | entregue
+< Posso ver alguma? | 22:14 | entregue
+> Ainda estão no cartão, linda, mas fiz uma no celular, pera | 22:14 | entregue
+> [foto img/tweets/pordosol.png] | 22:15 | entregue
+< WOW | 22:15 | entregue
+< Eu nunca me acostumo com o pôr do sol do Rio, aqui é tão cinza... | 22:16 | entregue
+< Mas obviamente a fotógrafa faz tudo ficar ainda mais lindo! Essas cores combinam com você! | 22:16 | entregue
+< Ficou linda, Duda 🧡 | 22:17 | entregue
+> É o charme ruivo, sabe? Ele está em todos os lugares | 22:17 | entregue
+< Kkkkkkkk | 22:17 | entregue
+> E o seu como foi? | 22:18 | entregue
+> Você disse que o trabalho foi mais puxado | 22:18 | entregue
+< Nada demais, apenas uns códigos que resolveram não funcionar no teste, mais um dia normal na vida de uma pobre programadora | 22:19 | entregue
+> Se eu morasse pertinho ia até aí te dar um abraço e um beijinho para ajudar a relaxar essa programadora | 22:19 | entregue
+< Se você morasse perto, eu ia querer isso mesmo | 22:20 | entregue
+> Ah, é? | 22:20 | entregue
+< Unhum | 22:20 | entregue
+> Não moramos perto, mas eu posso fazer isso | 22:21 | entregue
+> Posso ir? | 22:21 | entregue
+< Duda... | 22:22 | entregue
+> Eu tô falando sério, não precisa ser nada grandioso, eu só preciso te ver de perto | 22:22 | entregue
+< Eu não consigo | 22:22 | entregue 
+> Pq? | 22:23 | entregue
+< Pq eu não consigo | 22:23 | entregue
+> Isso não responde nada! Já estamos nessa HÁ MESES, Lorena! | 22:23 | entregue
+< Eu sei, desculpa | 22:24 | entregue
+< É só que não é tão simples | 22:24 | entregue
+> E pq não? Fala pra mim, conversa comigo, se abre! Seja lá o que for, pq honestamente eu tô cansando de apenas aceitar você dizendo que não pode, que não dá, que sei lá o quê... | 22:25 | entregue
+< Você realmente não entende | 22:25 | entregue
+> É claro que eu não entendo você nunca fala NADA! | 22:26 | entregue
+> Eu tô aqui, eu sempre tô, mas eu quero te ver, eu PRECISO disso, Lorena! Eu preciso saber se esses meses significaram alguma coisa pra você também | 22:26 | entregue
+> Eu preciso saber onde eu caibo na sua vida | 22:27 | entregue
+> Eu preciso entender pq você diz que me ama, mas continua me mantendo longe | 22:27 | entregue
+< [resp Eu tô aqui] É claro que significaram, significa muito | 22:28 | fav  | entregue
+< [resp Eu preciso saber] Você é uma das pessoas mais importantes da minha vida | 22:29 | fav | entregue
+> Então mostra isso pra mim! Se mostra pra mim, me deixa ir até aí ou vem aqui, ou abre essa câmera agora, fala comigo, me olha nos olhos, me deixa te ver de verdade! | 22:29 | entregue
+< Desculpa! | 22:30 | entregue
+> Pelo que exatamente? | 22:30 | entregue
+> Lorena? | 22:32 | entregue
+< Por não conseguir ser quem você merece | 22:35 | entregue
+> ??? | 22:35 | entregue
+> Espera aí | 22:35 | entregue
+> Lorena | 22:37 | entregue
+> Volta aqui | 22:38 | enviada
+> Lorena | 22:40 | enviada
+:::
+
+::: tweet Juquinha | @lesbicapatetica | 23:02 · 01 jun. 26
+:foto img/personagens/apresentacao/eduarda-iconpriv.png
+ODEIO MULHERES
+:::
+
+::: tweet Juquinha | @lesbicapatetica | 23:02 · 01 jun. 26
+:foto img/personagens/apresentacao/eduarda-iconpriv.png
+Mentira eu amo e amo uma bem específica infelizmente
+:::
+
+::: tweet Juquinha | @lesbicapatetica | 23:04 · 01 jun. 26
+:foto img/personagens/apresentacao/eduarda-iconpriv.png
+PQ ESSA DESGRAÇA NÃO PODE SER MAIS SIMPLES? QUEM É A MALUCA QUE QUER TER UM RELACIONAMENTO A DISTÂNCIAAAAA
+:::
+
+::: tweet Juquinha | @lesbicapatetica | 23:04 · 01 jun. 26
+:foto img/personagens/apresentacao/eduarda-iconpriv.png
+Ata sou EU
+:::
+
+::: tweet Lorena Ferette | @prostradinha | 23:05 · 01 jun. 26
+:foto img/personagens/apresentacao/lorena-avatar.png
+Eu sou a pior pessoa do mundo
+:::
+
+::: tweet Lorena Ferette | @prostradinha | 23:06 · 01 jun. 26
+:foto img/personagens/apresentacao/lorena-avatar.png
+A Duda não merece isso mas o que eu faço agora?
+:::
+
+::: tweet Lorena Ferette | @prostradinha | 23:08 · 01 jun. 26
+:foto img/personagens/apresentacao/lorena-avatar.png
+PQ EU COMECEI A FALAR COM ELA??? EU TAVA QUIETA NO MEU CANTO TAVA TUDO BEM
+:::
+
+::: tweet Lorena Ferette | @prostradinha | 23:09 · 01 jun. 26
+:foto img/personagens/apresentacao/lorena-avatar.png
+Sua vida bem Lorena? Você é patética!
+:img img/tweets/seenforcando.png
+:::
+
+::: tweet Juquinha | @lesbicapatetica | 23:06 · 01 jun. 26
+:foto img/personagens/apresentacao/eduarda-iconpriv.png
+Se vc gosta de alguém e diz que ama, vc quer tá perto né? Vc quer dar beijo, abraço, denguinho e ser boiola, né, né, né né?????
+:::
+
+::: tweet Juquinha | @lesbicapatetica | 23:06 · 01 jun. 26
+:foto img/personagens/apresentacao/eduarda-iconpriv.png
+NÉ, LORENAAAAA?
+
+A LORENA NÃO CONCORDA A LORENA NÃO QUER A LORENA NÃO GOSTA DE MIM A LORENA VAI ME ENLOUQUECEEEER
+:img img/tweets/disgraca.png
+:::
+
+::: tweet Juquinha | @lesbicapatetica | 23:09 · 01 jun. 26
+:foto img/personagens/apresentacao/eduarda-iconpriv.png
+Se eu fosse uma pessoa equilibrada eu não estaria discutindo com a mesma mulher há meses pelo DIREITO DE OLHAR PRA CARA DELA
+:::
+
+::: tweet Juquinha | @lesbicapatetica | 23:09 · 01 jun. 26
+:foto img/personagens/apresentacao/eduarda-iconpriv.png
+PATÉTICA
+VOCÊ
+É
+PATÉTICA
+EDUARDA
+:::
+
+== Ponto de Vista: Narrador ==
+
+Se aquele papo do malandro e do otário se materializasse na frente de Eduarda, ela, com certeza, diria que nem precisou ir na rua pra que ele lhe encontrasse, porque tava se sentindo otária dentro da sua própria casa e depois de constatar que Lorena realmente não voltaria pra conversa que tinha começado a virar uma discussão, a ruiva ficou encarando por mais um tempo o aparelho, agora com a tela apagada, vendo o próprio reflexo indignado. Além de otária, com raiva e triste, se sentia como o Theodore do filme "HER", que se apaixonou por um sistema operacional, porque, aparentemente, ela tinha sua própria Samantha.
+
+A carioca já havia se relacionado muitas vezes por dependência emocional ou por achar que sua vida acabaria se determinada relação chegasse ao fim, mas até nisso Lorena conseguia fazer com que ela se superasse, porque nos outros relacionamentos, pelo menos existia o bônus da presença física, do toque, dos beijos... E a Eduarda do passado que não lhe ouvisse, mas até das discussões sem sentido, a do presente sentia falta, não pela chateação, mas porque fazia tudo ser mais real.
+
+Depois de um tempo ainda ruminando os minutos que teve com a namorada e que nem puderam ser tão bem aproveitados, a fotógrafa bufou frustrada, porque aquela conversa era pra ter sido sobre a foto que a loira tinha lhe enviado, era pra enchê-la de elogios e terminar aquele primeiro dia de junho ouvindo novamente sua voz, depois de certamente convencê-la a atender sua ligação, mas ao invés disso, havia deixado a pressa falar primeiro, num tema que ela já sabia o final, porque Lorena nunca cedia, por que seria diferente daquela vez? Queria resolver, talvez até pedir desculpas, mesmo não concordando com aquela atitude da garota, que ainda por cima tinha a irritante mania de sumir quando era confrontada, mas como todo castigo pra uma corna era pouco, Eduarda  ainda precisava mexer nas fotos que registrou mais cedo, era uma agência importante e se tudo desse certo, suas imagens estariam espalhadas por alguns bairros da cidade como divulgação de alguns pontos turísticos, por isso precisava trabalhar nelas da melhor forma possível, não que já não fizesse isso sempre, mas era um pouco diferente daquela vez, principalmente porque faria tudo aquilo com a mente em outro lugar.
+
+Mas antes que pudesse chegar em sua mesa de trabalho, a ruiva ouviu três batidas suaves na porta e teve a certeza que sua mãe estaria do outro lado, Eduarda caminhou devagar até alcançar a chave que mantinha um pouco de sua privacidade numa casa de quatro habitantes e seus pets e viu sua aposta ser confirmada com Catarina parada ali, vestida num roupão verde escuro e segurando uma xícara fumegante, lhe encarando daquele jeitinho que misturava zelo e preocupação.
+
+— Oi, Juca. 
+
+— Oi, Juquinha — aquela era uma piadinha delas, feita desde a adolescência e que nunca deixava de estar presente nas saudações que faziam — Posso entrar? — a fotógrafa não respondeu com palavras, apenas abriu mais a porta para que a mais velha passasse — Trouxe pra você — lhe estendeu a xícara ainda morna pelo líquido — Te notei mais estressada que o normal hoje, tudo bem no trabalho? — Catarina era sagaz, ela sabia que a filha não tava com nenhum problema em relação às fotografias, sua estratégia era soltar um motivo qualquer, apenas para ver a caçula negar e entregar o verdadeiro.
+
+— O que aquela Maria fifi já foi te falar? Ou foi o Seu Agenor dessa vez? — se referiu aos dois irmãos, porque apesar de ter uma mãe muito observadora, ela não tinha passado tanto tempo junto para chegar a nenhuma conclusão daquela vez. 
+
+— Jamais revelo minhas fontes, querida — Eduarda já havia fechado de novo a porta depois que um dos pets tinha se aproveitado dela aberta pra entrar no quarto também. 
+
+— Por acaso você tem algum filho preferido e tá querendo me  traumatizar? 
+
+— Sua avó vai ficar feliz quando souber que você puxou a dramaticidade dela — a arquiteta indagou, sentando na grande cama de casal. 
+
+— Dela, né? — a ruiva riu, porque a mãe era o drama em pessoa, o início da história de amor entre ela e Eduardo que o diga, ela era a própria Catarina da “Megera Domada” e toda família jurava que seu nome era exatamente por aquela finalidade, algo nunca confirmado nem negado pelos avós — Eu tô bem, Juca, só uns estresses que já vão passar.
+
+— E por acaso esse estresse atende pelo nome de Lorena? — questionou pegando a xícara de volta, a colocando na mesinha de cabeceira antes de puxar Eduarda pro seu colo — Ou minhas fontes não estão sabendo de nada?
+
+— Suas fontes tinham que cuidar da própria vida, isso sim.
+
+— Minha fonte só está preocupada porque ama a irmãzinha dela — Chico, o golden retriever que também tava por ali, se aquietou, deitando ao lado da ruiva, como se também quisesse ouvir aquela fofoca. 
+
+— Ah, então Seu Agenor dessa vez é inocente?
+
+— Para de irritar seu irmão com esse nome, Maria Eduarda. 
+
+— Amada? Foi você quem o batizou assim — a mais velha riu porque aquele seria um arrependimento eterno dela pelo bullying sofrido, graças à grande ideia de homenagear os dois avós no nascimento de seu primogênito, o registrando como Paulo Agenor — Eu que não vou perder a oportunidade de irritá-lo enquanto eu viver —  Catarina passou a mão nos fios ruivos, ainda risonha, esperando a filha se ajeitar melhor — E eu não sei porque não me batizou logo desse jeito que me chama, já que gosta tanto — a arquiteta deu de ombros, finalmente ficando mais séria — Enfim, o que aquela trombadinha da Maria Alice já foi te falar?
+
+— Que você está triste e não aceita encarar a verdade sobre a sua namorada — foi direta e a fotógrafa respirou fundo, porque a irmã sempre fazia aquilo. 
+
+— Ela fica se metendo como se a vida amorosa dela fosse um grande exemplo e o Paulinho não fica atrás, só porque se casou com a namorada perfeita da faculdade e são um verdadeiro casal feliz de comercial de margarina, ele acha que tem alguma moral? — a mulher soltou outro riso, entendendo a ironia e a tática da filha de querer se livrar daquele assunto.
+
+— Não adianta, vamos conversar — Eduarda deu um suspiro rendido. 
+
+— Mãe, não tem o que dizer pra além do que você, o papai e todo mundo mais próximo já sabem — passou as mãos no rosto, ainda com aquele sentimento de que a noite poderia estar sendo diferente — Eu tô numa relação com uma garota que não aceita se encontrar comigo seja lá por qual caralho e eu simplesmente não consigo terminar com isso, porque apesar de toda frustração que sinto, eu tô apaixonada de verdade, mesmo sem saber como isso é possível — Catarina se manteve em silêncio porque sabia o quanto a caçula custava ceder, mas quando abria aquela porta, não fechava tão cedo — Eu sei lá, nenhum de vocês entenderia, porque realmente é complicado, mas tirando essa parte, ela é incrível, mãe, mesmo com o jeitinho desconfiado que ela tem, que demora uma eternidade pra deixar escapar qualquer sentimento, ela me faz sentir coisas que ninguém nunca chegou perto, mesmo estando no mesmo espaço que eu, entende?
+
+— Entendo, meu amor — disse carinhosa, ainda afagando a cabeça de Eduarda — Mas até quando você vai sustentar isso? — a garota lhe encarou, sabendo que seu discurso iria começar — Eu sou uma grande entusiasta do amor, estar aqui agora é uma prova disso, porque você é um dos frutos dessa grande paixão que vivo desde jovem, então jamais poderia deixar de incentivar o seu sentimento, mas até onde ele é válido, quinha? Você já parou pra pensar que tudo isso pode ser sua mente projetando algo maior do que realmente é, e te permitindo ficar apenas pra que não precise concluir que esses meses foram uma ilusão?
+
+— Você é arquiteta ou psicóloga? — perguntou pra ganhar um tempo, porque aquelas palavras tinham batido pesadíssimo, apesar dela saber que a mãe não fazia pra machucar, mas pensar naquela possibilidade fazia seu peito doer como se alguém o apertasse nas mãos — Eu tenho medo.
+
+— De quê?
+
+— De tudo? — respondeu retórica, porque era aquilo, naquele momento ela temia absolutamente tudo relacionado à Lorena e ao relacionamento que tentava manter de pé — Você acha que criei uma fanfic e que ela não existe?
+
+— Eu acho que quando estamos muito apaixonadas nosso cérebro vê mais colorido do que algo pode ser na realidade, mas quem fala com essa garota é você, você que precisa responder isso — a voz da mais velha era baixa, mas firme, como sempre era naqueles momentos onde a zona de conforto não existia. 
+
+— É claro que tem algo de errado, já pensei em todas as possibilidades, todas, mãe, dela não andar e ter vergonha disso, dela ter algum tipo de fobia social — foi listando com os dedos seus achismos — De ter outro relacionamento... 
+
+— E de não ser ela naquela imagem? — Catarina chegou no ponto que a fotógrafa, obviamente, já havia pensado também, mas sempre pedia pro seu hipocampo apagar — Seja honesta comigo e com você, se essa garota não fosse a da imagem que ela te mostra, se ela fosse o que a sociedade classifica como “fraca de feição” — fez aspas pra usar a gíria que havia aprendido um tempo atrás com Alice — Ainda assim você faria todo esse esforço pra mantê-la na sua vida? — a ruiva ficou um tempo refletindo, sem conseguir responder, porque certamente seria hipócrita — Essa coisa física é subjetiva, mas pra muitos também importa e não é vergonha admitir isso — Eduarda permaneceu em silêncio com aquela imagem da garota loira em sua mente... os fios lisos, os olhos amendoados como os seus, os lábios não tão cheios, a pele branca... se Lorena não fosse como aquelas características, ainda assim se manteria apaixonada? Ou seu sentimento dependeria exclusivamente daqueles detalhes? Ela não tinha uma resposta — Eu vou te deixar quietinha, porque já consigo ver a fumaça começando a sair da sua cabeça, mas quero que se faça essas perguntas, filha, que seja honesta com seus sentimentos, mas principalmente com seus limites, você já se meteu em muita roubada por querer ir até o fim, pra se convencer que sempre tentou até as últimas instâncias, quando a pessoa não valia passar nem da primeira — a ruiva continuou em silêncio, quase dissociando — A Lorena pode ser tudo isso que você nos fala, mas ela não está sendo o que você precisa e deseja agora e isso também importa muito — a arquiteta segurou seu rosto com delicadeza — Não é porque você é meu bebê, minha caçulinha, mas você é uma pessoa muito especial, que faz questão de demonstrar seu afeto e o que tem de melhor e é exatamente por isso que merece alguém que queira te ter por perto e, principalmente, que faça o mesmo, porque uma das coisas mais importantes numa relação é a reciprocidade que existe nela — a primeira lágrima finalmente escorreu dos olhos castanhos da fotógrafa, não somente pela forma como a mãe falava, mas por saber que cada letra era verdade — Não quero julgar a Lorena, porque não a conheço, ela pode ser maravilhosa e eu adoraria recebê-la aqui e tratá-la como filha também somente por fazer a minha feliz, mas ela tá perdendo tempo em não querer estar grudada em você e você precisa admitir isso e ser sincera com tudo, inclusive com os pensamentos que quer afugentar — ela enxugou suas lágrimas, ainda lhe embalando — Se pergunte se o motivo de ainda estar nessa relação não é por não querer terminar antes de ter a oportunidade de vê-la ao menos uma vez, nem que seja pra Eduarda do futuro poder dizer “pelo menos eu tentei” e se pergunte se isso vale mesmo a pena — a garota se ergueu para alcançar o abraço quentinho da mãe, permitindo que mais algumas lágrimas caíssem. 
+
+— Obrigada por isso — disse com a voz ainda embargada e Catarina lhe apertou mais.
+
+— Não precisa agradecer, minha espatódea — desfez do abraço depois de um tempo apenas para enxugar o rosto da mais nova mais uma vez, deixando um beijo em sua testa — Mamãe te ama e vai tá sempre aqui, porque a única coisa que me interessa é que você seja feliz, assim como seus irmãos.
+
+— Você nem é coruja, né? 
+
+— Não transei gostoso, sustentei peso de barriga e aturei horas de parto pra ver cria minha chorando por qualquer um, tem que ser pelo menos por quem merece — Eduarda revirou os olhos pela parte sexual, mas riu, fazendo com que a arquiteta alcançasse seu objetivo — Um já tá encaminhado, porque a Malu já deu um jeito — disse se referindo à nora e ao apelido que ela conseguiu criar do nome Maria Gerluce — Agora faltam as duas princesinhas de Aruanda, mas tá difícil. 
+
+— Mãe! — exclamou ainda soluçando levemente. 
+
+— Ué? — a mais velha retrucou de volta já se levantando — Uma veio gostando de meninos e meninas, faz todos os homens de otários e é otária por todas as mulheres — Eduarda riu mais uma vez da observação feita sobre Alice, sabendo que a sua seria pior — A outra veio gostando somente de meninas, ou seja, só é feita de otária, o caminho ainda é longo pra vocês duas, Deus é mais — riram mais um pouco e ela caminhou até a porta tendo a caçula logo atrás — Não demore pra desligar esse computador, sabe como sua cabeça dói quando dorme com o dia amanhecendo.
+
+— Vou só descarregar umas fotos e separar as primeiras pra mexer — Catarina assentiu, deixando mais um beijo na testa da fotógrafa, se despedindo. Quando se viu sozinha novamente, Eduarda cogitou ir até o quarto da irmã e até mesmo tentar falar com a namorada mais uma vez, mas sabia que precisava começar aquele trabalho e sabia também que suas conversas com Alice não tinham limites, assim como conseguir falar com Lorena lhe tiraria o resto do foco que ainda tentava manter. 
+
+
+::: whatsapp Lice
+:foto img/personagens/apresentacao/alice-fragoso.png
+:fundo fragoso
+:eu eduarda
+> Tá acordada? | 23:30
+< Tô | 23:32
+> Obrigada❤️ | 23:33
+< Ué, não fiz nada! | 23:33
+< [sticker img/stickers/cachorrosonso.png] | 23:33
+> A mamãe não é boa guardadora de segredo, sabe? | 23:34
+< [sticker img/stickers/bicudo.png] | 23:35
+> Tudo bem, não tô brava, precisava mesmo do papo psicóloga dela | 23:35
+< Quer vir aqui? Podemos dormir de conchinha | 23:36
+> A proposta é tentadora, mas preciso trabalhar | 23:37
+> Amanhã eu posso? | 23:37
+< [sticker img/stickers/vouvereaviso.png] | 23:38
+> Você tá convivendo muito comigo com esses memes | 23:38
+< Alguma coisa legal tinha que ter, né | 23:39
+> VSF | 23:39
+< Mas sério, vc tá bem | 23:40
+< ? | 23:40
+> Bem é uma palavra forte, mas tô melhor | 23:40
+> Agora preciso mesmo focar aqui, amanhã nos falamos direitinho e eu conto tudo | 23:41
+< Ok | 23:41
+< Qualquer coisa só corre pra cá, tampinha de Fanta | 23:42
+> Te amo, insuportável❤️ | 23:43
+> Boa noite | 23:43
+< Tbm te amo, minha Dudinha, boa noite❤️ | 23:44
+:::
+
+
+Depois de largar o celular, a ruiva finalmente se acomodou em sua cadeira confortável de trabalho, na tentativa de se concentrar no que precisava fazer, o que era irônico, porque aquilo também a fazia lembrar de Lorena, porque era o tipo de coisa que a mais nova fazia, passava o dia inteiro com a cara enfiada em um monitor, na verdade, ela era dona de três, e quando não os usava pro trabalho, fazia no vício que tinha, chamado “Euro Truck Simulator”, onde por algumas vezes a fotógrafa precisou disputar por sua atenção. Até já havia tentado jogar, mas uma coisa era dirigir tendo três telas profissionais à sua frente, assim como um cockpit completo, outra era tentar manusear em uma tela de celular.
+
+Era curioso pensar naquilo, porque a carioca só escolhia acreditar em tudo que a namorada lhe dizia, o jogo e o vício podiam nem existir, assim como todo resto, e a pior parte era que nem com essa possibilidade ela conseguia imaginar sua rotina sem aquela garota, o que era ridículo, porque há menos de dez meses ela nem sabia de sua existência e se alguém tivesse lhe contado que uma programadora antissocial, que teoricamente morava em São Paulo seria capaz de virar sua vida do avesso, Eduarda teria gargalhado, porque viver mais um clichê, definitivamente, não estava em seus planos, havia jurado tempos atrás que aquilo não se repetiria e, em partes, ela até tinha cumprido, porque era a primeira vez que se relacionava um icon cinza de WhatsApp, que havia se transformado num emoji escuro olhando pra lua e que a cada três meses lhe mandava uma imagem implorada. A vontade da fotógrafa naquele momento era somente de voltar a chorar, pensando no tamanho da sua imbecilidade em cair naquilo, mas ao invés disso, abriu a pasta com o arquivo de imagens que precisava descarregar e editar, se deparando logo de cara com uma mensagem de erro surgindo na tela de seu notebook, a fazendo sorrir de nervoso, porque aquilo não era possível. A carioca tirou o cartão de memória, recorrendo a primeira solução que a namorada tinha lhe ensinado: usar uma simples borracha para limpar os contatos metálicos, fez exatamente o que havia aprendido e rezou pra ser só aquilo, porque meia noite não era hora de problemas tecnológicos surgirem e felizmente ao inserir novamente o objeto, a pasta finalmente abriu, a fazendo suspirar aliviada.
+
+“Obrigada pela dica, Lorena, onde quer que você esteja”. 
+
+“Sua ridícula”, o cérebro da ruiva falou de repente.
+
+“Ridículo é você, que não tira a imagem de você sabe quem daí, se enxerga”, respondeu, não ficando por baixo.
+
+“Ah, você tá querendo medir forças comigo, Eduarda?”, ele retrucou e lhe impediu de revirar os olhos “Então toma aqui”, revidou de novo e sem que a garota pudesse comandar a própria mente, a lembrança de como Lorena entrou em sua vida se formou como se passasse um filme diante dos seus olhos, na verdade, nem era tão difícil aquilo acontecer, porque a razão veio justamente de um problema que só uma nerd como ela poderia solucionar.
+
+Era Julho de 2025, Eduarda tava em São Paulo, participando do Festival Brasileiro de Imagem e Narrativa, no qual contava com exposições, palestras, mesas redondas, mostras fotográficas e workshops. Era a primeira vez que aquele evento acontecia no Brasil e ela não perdeu a oportunidade de conhecer de perto, até porque tudo que envolvia o universo da fotografia a tinha de graça. Durante sua estadia, teve oportunidade de conhecer algumas mulheres e não somente no sentido profissional, mas nem só de sexo e “bom dia” constrangedores de manhãs seguintes foi feito aquele período, Eduarda também teve oportunidade de conhecer muita gente interessante que atuava naquele meio, assim como em outras áreas que tinham a imagem como alvo principal, como o design, e foi numa das mesas redondas que ela pôde  se apresentar à Emília, uma garota de cabelos pretos, com uma franjinha bem estereotipada, assim como as roupas descoladas, que combinavam bem com aquela área de atuação. Ela parecia completamente alheia a tudo que acontecia ali, o piercing em seu septo, que ela mexia sem parar, causava uma certa agonia na fotógrafa, que lhe observava com atenção, porque naquele momento aquela visão parecia mil vezes mais interessante, porque precisava admitir que as morenas ganhavam sua preferência, apesar daquele não ser o foco principal no momento. 
+
+Depois de um tempo, a garota levantou indo até a parte da frente da sala, apresentando um projeto, no qual defendia os designers do uso de IA, cada vez mais difundido no mundo corporativo, sua fala era segura e um tanto ácida, porque ela sabia que ali existiam os defensores daquela substituição, mas o que mais prendia a atenção da carioca eram as imagens que Emília exibia, eram fotografias fantásticas e ela, como boa profissional que era, não perdia a oportunidade de admirar aquele tipo de trabalho.
+
+Ao final da apresentação, as pessoas se dispersavam, mas a curiosidade de Eduarda falou mais alto, e antes que ela pudesse impedir aquele eco intrusivo de agir, se aproximou da garota de estilo moderno e despojado.
+
+— Com licença — a designer virou se recuperando do pequeno susto que levou com aquela chegada repentina — Foi mal. 
+
+— Relaxa, eu que tava aqui distraída — sorriu simpática — E aí...
+
+— Eduarda — a ruiva preencheu a deixa da morena — Muito prazer — estendeu a mão, que foi prontamente apertada. 
+
+— Somos xarás de nomes começados com a letra “E” — a carioca sorriu daquela observação. Ela não voltou a falar seu nome, porque sabia que a ruiva havia ouvido no início de sua fala.
+
+— E isso existe?
+
+— Eu acabei de inventar, sou designer, não resisto, afinal é minha função elaborar coisas — Emília gesticulava enquanto defendia seu ponto. 
+
+— Justo —  ficou em silêncio por uns segundos — Na real, eu me aproximei porque achei sua apresentação bem contundente, mas sua falta de interesse antes de falar tava melhor — e por você ser linda, óbvio. Aquela última fala, porém, ficou somente no pensamento. Enquanto isso, a morena inclinou a cabeça levemente para o seu lado esquerdo.
+
+— Joe, é você? — se referiu ao protagonista de “You”, fazendo a ruiva alargar mais o seu sorriso e fazendo aquilo chamar mais sua atenção — Só o fato de você saber de quem tô me referindo me deixa preocupada.
+
+— Relaxa, eu só assisti a série e ela tá fresca na minha mente — foi a vez de Emília sorrir — Na verdade, você tava destoando um pouco de tudo, por isso minha atenção, além do fato, é claro, de você ser linda — deixou o pensamento de antes escapar, mas se conteve pra que ficasse somente naquilo — Você parecia querer levantar a mão a qualquer o momento pra dizer que achava tudo que estava sendo dito um saco.
+
+— Você me leu direitinho então — revirou os olhos pela lembrança das palestras de antes — Só não fiz porque ainda preciso do meu emprego, mas tem muita gente que parece ter vindo direto do LinkedIn, onde tudo tá perfeito e cheias de discurso pronto, não suporto — parou por um segundo encarando a carioca — E você também é linda, Eduarda. 
+
+— Obrigada — não era um flerte descarado, mas também não tinha inocência naquela troca — E eu te entendo, também não suporto, felizmente meu trabalho não é corporativo.
+
+— E o que você faz?
+
+— Sou fotógrafa.
+
+— Olha, curti — disse empolgada enquanto ainda arrumava alguns materiais. 
+
+— Fiquei curiosa sobre suas fotos, são muito boas.
+
+— Menina, são de uma amiga, ela é maravilhosa — Emília gesticulava sem parar — Nossos trabalhos se complementam, né? Conheço muita gente de fotografia — o que a ruiva queria responder era algo como “a gente também pode se complementar”, mas guardou sua cara de pau pra um momento mais oportuno. 
+
+— Digo o mesmo sobre o design, inclusive, um amigo da área que me falou sobre esse evento ser sediado aqui esse ano. 
+
+— Então conheceu mais uma — abriu um novo sorriso simpático na direção de Eduarda, que retribuiu a com a mesma empolgação. Se elas tivessem num lugar mais colaborativo, aquilo certamente iria pra frente e a fala seguinte de Emília comprovou isso — Olha, eu preciso ir porque tenho um compromisso familiar daqui a pouco e já tô atrasada, mas pega aqui meu contato, quero conhecer teu trabalho, você, quem sabe a gente vai se trombando por aí... — disse meio sugestiva, estendendo um cartão bem criativo, mostrando que era realmente boa no que fazia, no qual se apresentava como Mili Ferette.
+
+— Vou fazer isso — guardou o papel na mochila, piscando na sequência. 
+
+— Então beleza, eu realmente preciso ir, Duda, mas foi um prazer te conhecer.
+
+— Digo o mesmo, até qualquer hora — se despediram com um abraço e Emília se afastou rapidamente, olhando pra trás enquanto sorria na direção da ruiva. 
+
+A fotógrafa salvou aquele número, ele era um WhatsApp Business, totalmente profissional, não era exatamente o que ela esperava, mas levando em conta o ambiente que se conheceram e a pressa que garota parecia estar, também não era tão estranho assim. Posteriormente, Eduarda lhe chamou e elas trocaram algumas figurinhas sobre suas áreas e como elas realmente eram afins, assim como aproveitaram pra indicar outros profissionais uma pra outra. Até ensaiaram uma piadinha aqui, outra ali, de quando a ruiva estaria de novo na capital Paulista e como elas poderiam aproveitar sem que Emília precisasse sair correndo, mas as personalidades engraçadinhas que tinham em comum, acabou levando as conversas pra um lado mais subjetivo, embora a morena já tivesse admitido pra algumas amigas que adoraria uma noite sem compromisso com aquela carioca de cabelo laranja. 
+
+Eduarda concluiu o mesmo, embora não tivesse dividido aquele pensamento com ninguém, Emília era linda, simpática, sorridente e era fácil de lidar. O que a fotógrafa ainda não sabia era que aquele contato entraria um pouco mais na sua vida pra salvar sua carreira, ou melhor, sua reputação, mas também com outro papel que não incluía os planos de aproveitar tudo que São Paulo tivesse pra oferecer. 
+
+Um mês depois e já de volta ao Rio, a ruiva estava fotografando o casamento do melhor amigo de Paulinho, ela geralmente não fazia aquele tipo de trabalho, porque sua especialidade e paixão sempre foram o cotidiano e as paisagens, mas Pedro era praticamente um Fragoso e ela não pôde negar o pedido feito pessoalmente por toda família do noivo. Havia sido uma festa maravilhosa, uma cerimônia ao ar livre na serra, com o pôr do sol como principal convidado e todos sabiam da fascinação da fotógrafa com aaquele espetáculo, o que fez com que aquelas fotos tivessem um brilho natural a mais. 
+
+Eduarda era uma profissional que amava capturar instantes, não gostava de nada posado, pra ela, as melhores imagens sempre eram as espontâneas, e aquilo a deixou com medo, não só de não conseguir imprimir sua identidade, como de não cumprir com as expectativas, porque casamentos precisavam de um mínimo de roteiro, mas o resultado mostrado rapidamente na tela da câmera agradou, não somente a ela, mas todos os presentes e sua missão tinha dado certo, pro alívio também do irmão, pela responsabilidade que o momento exigia, quer dizer, ainda faltava toda parte de edição e finalização antes de enviar o material pra gráfica responsável pelo álbum, porque a ruiva ainda não fazia aquilo, mas era o de menos, o nervosismo maior de não agradar já tinha passado, por isso, assim que chegou em casa na manhã seguinte, sentou diante do computador, como estava exatamente naquele momento, e conectou o cartão para descarregar todos os mais de 2.700 disparos brutos que havia feito, incluindo bastidores, arrumação dos noivos, cerimônia, festa e depoimentos dos convidados, que fez questão de gravar, eis que:
+
+::: imagem img/cenas/corrompido.png
+:::
+
+Eduarda gelou e não era forma de falar, ela sentiu o sangue parar de circular pelo corpo por dois segundos. Como assim? Ninguém tinha mexido naquela câmera, ela não tinha caído, nem molhado, nem nada, qual o problema então? Fechou a mensagem, tirou o cartão, assoprou, passou em sua blusa, respirou, rezou, encaixou de novo e:
+
+::: imagem img/cenas/corrompido.png
+:::
+
+Meu Deus. 
+
+Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria nos noivos e diria que o registro do dia mais importante da vida deles até ali iria existir somente na lembrança? As lágrimas de desespero já tomavam seu rosto e ele só aumentava, porque a ruiva simplesmente não sabia o que fazer depois de repetir o mesmo processo mais umas cinco vezes. Quem deveria procurar? Um hacker? Um pai de santo? Uma benzedeira? E pra quem ela poderia contar sobre aquele pequeno problema?
+
+::: whatsapp Mano
+:foto img/personagens/apresentacao/paulinho.png
+:fundo fragoso
+:eu eduarda
+< Mana! Chegou bem em casa? | 10:23
+> Oi, unhum | 10:30
+< Que foi? | 10:32
+> Nada | 10:32
+< Sem figurinha e três palavras, cadê a minha viadinha saltitante? | 10:33
+> Aconteceu uma coisa... | 10:33
+< O quê? Você tá bem? O que foi? | 10:34
+> Calma | 10:35
+< Fala logo | 10:35
+> Eutenteidescarregarasfotosquefizdocasamentoeac hoqueoarquivotacorrompido | 10:37
+< AN? | 10:37
+> Tenta ler separando as palavras não vou contar | 10:38
+< Espera | 10:38
+< Eu tentei descarregar as fotos que fiz do casamento e acho que | 10:39
+< Eduarda, eu acho que não quero terminar | 10:40
+> [sticker img/stickers/macaquinho.png] | 10:41
+< COMO VC CONSEGUIU FAZER ISSO MEU DEUS??? | 10:41
+> Isso o quê? | 10:41
+< Duda, eu já decifrei, você tá me zoando, né? Tá querendo me deixar nervoso pra se vingar de todas as vezes que te chamei de Ernestina? Confessa! | 10:43
+> ... | 10:43
+< Meu Deus, eu não tenho figurinhas aqui | 10:44
+< Eduarda? | 10:44
+> Eu não faço a menor ideia de como isso aconteceu, tá bom? Eu só sentei pra descarregar tudo e a mensagem surgiu | 10:46
+> NÃO SEI O QUE FAZER | 10:46
+> Você não tem nenhum amigo nerd? | 10:47
+< Nenhum que saiba fazer isso | 10:47
+> [sticker img/stickers/mulherchorosa.png] | 10:48
+> E agora Paulinhoooo? | 10:48
+< Eu não sei | 10:48
+< Pq tipo tu ganha dinheiro tirando fotos e conseguiu perder as fotos | 10:49
+> Fazendo* | 10:49
+< Fazendo o quê? | 10:49
+> As fotos, foto não é tirada é feita | 10:49
+< AH SIM | 10:50
+< PQ O GRANDE PROBLEMA DESSE MOMENTO SOU EU ESCREVENDO O TERMO ERRADO NÃO A MINHA IRMÃ PERDER TODAS EU DISSE TODAS AS FOTOS DO CASAMENTO DO MEU MELHOR AMIGO | 10:52
+> Não grita, eu tô nervosa | 10:52
+< Eduarda e agora? | 10:52
+> Paulinho e agora? | 10:53
+< Eu tava meio bêbado, até voltei ao normal | 10:53
+< Meus Deus isso é um pesadelo | 10:54
+> Eu vou tentar resolver aqui | 10:54
+< Como? | 10:54
+> Não sei, porra | 10:55
+> Não fala pra ninguém ainda POR FAVOR | 10:55
+> PROMETE | 10:55
+< Duda... | 10:56
+> NINGUÉM | 10:56
+> Nem pra Malu, nem pra Alice, ninguém | 10:56
+> Por favor | 10:56
+> Eu já falo com vc de novo, é minha reputação, Paulinho | 10:57
+< Tá bom | 10:57
+:::
+
+::: whatsapp Mili Ferette
+:foto img/personagens/apresentacao/emilia-ferette.png
+:fundo fragoso
+:eu eduarda
+< Eduarda, oi, tudo certo? | 11:15
+< Desculpa te incomodar, mas é que semana passada peguei o contato daquele seu amigo fotógrafo aqui de São Paulo, mas acho que não salvei direito e não tô achando, você pode me enviar de novo? Tô precisando de umas fotos bem específicas! | 11:15
+> Oi, não incomoda | 11:30
+> Já pego aqui, um minuto | 11:31
+> Aqui: 011999041969 | 11:33
+> Desculpa não mandar como contato | 11:34
+< Tá tranquilo | 11:36
+< MUITO OBRIGADA, VOCÊ SALVOU A MINHA VIDA | 11:36
+> Ai, será que você não consegue ninguém pra salvar a minha? | 11:37
+< Como assim? Tá tudo bem? | 11:40
+> Resumindo, eu fotografei o casamento do melhor amigo do meu irmão e o arquivo simplesmente não quer abrir | 11:41
+< QUÊ? | 11:42
+< MEU DEUS, EDUARDA | 11:43
+> Sim | 11:45
+> Você, uma designer super inteligente, por acaso não sabe mexer com isso? Eu já varri toda minha agenda aqui, mas tô faltando ter o amigo nerd pra essas horas, só tenho o médico e o advogado | 11:46
+< Você toda fodida e fazendo gracinha, me identifiquei | 11:48
+> 😳 | 11:48
+< Eu não sei mexer nessa parte mais técnica, só com edição | 11:49
+> Então um amigo, amiga, professor, chefe, vizinho, estranho passando na tua rua nesse exato momento? Ninguém? Eu aceito qualquer coisa e pago, obviamente | 11:51
+< Espera aí | 11:52
+:::
+
+::: whatsapp Mana
+:foto img/personagens/apresentacao/lorena-ferette.png
+:fundo img/personagens/apresentacao/emilia-wallpaper.png
+:eu emilia
+> Mana | 11:53 | entregue
+< Fala | 11:58
+> Tá ocupada? | 11:58 | entregue
+< Depende | 11:59
+> Eu preciso de um favor, tipo MUITO grande | 11:59 | entregue
+< Tô ocupada então | 12:00
+> Lo, por favor! Nem é pra mim, é pra uma "amiga", ela tá quase chorando aqui | 12:01 | entregue
+< Se não é pra você, eu tô mais ocupada ainda | 12:02
+> Por favor, ela tá desesperada | 12:03 | entregue
+> Eu sei que você não gosta de falar com ninguém, eu não pediria se não fosse importante | 12:03 | entregue
+< 😤😤😤 | 12:04
+< Fala o que é | 12:04
+> Vou pedir pra ela te explicar, pode ser? | 12:05 | entregue
+< NÃO | 12:05
+< Mili, não | 12:06
+> Tá, tá, calma | 12:06 | entregue
+> Pera aí | 12:06 | entregue
+> [foto img/whatsapp/printEduarda.png] | 12:08 | entregue
+< O arquivo corrompeu, é meio chato de resolver, mas tem como, fala pra ela procurar alguém de TI, vão saber ajudá-la | 12:10
+> Mas, Lo, VOCÊ é de TI, ela tá aqui online, ajuda | 12:10 | entregue
+< Emília, a menos que ela saiba mexer minimamente e você passando todas as indicações (eu já vi que não), eu teria que entrar remoto, como você fazer isso sem falar com ela? | 12:12
+> Não precisa falar, eu peço o link e te mando por aqui | 12:13 | entregue
+< [sticker img/stickers/homememburrado.png] | 12:13
+> Meu Deus, Lorena, são as fotos do casamento todo, você não tem piedade? | 12:14 | entregue
+> Imagina se fosse o seu? | 12:14 | entregue
+< Isso jamais aconteceria, não vou casar | 12:15
+> E se fosse o meu? | 12:15 | entregue
+< Você vai casar? | 12:16
+> INDEPENDENTE | 12:16 | entregue
+< Tá, tá, mas não garanto nada, não sei o que ela fez, pede o link | 12:16
+:::
+
+::: whatsapp Ruivinha
+:foto img/personagens/apresentacao/eduarda-fragoso.png
+:fundo img/personagens/apresentacao/emilia-wallpaper-prof.png
+:eu emilia
+> Achei uma pessoa, ela vai ter que entrar remoto no teu PC, pode ser? | 12:17
+< Não que eu esteja em condições de exigir muito, mas quem? | 12:18
+> Minha irmã, ela é de TI | 12:19
+< DEUS MANDOU UM ANJO | 12:19
+< [resp Achei uma pessoa] Lógico! Ela pode entrar na minha vida e fazer o que quiser comigo | 12:20
+> Garota? Kkkk | 12:21
+> Manda o link | 12:22
+< [foto img/whatsapp/helpdesk.png] | 12:24
+> Não mexe em nada | 12:25
+< 🫡 | 12:26
+::: 
+
+::: whatsapp Mana
+:foto img/personagens/apresentacao/lorena-ferette.png
+:fundo img/personagens/apresentacao/emilia-wallpaper.png
+:eu emilia
+> [foto img/whatsapp/helpdesk.png] | 12:26 | entregue
+> Faz tua mágica | 12:26 | entregue
+< Preciso da senha, Emília | 12:27
+> Meu Deus, que perturbação | 12:28 | entregue
+> Eu preciso sair, Lorena, tenho uma reunião daqui há 45 minutos e tô mega atrasada | 12:28 | entregue
+< Quem precisa não sou eu, ué | 12:30
+> Lo, eu passo o número dela pra você, você chama ela, ela te passa tudo que você precisa, você conserta, ela te agradece, você bloqueia e segue a vida, pode ser? Só isso, vocês não vão ser amigas e ela não vai fazer nada, ela só precisa da sua ajuda | 12:31 | entregue
+> Mana? | 12:35 | entregue
+< Ok | 12:35
+:::
+
+::: whatsapp +55 11 96776-7799
+:fundo fragoso
+:eu eduarda
+< Oi, aqui é a Lorena | 12:50
+< Eduarda, certo? | 12:50
+> Oi, Lorena, sim, sou eu! | 12:52 | entregue
+> Obrigada por se dispor a me ajudar, de verdade! | 12:52 | entregue
+< Ok | 12:53
+< Eu tô aqui com seu ID, mas preciso da senha | 12:53
+> Claro, esqueci, desculpa! Um minuto | 12:54 | entregue
+> Aqui: 9rHjaF4g78haks | 12:56 | entregue
+< Eu vou mexer aqui, o cartão tá plugado? | 12:57
+> Sim | 12:57 | entregue
+< Depois que você ver que eu entrei, desconecta e conecta de novo | 12:58
+> Certo | 12:58 | entregue
+< Eduarda, as fotos já estão na pasta que criei... Fiz uma cópia tbm | 13:33
+> MEU DEUS VOCÊ CONSEGUIU | 13:34 | entregue
+> [sticker img/stickers/reginageorge.png] | 13:34 | entregue
+> Sério, você não tem noção, você acabou de salvar minha vida, minha reputação, a amizade do meu irmão, TUDO | 13:35 | entregue
+> Desculpa a empolgação é que eu tava muito nervosa | 13:35 | entregue
+< Ok | 13:37
+< Já saí da sua máquina e vou sair aqui também | 13:37
+> Obrigada mesmo! | 13:38 | entregue
+< 👍🏻| 15:16
+:::
+
+
+Eduarda ainda não sabia, mas naquele momento, tinha acabado de conhecer a ranzinza mais fofa e inteligente que existia no mundo todo, Lorena realmente não lhe deu a menor abertura, nem sequer ficou pra lhe ouvir perguntar quanto a fotógrafa devia, ela só foi embora da conversa e isso intrigou a carioca, porque ela sempre amou uma sarna pra se coçar. E não que irmãos fossem obrigados a se parecerem, ela mesma tinha dois exemplos dentro de casa de como podiam ser diferentes, mas entre Emília e Lorena a discrepância era absurda. A ruiva, obviamente, não as conhecia, mas tendo como parâmetro o primeiro contato que teve com ambas, eram tipo água e óleo, com Emília foi fácil, bastou se aproximar, cumprimentar e trocar uma dúzia de palavras pra que tudo fosse possível, com Lorena, parecia que a comunicação não existia, ela havia sido gentil, não existia nenhuma obrigação de ajudar Eduarda na enrascada em que tinha se metido, mas o fato de não ser minimamente parecida com a irmã intrigou a fotógrafa, porque ela queria conhecer mais dela também, mesmo sem entender muito o porquê. 
+
+Com o passar dos dias, aquele contato sem imagem começou a incomodar e ela arriscou chamá-la pela primeira vez, ainda sem entender que sentimento era aquele, só sabia que queria muito, mas não teve resposta. Três dias depois, falou que gostaria de pagá-la pela ajuda e aquilo ofendeu a programadora de alguma forma, que se limitou a responder com um breve “Não precisa”. Eduarda pensou em falar com Emília, mas como exatamente explicaria pra outra garota, que até uns dias atrás tava brincando de flertar, que havia adquirido uma espécie de obsessão por não conhecer a imagem e um pouco mais da sua irmã? 
+
+Depois pensou em mandar coisas engraçadinhas, até arrancar um “rs”, mas ficou com medo de ser bloqueada e justamente o fato de ainda não ter sido, a deixava com ainda mais vontade de puxar assunto. Tinha achado Emília muito bonita, Lorena sendo sua irmã seria igual, mas não era como se no Rio de Janeiro não existissem outras mulheres bonitas também, então por que caralho ela tinha vidrado naquilo? Era a pergunta que se fazia conforme os dias passavam e com esse emaranhado de sensações, uma semana se passou até Eduarda se deparar com um artigo de tecnologia que Lorena certamente já sabia, mas que ela quis mandar mesmo assim, tendo como resposta da programadora um emoji. Com mais uns dias, a ruiva insistiu em outro artigo e a resposta da vez foi: ok. Se puxasse na memória, ia lembrar que já havia levado foras mais elaborados de atendentes de telemarketing e isso só lhe frustrava cada vez mais, talvez porque tudo fosse justamente o contrário do que estava acostumada, não que fosse uma pegadora, nem nada do tipo, apesar de fazer sucesso nas noites cariocas e talvez na de outros estados, mas passava o dia inteiro observando pessoas, procurando expressões, gestos, pequenas histórias escondidas em fotografias e ainda assim, por algum motivo, aquele contato vazio e sem nenhum enquadramento, chamava mais sua atenção do que muitos rostos que via diariamente ou talvez porque tivesse algum problema em manter sua vida longe de enrascadas. As duas opções eram bem plausíveis.
+
+Seja lá o que fosse, Eduarda continuou buscando assuntos que pudessem interessar Lorena, até Bartolomeu, seu basset hound de quase dois anos, ela pensou em usar como apelação, porque seria muita maldade ignorar aquele orelhudo fofo e de olhos pidões, mas acabou não fazendo, porque começou a ficar com medo de parecer um macho escroto insistente. O problema era que mesmo com aquele silêncio, alguma coisa já tinha mudado, a ruiva se pegava olhando aquele contato sem foto mais vezes do que deveria, conferindo o WhatsApp sem motivo, pensando em mensagens que nunca enviava... e foi nessa obsessão sem fundamento que percebeu uma coisa preocupante, a de que não tava mais só tentando puxar assunto com aquela garota, tava começando a esperar que fosse ela quem puxasse também. Chegou a achar o Instagram de Emília, começou a segui-la, sendo seguida de volta e como uma verdadeira stalker, investigou todo perfil. Ele não era extenso, se resumia a festas nas noites de São Paulo, cafés, resultados de alguns trabalhos e muitas fotos de praia, a garota parecia ligada àquela parte, as legendas eram sempre com um ar saudosista, mas nenhuma publicação indicava ter Lorena ali, que também teve seu perfil procurado através daquele, mas o resultado foi igual a zero. Será que ela não tinha rede social? Ou só usava um codinome esquisito e impossível de achar? A falta de respostas começava a enlouquecer Eduarda e quanto mais aquilo acontecia, mais perguntas ela tinha pra fazer. 
+
+Até que veio um novo evento, não profissional, mas seu notebook travando e fazendo um barulho como se tivesse prestes a explodir bem na cara da fotógrafa, que tentou resolver sozinha, assistindo um tutorial, depois outro, depois um terceiro que ensinava algo completamente diferente, mas nada funcionava, até que aquela vozinha do lado esquerdo começou a sussurrar um “manda mensagem, o que custa?”, enquanto a do lado direito implorava pra que ela mantivesse minimamente a dignidade e procurasse uma loja especializada. Eduarda não queria chamar de novo, mas ao mesmo tempo, ela queria sim, mas não queria parecer inconveniente, nem maluca, mesmo já sendo. Foi quando tomou sua decisão.
+
+
+::: whatsapp +55 11 96776-7799
+:fundo fragoso
+:eu eduarda
+> Oi | 19:37 | entregue
+> Preciso de ajuda | 19:57 | entregue
+> Prometo que é a última vez | 19:59 | entregue
+< Oi, Eduarda, o que houve? | 21:05
+> Excelente pergunta | 21:07 | entregue
+< ? | 21:08
+> Meu notebook tava com uma tela azul e sem querer ligar, tbm tava fazendo um barulho estranho... Agora ele ligou mas não quer abrir | 21:10 | entregue
+< Abrir o quê? | 21:12
+> O negócio | 21:12 | entregue
+< Que negócio? | 21:12
+> O arquivo | 21:13 | entregue
+< Pode ser mais específica, Eduarda? | 21:15
+> Posso | 21:16 | entregue
+:::
+
+
+Lorena parou de responder e, se a ruiva fosse ser sincera, ela também faria isso, porque naqueles últimos minutos parecia que simplesmente tinha desaprendido a ser funcional e falar, mas o que aconteceu em seguida fez seu coração disparar, porque durante semanas ela tinha tentado arrancar qualquer coisa daquela mulher, um emoji, uma frase, um áudio, um sinal de fumaça, até um xingamento daquele contato que não tinha rosto e de repente:
+
+::: imagem img/cenas/ligacaoLore.png
+:::
+
+Com as mãos trêmulas, como nunca antes em toda sua vida, ela deslizou a seta verde pra direita e por dois segundos não ouviu nada, só uma respiração baixa do outro lado e então:
+
+— Oi, Eduarda — foi só isso. Duas palavras e seu nome na voz dela.
+
+Mas depois de ouvir aquele timbre, ela soube que estava completamente fodida.
+
+::: imagem img/cenas/finalcap2.png
+:::
