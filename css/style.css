@@ -534,6 +534,9 @@ body[data-theme="dark"]       { --wa-bg:#0a0a14; --wa-head:#10101e; --wa-in:#141
   text-overflow: ellipsis;
 }
 
+.tw-lock { display: inline-flex; align-self: center; color: var(--text); flex-shrink: 0; }
+.tw-lock svg { display: block; }
+
 .tw-user {
   color: var(--muted);
   font-size: 14px;
@@ -1359,7 +1362,7 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #00a884;
+  background: #5f8a6e;
   color: #0b141a;
   display: flex;
   align-items: center;

@@ -45,6 +45,14 @@
     });
   }
 
+  // Igual a inline(), mas o "\n" literal (barra + n) vira quebra de linha dentro do balão do WhatsApp.
+  function waInline(parent, text) {
+    String(text).split("\\n").forEach(function (part, i) {
+      if (i > 0) parent.appendChild(document.createElement("br"));
+      inline(parent, part);
+    });
+  }
+
   // Separa " | 14:32" do final de uma linha.
   // Aceita também "| fav" no fim (mensagem favoritada): "texto | 22:29 | fav"
   // e o estado dos tiques das mensagens enviadas: "| enviada" (1 cinza), "| entregue" (2 cinzas); sem marcador = lido (2 azuis).
@@ -412,12 +420,12 @@
           bubbleOut.appendChild(photoEl(ph.src));
           if (ph.caption) {
             var capOut = el("span", { "class": "wa-group-msg-text" });
-            inline(capOut, ph.caption);
+            waInline(capOut, ph.caption);
             bubbleOut.appendChild(capOut);
           }
         } else {
           var txtOut = el("span", { "class": "wa-group-msg-text" });
-          inline(txtOut, m.texto || "");
+          waInline(txtOut, m.texto || "");
           bubbleOut.appendChild(txtOut);
         }
 
@@ -455,12 +463,12 @@
           bubbleIn.appendChild(photoEl(ph.src));
           if (ph.caption) {
             var capIn = el("span", { "class": "wa-group-msg-text" });
-            inline(capIn, ph.caption);
+            waInline(capIn, ph.caption);
             bubbleIn.appendChild(capIn);
           }
         } else {
           var txtIn = el("span", { "class": "wa-group-msg-text" });
-          inline(txtIn, m.texto || "");
+          waInline(txtIn, m.texto || "");
           bubbleIn.appendChild(txtIn);
         }
 
@@ -754,6 +762,7 @@
     var photoUrl = "";
     var imgUrl = "";
     var stats = "";
+    var isPrivate = false;
     var textLines = [];
     lines.forEach(function (l) {
       var lt = l.trim();
@@ -761,6 +770,7 @@
       var mImg   = lt.match(/^:img\s+(\S+)$/i);
       if (mPhoto) { photoUrl = mPhoto[1]; }
       else if (mImg) { imgUrl = mImg[1]; }
+      else if (/^:(?:privada|privado|cadeado)$/i.test(lt)) { isPrivate = true; }
       else if (/^\+\s/.test(lt)) { stats = lt.slice(1).trim(); }
       else if (!/^:(?:respostas|comentarios|interativo|comentar)$/i.test(lt)) {
         textLines.push(l);
@@ -786,6 +796,11 @@
     var head = el("div", { "class": "tw-head" });
     var authorInfo = el("div", { "class": "tw-author-info" });
     authorInfo.appendChild(el("span", { "class": "tw-name" }, name));
+    if (isPrivate) {
+      var lockIcon = el("span", { "class": "tw-lock", role: "img", "aria-label": "conta privada" });
+      lockIcon.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>';
+      authorInfo.appendChild(lockIcon);
+    }
     if (handle) {
       authorInfo.appendChild(el("span", { "class": "tw-user" }, handle));
     }
@@ -897,8 +912,15 @@
 
     groups.forEach(function (g, i) {
       var isReply = i > 0;
-      var hasNext = (i < groups.length - 1) || allowInteractive;
+      var nextTarget = i < groups.length - 1 ? (groups[i + 1].title.split("|")[3] || "").trim() : "";
+      var curHandle = (g.title.split("|")[1] || "").trim();
+      // com @alvo explícito, o fio só liga a resposta que responde a este card (e não ao tweet original)
+      var hasNext = nextTarget
+        ? (i > 0 && nextTarget.toLowerCase() === curHandle.toLowerCase())
+        : (i < groups.length - 1) || allowInteractive;
       var prevHandle = i > 0 ? (groups[i - 1].title.split("|")[1] || rootHandle).trim() : rootHandle;
+      var explicitTarget = i > 0 ? (g.title.split("|")[3] || "").trim() : "";
+      if (explicitTarget) prevHandle = explicitTarget;
       var card = buildTweetCard(g.title, g.lines, isReply, prevHandle, i === groups.length - 1 ? replyCountRef : null);
       if (hasNext) card.classList.add("tw-has-next");
       wrapper.appendChild(card);

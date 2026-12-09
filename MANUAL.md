@@ -46,6 +46,8 @@ Cheguei pro exposed 👀
 - **`:foto caminho/imagem.png`** — Foto de perfil circular do autor.
 - **`:respostas`** *(ou `:comentarios`)* — **Ativa respostas públicas de leitores!** Permite que qualquer leitor responda ao tweet diretamente no post. As respostas são salvas no Supabase e aparecem encadeadas no fio como respostas reais do Twitter/X.
 - **`:resposta Nome | @handle | Data e Hora`** — Inicia um novo tweet da história encadeado na thread.
+- **`:resposta Nome | @handle | Data e Hora | @alvo`** — O quarto campo é opcional e diz a quem a resposta responde. Sem ele, o "Em resposta a" aponta para o card de cima. Com ele, aponta para o `@alvo` (ex: o tweet original) e o fio vertical só liga a resposta que responde ao card anterior.
+- **`:privada`** *(ou `:cadeado`)* — Mostra o cadeado de conta privada ao lado do nome do autor. Funciona no tweet principal e nas respostas.
 - **`:img caminho/imagem.png`** — Anexa uma imagem/mídia ao corpo do tweet.
 - **`+ X Visualizações · Y Retweets · Z Curtidas`** — Linha de métricas e estatísticas.
 - **Menções e Hashtags:** `@usuario` e `#hashtag` são detectados e destacados em azul automaticamente.
@@ -211,6 +213,12 @@ Simula chats diretos com o **mesmo visual dos grupos**: cabeçalho com foto e no
 - **`:fundo ...`** — Wallpaper do chat: `lorena` (Ferette), `duda` (Fragoso), um caminho de imagem ou `none`. Sem a linha, usa a nuvem com chuva binária.
 - **`:eu nome`** — Quem está na 1ª pessoa do chat (dona das mensagens `>`). Define a cor do balão enviado: `eduarda`/`duda` = `#485e0f`, `lorena` = `#66635e`, `emilia` = `#1c6f94`. Sem a linha, o balão fica no verde padrão. Também funciona em `::: grupo`.
 - **`< texto | hora`** — Mensagem do contato. **`> texto | hora`** — Mensagem sua (verde, com duplo check). **`= Texto`** — Chip de data.
+- **Parágrafos na mesma mensagem:** cada mensagem fica em uma linha só, então escreva `\n` (barra + n) onde quiser quebrar a linha. Use `\n\n` para deixar uma linha em branco entre parágrafos, como no WhatsApp. Funciona em `::: whatsapp` e `::: grupo`.
+
+  ```text
+  > Oi, bom dia!\n\nPassando pra agradecer a ajuda de ontem.\n\nUm beijo. | 09:20
+  ```
+
 - **`[sticker ...]`** e **`[foto ...]`** funcionam como nos grupos.
 
 ---
