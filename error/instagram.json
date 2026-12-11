@@ -10,11 +10,75 @@
   "posts": [
     {
       "id": "ig01",
-      "imagens": ["img/instagram/ig01.jpg"],
-      "legenda": "Exemplo de post. Troque a imagem, a legenda e a data. #fotografia",
-      "data": "12 de março",
+      "imagens": ["img/instagram/ig01.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
       "local": "Rio de Janeiro",
       "curtidas_base": 482
+    },
+    {
+      "id": "ig02",
+      "imagens": ["img/instagram/ig02.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 310
+    },
+    {
+      "id": "ig03",
+      "imagens": ["img/instagram/ig03.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 275
+    },
+    {
+      "id": "ig04",
+      "imagens": ["img/instagram/ig04.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 198
+    },
+    {
+      "id": "ig05",
+      "imagens": ["img/instagram/ig05.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 421
+    },
+    {
+      "id": "ig06",
+      "imagens": ["img/instagram/ig06.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 356
+    },
+    {
+      "id": "ig07",
+      "imagens": ["img/instagram/ig07.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 240
+    },
+    {
+      "id": "ig08",
+      "imagens": ["img/instagram/ig08.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 389
+    },
+    {
+      "id": "ig09",
+      "imagens": ["img/instagram/ig09.png"],
+      "legenda": "Sem legenda ainda",
+      "data": "Sem data",
+      "local": "Rio de Janeiro",
+      "curtidas_base": 167
     }
   ]
 }

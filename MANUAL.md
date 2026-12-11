@@ -254,6 +254,18 @@ Os posts ficam no arquivo [`instagram.json`](instagram.json) e aparecem na aba *
 ```
 Os comentários e as curtidas são **os mesmos** da aba Instagram: o que o leitor comentar no capítulo aparece no post da aba, e vice-versa (os dois usam o `id` do post). Não precisa de nenhuma opção extra.
 
+
+#### Prévia do perfil dentro do capítulo (`::: perfil`):
+```text
+::: perfil ig01 ig03 ig02
+:::
+```
+Mostra o cabeçalho do perfil (foto, números, bio e botões Seguir/Mensagem) com a grade de 3 colunas. Os ids depois de `perfil` são os posts exibidos, **na ordem em que você escrever**; sem ids, mostra todos os posts do `instagram.json`. Clicar numa foto abre o post expandido, com curtir e comentários (compartilhados com a aba Instagram). Os botões são só visuais.
+
+> A ordem no `instagram.json` define a grade da aba Instagram: o primeiro post é o mais recente. Para um post **mais antigo**, coloque-o no **fim** do array. Não mude o `id` de posts já publicados.
+
+
+
 #### Stories (só aparecem no capítulo, não na aba):
 ```text
 ::: story dudafragoso
