@@ -286,6 +286,8 @@ Há uns 443km de distância daquele quarto no Rio de Janeiro, mas especificament
 — Por favorzinho, vai — aparentemente, o ponto fraco de Lorena era ceder a “caras pidonas”, tal qual a de Bartolomeu e a de Emília, logo as irmãs levantaram rumando em direção à cozinha, numa cena não tão  rara, porque as Ferettes mais novas faziam muitas coisas juntas ali dentro daquele apartamento, fosse vendo Grey’s Anatomy ou as outras séries de conforto, jogando GTA e os outros jogos mais bobos que Emília curtia, cozinhando ou passando horas conversando sobre qualquer coisa ou segredos revelados somente ali. A designer era o porto seguro da garota, assim como a matriarca, mesmo que de formas diferentes, e aquilo não era de agora, mesmo antes de trocarem a ilha de Florianópolis pelos arranha-céus de São Paulo, a configuração já era aquela, Emília era dois anos mais velha, era descolada, direta, prática, muito mais do que a irmã, e por isso sempre estava na frente resolvendo as coisas, às vezes até mais do que a própria mãe. Talvez fosse uma característica sua, ou parte de sua personalidade, ou quem sabe a vida só tivesse exigido um pouco daquilo, como aquela configuração da filha mais velha que cuida um pouco de tudo sem dar trabalho, mas Emília não parecia se importar muito, também tinha em Lorena um ponto de equilíbrio, era uma relação de muito companheirismo e reciprocidade, não exatamente naquele momento, onde ela mais falava e mexia no celular do que ajudava a caçula, mesmo tendo prometido o oposto, mas aquilo não incomodava, na verdade, Lorena até preferia, tendo em vista o desastre que a morena era na cozinha.
 
 ::: whatsapp Mana
+:foto img/personagens/apresentacao/lorena-ferette.png
+:fundo img/personagens/apresentacao/emilia-wallpaper.png
 :eu emilia
 > Oi | 17:02
 < Pq vc tá me mandando mensagem sendo que está do meu lado? | 17:04
@@ -295,6 +297,7 @@ Há uns 443km de distância daquele quarto no Rio de Janeiro, mas especificament
 :::
 
 ::: grupo manezinhas | Lamúrias da Gothel | img/whatsapp/gothel.jpg
+:fundo img/personagens/apresentacao/emilia-wallpaper.png
 :eu emilia
 <Mãe> Meninas, chegou alguma encomenda pra mim? | 17:02
 > Num domingo, mãe? | 17:03
@@ -345,6 +348,8 @@ E agora? 😭
 — Droga, Emília — a mais velha lamentou pra si mesma, porque sabia as consequências de seu pequeno erro de comunicação e de como o humor da outra garota já seria afetado, afinal, aquela era a dinâmica entre os membros daquela família, mais quietude do que agitação, pelo menos quando a matriarca estava presente com sua postura superprotetora com a caçula, a fazendo permanecer no seu habitual silêncio. Não era por mal, existiam motivos, mas isso não resolvia os problemas de qualquer forma, nem os de antes, nem a pressão do presente.
 
 ::: grupo cade-a-lorena | Intervenção da Juquinha
+:eu eduarda
+:fundo fragoso
 > GENTE | 18:30
 > GENTE | 18:30
 > GENTE | 18:30
@@ -426,6 +431,7 @@ E agora? 😭
 :::
 
 ::: whatsapp Mili
+:foto img/personagens/apresentacao/emilia-ferette.png
 :eu lorena
 < Mana, abre a porta, conversa comigo, vai! Me desculpa de novo | 17:40
 < Não queria ter causado isso! | 17:41
@@ -434,6 +440,7 @@ E agora? 😭
 :::
 
 ::: whatsapp Eduarda
+:foto img/personagens/apresentacao/eduarda-fragoso.png
 :eu lorena
 < [imagem: cachorro Basset no carro] | 18:10
 < Lolo, eu acordei renovado e a Duda resolveu me levar pra passear, tô feliz! | 18:11
@@ -447,6 +454,7 @@ E agora? 😭
 :::
 
 ::: whatsapp Mãe
+:foto img/personagens/apresentacao/marilia-vaz.jpeg
 :eu lorena
 < Lorena, sei que quando chegar em casa, você vai ter arrumado todas as justificativas pra não falar comigo, mas uma hora você vai e sabe disso. | 18:25
 < Quero saber o que está acontecendo. | 18:26
@@ -605,6 +613,8 @@ A de hoje tá me matando
 (Pendente: segundo print, com letra de música, não transcrito por direitos autorais)
 
 ::: grupo cade-a-lorena | Intervenção da Juquinha
+:eu eduarda
+:fundo fragoso
 <Lice> A Eduarda tá aqui na sala e tá digitando tão freneticamente que daqui a pouco quebra a tela do celular | 20:16
 <Mag> Pra quem? | 20:16
 <Cunha> Deve ser pra Lorena, né? Cadê a Lorena? | 20:16
@@ -634,6 +644,8 @@ A de hoje tá me matando
 :::
 
 ::: grupo cade-a-lorena
+:eu eduarda
+:fundo fragoso
 > [figurinha] | 20:33
 <Cunha> Para de fazer isso, Paulo | 20:34
 <Mag> Amiga esquece ele, tenho um convite pra vocês | 20:34
@@ -701,6 +713,7 @@ O local era panorâmico e oferecia a visão de toda Copacabana e também do Leme
 — Que seja, não tô a fim — disse após dar uma olhada na tal garota, que até era bonita, muito, aliás, mas Eduarda realmente não tinha aquela vontade por mais ninguém e a noite passou assim, entre drinks variados, comidas, conversas animadas e as zoações que nunca faltavam. Alice e  Maggie logo arrumaram suas companhias praquele rolê e a ruiva realmente precisou dispensar a tal loira, que de forma determinada, tomou atitude numa hora qualquer, mas a cabeça da fotógrafa só pensava em Lorena e em como ela gostaria que a “sua” garota estivesse ali, onde, provavelmente, debocharia da versão remixada que tocava nos alto falantes, ou de como reclamaria da qualidade do som, a fotógrafa até podia prever o tipo de mensagem que receberia, algo como “aposto que estragaram a música” e sem conseguir se segurar mais, a carioca pegou o celular, se perguntando se a catarinense ainda estaria acordada?
 
 ::: whatsapp Lorena
+:fundo fragoso
 :eu eduarda
 > Oi | 00:52
 > Tá por aí? | 00:52
@@ -739,6 +752,7 @@ Parecia loucura, mas quando que a paixão tornava alguém imune àquela outra se
 E foi com uma pitada daquela mistura, que Eduarda abriu de novo aquela conversa, notando que os dedos tremiam levemente pela ansiedade adquirida, respirou fundo e tomou a decisão que mudaria tudo.
 
 ::: whatsapp Lorena
+:fundo fragoso
 :eu eduarda
 > Acho que tô com um problema | 01:09
 < Qual? Desculpa, me enrolei aqui, mas agora voltei | 01:12
