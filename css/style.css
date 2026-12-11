@@ -1484,6 +1484,15 @@ img, svg, video { max-width: 100%; height: auto; }
 .ig-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .ig-cell-multi { position: absolute; top: 6px; right: 6px; color: #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6)); }
 .ig-missing { background: var(--surface); color: var(--muted); }
+/* prévia do perfil dentro do capítulo (::: perfil) */
+.ig-wrapper-perfil { max-width: 520px; padding: 14px 14px 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.ig-page-inline .ig-profile { padding-bottom: 14px; border-bottom: 0; margin-bottom: 0; }
+.ig-page-inline .ig-profile-user { font-size: 1rem; }
+.ig-profile-actions { display: flex; gap: 8px; margin: 0 0 14px; }
+.ig-btn { flex: 1; text-align: center; padding: 7px 0; border-radius: 8px; background: var(--border); color: var(--text); font-size: .85rem; font-weight: 600; cursor: default; user-select: none; }
+.ig-btn-follow { background: var(--accent); color: #fff; }
+
+
 
 /* post */
 .ig-wrapper { margin: 1.8em auto; max-width: 470px; }

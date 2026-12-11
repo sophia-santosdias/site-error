@@ -1181,6 +1181,10 @@
         var igNode = renderIgBlock(title, inner, igData);
         if (igNode) box.appendChild(igNode);
       }
+      else if (kind === "perfil" || kind === "profile") {
+        var pfNode = renderIgPerfilBlock(title, inner, igData);
+        if (pfNode) box.appendChild(pfNode);
+      }
       else if (kind === "story" || kind === "stories") {
         var stNode = renderStory(title, inner, igData);
         if (stNode) box.appendChild(stNode);
@@ -1964,11 +1968,12 @@
     closeBtn.focus();
   }
 
-  function instagramPage() {
-    document.title = "Instagram · " + cfg.title;
-    loadInstagramData().then(function (d) {
+  // Cabeçalho do perfil + grade 3 colunas (usado na aba Instagram e no bloco ::: perfil)
+  // opts.posts: lista de posts a exibir; opts.actions: mostra os botões Seguir/Mensagem
+  function buildIgProfile(d, opts) {
       var p = d.perfil;
-      var page = el("section", { "class": "ig-page" });
+      var posts = opts.posts;
+      var page = el("section", { "class": opts.actions ? "ig-page ig-page-inline" : "ig-page" });
 
       var top = el("header", { "class": "ig-profile" });
       var av = el("div", { "class": "ig-profile-avatar" });
@@ -2000,11 +2005,18 @@
       top.appendChild(info);
       page.appendChild(top);
 
-      if (!d.posts.length) {
+      if (opts.actions) {
+        var acts = el("div", { "class": "ig-profile-actions" });
+        acts.appendChild(el("span", { "class": "ig-btn ig-btn-follow" }, "Seguir"));
+        acts.appendChild(el("span", { "class": "ig-btn" }, "Mensagem"));
+        page.appendChild(acts);
+      }
+
+      if (!posts.length) {
         page.appendChild(el("p", { "class": "notice" }, "Nenhum post ainda."));
       } else {
         var grid = el("div", { "class": "ig-grid" });
-        d.posts.forEach(function (post) {
+        posts.forEach(function (post) {
           var cell = el("button", { type: "button", "class": "ig-cell", "aria-label": "Abrir post: " + (post.legenda || post.id || "").slice(0, 60) });
           var imgs = igImages(post);
           if (imgs.length) {
@@ -2024,9 +2036,27 @@
         });
         page.appendChild(grid);
       }
-      view.replaceChildren(page);
+      return page;
+  }
+
+  function instagramPage() {
+    document.title = "Instagram · " + cfg.title;
+    loadInstagramData().then(function (d) {
+      view.replaceChildren(buildIgProfile(d, { posts: d.posts }));
       window.scrollTo(0, 0);
     });
+  }
+
+  // ::: perfil ig01 ig03 ig02   (prévia do perfil com a grade; sem ids mostra todos os posts)
+  function renderIgPerfilBlock(title, inner, igData) {
+    if (!igData || !igData.posts) return null;
+    var ids = (title || "").toLowerCase().split(/[\s,]+/).filter(Boolean);
+    var posts = ids.length
+      ? ids.map(function (id) { return igData.byId[id]; }).filter(Boolean)
+      : igData.posts;
+    var wrap = el("div", { "class": "ig-wrapper ig-wrapper-perfil" });
+    wrap.appendChild(buildIgProfile(igData, { posts: posts, actions: true }));
+    return wrap;
   }
 
   // ::: instagram ig01   (comentários sempre ativos; compartilhados com a aba Instagram)
