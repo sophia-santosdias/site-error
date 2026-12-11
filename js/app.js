@@ -1204,6 +1204,17 @@
     return box;
   }
 
+  // Protótipo do editor (js/editor.js): reaproveita o render de verdade pra pré-visualização,
+  // em vez de duplicar a lógica. Não roda o resto do app (roteador, tema, etc.) nessa página.
+  if (window.__EDITOR_PREVIEW__) {
+    window.SiteRenderer = {
+      renderText: renderText,
+      loadPersonagensData: loadPersonagensData,
+      loadInstagramData: loadInstagramData
+    };
+    return;
+  }
+
   // ---------- preferências ----------
   var fs = parseInt(store("fs"), 10) || 19;
   function applyFont() { document.documentElement.style.setProperty("--fs", fs + "px"); }
