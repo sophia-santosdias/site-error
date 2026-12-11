@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor de capítulos (protótipo)</title>
+  <link rel="stylesheet" href="../css/editor.css?v=12">
+</head>
+<body>
+
+  <div id="login-gate">
+    <h1>Entrar como autora</h1>
+    <form id="login-form">
+      <input type="email" id="login-email" placeholder="e-mail" autocomplete="username" required>
+      <input type="password" id="login-pass" placeholder="senha" autocomplete="current-password" required>
+      <button type="submit" class="primary" style="margin-top:4px;">Entrar</button>
+      <p class="notice" id="login-notice"></p>
+    </form>
+    <p class="hint">Só quem tem a conta de autora (ou programadora, quando esse papel existir) consegue editar capítulos aqui.</p>
+  </div>
+
+  <div id="editor-app" hidden>
+    <header class="ed-topbar">
+      <span class="brand">Editor · protótipo</span>
+      <select id="chapter-select"></select>
+      <button type="button" id="btn-load">Carregar</button>
+      <span class="spacer"></span>
+      <span class="status" id="status-text"></span>
+      <button type="button" id="btn-export">Baixar .txt</button>
+      <button type="button" id="btn-logout">Sair</button>
+    </header>
+
+    <main class="ed-main">
+      <section class="ed-blocks" id="blocks-col">
+        <div class="ed-empty" id="empty-msg">Carregue um capítulo existente, ou use os botões abaixo pra começar um novo.</div>
+        <div id="blocks-list"></div>
+        <div class="ed-inserter">
+          <span>Inserir bloco</span>
+          <button type="button" data-add="paragrafo">+ Parágrafo</button>
+          <button type="button" data-add="pov">+ Ponto de vista</button>
+          <button type="button" data-add="separador">+ Separador de cena</button>
+          <button type="button" data-add="tweet">+ Tweet</button>
+          <button type="button" data-add="whatsapp">+ WhatsApp</button>
+          <button type="button" data-add="grupo">+ Grupo de WhatsApp</button>
+          <button type="button" data-add="nota">+ Nota da autora</button>
+          <button type="button" data-add="imagem">+ Imagem</button>
+          <button type="button" data-add="spotify">+ Spotify</button>
+          <button type="button" data-add="story">+ Story</button>
+          <button type="button" data-add="raw">+ Bloco bruto (instagram)</button>
+        </div>
+      </section>
+
+      <section class="ed-preview-col">
+        <h2>Pré-visualização (igual ao site de verdade)</h2>
+        <iframe class="ed-preview-frame" id="preview-frame" src="preview-frame.html"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script>window.__EDITOR_PREVIEW__ = true;</script>
+  <script src="../js/config.js"></script>
+  <script src="../js/config.local.js" onerror="void 0"></script>
+  <script src="story.js"></script>
+  <script src="../js/app.js?v=1"></script>
+  <script src="../js/editor.js?v=12"></script>
+</body>
+</html>
