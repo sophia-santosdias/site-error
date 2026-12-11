@@ -698,7 +698,7 @@
     emptyMsg.hidden = blocks.length > 0;
     blocks.forEach(function (b, idx) {
       var wrap = el("div", { class: "ed-block", "data-idx": String(idx) });
-      var head = el("div", { class: "ed-block-head" });
+      var head = el("div", { class: "ed-block-head", "data-type": b.type });
       head.appendChild(el("span", { class: "tipo" }, TIPO_LABEL[b.type] || b.type));
       var actions = el("div", { class: "ed-block-actions" });
       var up = el("button", { type: "button" }, "↑");

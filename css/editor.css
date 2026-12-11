@@ -75,6 +75,16 @@ a { color: var(--accent); }
 .ed-block-head button.del:hover { border-color: var(--danger); color: var(--danger); }
 .ed-block-body { padding: 10px 12px; }
 
+/* cor da barra por tipo de bloco, pra achar mais rápido rolando a lista */
+.ed-block-head[data-type="whatsapp"], .ed-block-head[data-type="grupo"] {
+  background: #dcf8c6; border-bottom-color: #25d366; color: #2b5c3f;
+}
+.ed-block-head[data-type="whatsapp"] .tipo, .ed-block-head[data-type="grupo"] .tipo { color: #1f6b3a; }
+.ed-block-head[data-type="tweet"] {
+  background: #d8eefd; border-bottom-color: #1d9bf0; color: #0f5d8c;
+}
+.ed-block-head[data-type="tweet"] .tipo { color: #0d7fc2; }
+
 .ed-field { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
 .ed-field label { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .ed-field input[type="text"], .ed-field textarea, .ed-field select {
