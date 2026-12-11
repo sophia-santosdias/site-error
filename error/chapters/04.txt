@@ -294,30 +294,30 @@ Há uns 443km de distância daquele quarto no Rio de Janeiro, mas especificament
 < Não recebi nada e para de me fazer pegar no celular, tô cozinhando | 17:12
 :::
 
-::: grupo manezinhas | Lamúrias da Gothel
+::: grupo manezinhas | Lamúrias da Gothel | img/whatsapp/gothel.jpg
 :eu emilia
-<Mãe :foto img/whatsapp/gothel.jpg> Meninas, chegou alguma encomenda pra mim? | 17:02
+<Mãe> Meninas, chegou alguma encomenda pra mim? | 17:02
 > Num domingo, mãe? | 17:03
-<Mãe :foto img/whatsapp/gothel.jpg> Passei aqui no escritório e falaram que foi pra outro lugar | 17:04
+<Mãe> Passei aqui no escritório e falaram que foi pra outro lugar | 17:04
 > Vou perguntar pra Lore, pera | 17:05
-<Mãe :foto img/whatsapp/gothel.jpg> Cadê ela que não responde aqui? | 17:05
+<Mãe> Cadê ela que não responde aqui? | 17:05
 > Cozinhando | 17:06
 > Ela disse que não chegou nada aqui, vou ligar na portaria e já te falo | 17:12
-<Mãe :foto img/whatsapp/gothel.jpg> Obrigada, filhote | 17:13
+<Mãe> Obrigada, filhote | 17:13
 > Mãe, tá lá embaixo 😊 | 17:15
-<Mãe :foto img/whatsapp/gothel.jpg> Pode pegar pra mim? | 17:16
+<Mãe> Pode pegar pra mim? | 17:16
 > Pq vc não traz quando chegar, mulher? | 17:17
-<Mãe :foto img/whatsapp/gothel.jpg> Pq não busca agora, mulher? | 17:19
+<Mãe> Pq não busca agora, mulher? | 17:19
 > Preguiça | 17:19
 > Vou fazer a mágica do século e convencer a Lorena 😜 | 17:20
-<Mãe :foto img/whatsapp/gothel.jpg> Até parece | 17:21
+<Mãe> Até parece | 17:21
 > Tá cozinhando e tá cheia de risinhos, principalmente depois de ficar de conversinha sei lá com quem, pensa que não ouvi | 17:25
 > [mensagem apagada] | 17:25
-<Mãe :foto img/whatsapp/gothel.jpg> Com quem a Lorena está conversando? | 17:27
-<Mãe :foto img/whatsapp/gothel.jpg> Emília? | 17:27
-<Mãe :foto img/whatsapp/gothel.jpg> Lorena? | 17:27
+<Mãe> Com quem a Lorena está conversando? | 17:27
+<Mãe> Emília? | 17:27
+<Mãe> Lorena? | 17:27
 > Não foi nada, mãe, eu só estava brincando com a Lore | 17:30
-<Mãe :foto img/whatsapp/gothel.jpg> Saberei quando chegar | 17:32
+<Mãe> Saberei quando chegar | 17:32
 :::
 
 ::: tweet Emília Ferette | @miliferette | 17:26 · 28 set. 25
