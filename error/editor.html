@@ -26,7 +26,9 @@
       <button type="button" id="btn-load">Carregar</button>
       <span class="spacer"></span>
       <span class="status" id="status-text"></span>
-      <button type="button" id="btn-export">Baixar .txt</button>
+      <button type="button" id="btn-draft">Salvar rascunho</button>
+      <button type="button" id="btn-update">Atualizar capítulo</button>
+      <button type="button" id="btn-publish" class="primary">Publicar capítulo</button>
       <button type="button" id="btn-logout">Sair</button>
     </header>
 
@@ -57,7 +59,11 @@
     </main>
   </div>
 
-  <script>window.__EDITOR_PREVIEW__ = true;</script>
+  <script>
+    window.__EDITOR_PREVIEW__ = true;
+    // endereço do backend (server/editor-api.js). Local por enquanto; trocar quando migrar pro jarvis.
+    window.EDITOR_API_BASE = "http://127.0.0.1:8787";
+  </script>
   <script src="../js/config.js"></script>
   <script src="../js/config.local.js" onerror="void 0"></script>
   <script src="story.js"></script>

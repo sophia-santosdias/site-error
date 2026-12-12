@@ -6,3 +6,5 @@ Thumbs.db
 
 js/config.local.js
 serve.js
+server/config.json
+server/data/

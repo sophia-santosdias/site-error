@@ -48,6 +48,33 @@
         if (!authorLoggedIn()) { saveSession(null); throw new Error("not author"); }
       });
   }
+  // token válido pra chamar o backend (renova pelo refresh_token se estiver perto de expirar)
+  function freshToken() {
+    var s = readSession();
+    if (!s) return Promise.reject(new Error("sem sessão"));
+    if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s.access_token);
+    return authApi("token?grant_type=refresh_token", { refresh_token: s.refresh_token })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { storeTokens(d); return d.access_token; })
+      .catch(function (e) { saveSession(null); throw e; });
+  }
+
+  // ---------- backend do editor (server/editor-api.js) ----------
+  // Endereço do backend: enquanto roda local, aponta pra porta do Node; quando migrar
+  // pro jarvis, troca só isso (ou configura window.EDITOR_API_BASE no editor.html).
+  var API_BASE = window.EDITOR_API_BASE || "http://127.0.0.1:8787";
+  function apiEditor(path, options) {
+    return freshToken().then(function (tok) {
+      options = options || {};
+      options.headers = Object.assign({ Authorization: "Bearer " + tok }, options.headers || {});
+      return fetch(API_BASE + path, options).then(function (r) {
+        return r.json().then(function (data) {
+          if (!r.ok) throw new Error(data.erro || "erro no servidor");
+          return data;
+        });
+      });
+    });
+  }
 
   // ========================================================================
   // MODELO: cada capítulo é um array de blocos. Tipos:
@@ -816,13 +843,64 @@
     }).catch(function () { statusText.textContent = "erro ao carregar " + file; });
   });
 
-  document.getElementById("btn-export").addEventListener("click", function () {
-    var text = serializeChapter(blocks);
-    var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = currentFile || "capitulo.txt";
-    a.click();
+  // ---------- salvar rascunho / atualizar / publicar (via server/editor-api.js) ----------
+  var draftSlug = "";
+
+  document.getElementById("btn-draft").addEventListener("click", function () {
+    if (!draftSlug) {
+      var sugestao = (currentFile || "capitulo").replace(/\.txt$/, "");
+      draftSlug = prompt("Nome pra esse rascunho (só letras, números, - e _):", sugestao) || "";
+      draftSlug = draftSlug.trim();
+      if (!draftSlug) return;
+    }
+    statusText.textContent = "salvando rascunho...";
+    apiEditor("/api/drafts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: draftSlug, titulo: currentFile || draftSlug, conteudo: serializeChapter(blocks) })
+    }).then(function () {
+      statusText.textContent = "rascunho \"" + draftSlug + "\" salvo";
+    }).catch(function (e) {
+      statusText.textContent = "erro ao salvar rascunho: " + e.message;
+    });
+  });
+
+  document.getElementById("btn-update").addEventListener("click", function () {
+    if (!currentFile) {
+      statusText.textContent = "carregue um capítulo já publicado antes de atualizar (pra capítulo novo, use Publicar)";
+      return;
+    }
+    if (!confirm("Isso substitui o conteúdo publicado de " + currentFile + ". Continuar?")) return;
+    statusText.textContent = "atualizando " + currentFile + "...";
+    apiEditor("/api/chapters/" + encodeURIComponent(currentFile), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conteudo: serializeChapter(blocks) })
+    }).then(function () {
+      statusText.textContent = currentFile + " atualizado";
+    }).catch(function (e) {
+      statusText.textContent = "erro ao atualizar: " + e.message;
+    });
+  });
+
+  document.getElementById("btn-publish").addEventListener("click", function () {
+    var id = (prompt("ID do capítulo novo (só letras, números, - e _, ex: 5):") || "").trim();
+    if (!id) return;
+    var title = (prompt("Título do capítulo:") || "").trim();
+    if (!title) return;
+    var file = (prompt("Nome do arquivo (ex: 05.txt):", id.replace(/\D/g, "").padStart(2, "0") + ".txt") || "").trim();
+    if (!file) return;
+    statusText.textContent = "publicando " + file + "...";
+    apiEditor("/api/chapters", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: id, title: title, file: file, conteudo: serializeChapter(blocks) })
+    }).then(function () {
+      currentFile = file;
+      statusText.textContent = file + " publicado (adicionado ao chapters.json)";
+    }).catch(function (e) {
+      statusText.textContent = "erro ao publicar: " + e.message;
+    });
   });
 
   // ---------- login ----------
