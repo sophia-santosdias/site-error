@@ -903,6 +903,26 @@
     });
   });
 
+  document.getElementById("btn-delete").addEventListener("click", function () {
+    if (!currentFile) {
+      statusText.textContent = "carregue um capítulo já publicado antes de excluir";
+      return;
+    }
+    if (!confirm("Isso apaga " + currentFile + " de vez (arquivo e entrada em chapters.json). Continuar?")) return;
+    if (!confirm("Tem certeza? Não tem como desfazer.")) return;
+    statusText.textContent = "excluindo " + currentFile + "...";
+    apiEditor("/api/chapters/" + encodeURIComponent(currentFile), { method: "DELETE" }).then(function () {
+      statusText.textContent = currentFile + " excluído";
+      var opt = chapterSelect.querySelector('option[value="' + currentFile + '"]');
+      if (opt) opt.remove();
+      currentFile = "";
+      blocks = [];
+      renderAll();
+    }).catch(function (e) {
+      statusText.textContent = "erro ao excluir: " + e.message;
+    });
+  });
+
   // ---------- login ----------
   var gate = document.getElementById("login-gate");
   var appEl = document.getElementById("editor-app");

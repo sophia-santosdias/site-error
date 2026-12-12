@@ -173,6 +173,21 @@ const server = http.createServer(async function (req, res) {
       return sendJson(res, 200, { ok: true });
     }
 
+    // ---------- excluir capítulo ----------
+    if (mUpdate && req.method === "DELETE") {
+      if (!(await verificarAutora(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      const file = mUpdate[1];
+      if (!arquivoTxtSeguro(file)) return sendJson(res, 400, { erro: "nome de arquivo inválido" });
+      const chaptersJsonPath = path.join(ROOT, "error", "chapters", "chapters.json");
+      const lista = JSON.parse(fs.readFileSync(chaptersJsonPath, "utf8"));
+      const idx = lista.findIndex(function (c) { return c.file === file; });
+      if (idx === -1) return sendJson(res, 404, { erro: "esse capítulo não está cadastrado em chapters.json" });
+      lista.splice(idx, 1);
+      fs.writeFileSync(chaptersJsonPath, JSON.stringify(lista, null, 2) + "\n", "utf8");
+      try { fs.unlinkSync(path.join(ROOT, "error", "chapters", file)); } catch (e) {}
+      return sendJson(res, 200, { ok: true });
+    }
+
     // ---------- publicar capítulo novo ----------
     if (pathname === "/api/chapters" && req.method === "POST") {
       if (!(await verificarAutora(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
