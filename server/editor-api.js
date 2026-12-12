@@ -99,7 +99,7 @@ const MIME = {
 
 function serveStatic(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
-  if (rel === "/") rel = "/index.html";
+  if (rel.endsWith("/")) rel += "index.html";
   const full = path.normalize(path.join(ROOT, rel));
   if (!full.startsWith(ROOT)) { res.writeHead(403); res.end("proibido"); return; }
   fs.readFile(full, function (err, data) {
