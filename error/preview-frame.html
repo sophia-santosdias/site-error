@@ -7,10 +7,9 @@
     html, body { margin: 0; }
     body { padding: 28px 20px; }
     #pv-root { max-width: 700px; margin: 0 auto; }
-    /* o editor renderiza cada bloco numa caixa .text separada (pra dar pra pular direto
-       pra cada um); sem isso, toda caixa virava "primeiro parágrafo" e ganhava a letra
-       capitular. Essa classe neutraliza nas caixas que não são a primeira de verdade. */
-    .para-wrap.pv-no-dropcap > p::first-letter {
+    /* desliga a letra capitular (grande/colorida) em todo o editor, sem exceção —
+       pedido explícito, independente de qual bloco for o "primeiro parágrafo". */
+    .chapter .text .para-wrap:first-child > p::first-letter {
       float: none; font-size: inherit; line-height: inherit; padding: 0;
       color: inherit; font-weight: inherit; font-family: inherit;
     }
