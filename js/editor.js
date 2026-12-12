@@ -62,7 +62,7 @@
   // ---------- backend do editor (server/editor-api.js) ----------
   // Endereço do backend: enquanto roda local, aponta pra porta do Node; quando migrar
   // pro jarvis, troca só isso (ou configura window.EDITOR_API_BASE no editor.html).
-  var API_BASE = window.EDITOR_API_BASE || "http://127.0.0.1:8787";
+  var API_BASE = typeof window.EDITOR_API_BASE === "string" ? window.EDITOR_API_BASE : "http://127.0.0.1:8787";
   function apiEditor(path, options) {
     return freshToken().then(function (tok) {
       options = options || {};
