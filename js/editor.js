@@ -770,6 +770,10 @@
         node.dataset.idx = String(idx);
         article.appendChild(node);
       });
+      // deixa a letra capitular só na primeira caixa que realmente abre com parágrafo
+      // (pode não ser a caixa 0, se o capítulo começar com um marcador de ponto de vista).
+      var candidatos = article.querySelectorAll(".text > .para-wrap:first-child > p");
+      candidatos.forEach(function (p, i) { if (i > 0) p.parentElement.classList.add("pv-no-dropcap"); });
       root.appendChild(article);
     });
   }
