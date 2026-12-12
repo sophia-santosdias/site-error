@@ -699,6 +699,12 @@
     blocks.forEach(function (b, idx) {
       var wrap = el("div", { class: "ed-block", "data-idx": String(idx) });
       var head = el("div", { class: "ed-block-head", "data-type": b.type });
+      head.style.cursor = "pointer";
+      head.title = "Clique pra ir até esse trecho na pré-visualização";
+      head.addEventListener("click", function (e) {
+        if (e.target.closest(".ed-block-actions")) return;
+        jumpPreviewTo(idx);
+      });
       head.appendChild(el("span", { class: "tipo" }, TIPO_LABEL[b.type] || b.type));
       var actions = el("div", { class: "ed-block-actions" });
       var up = el("button", { type: "button" }, "↑");
@@ -741,6 +747,9 @@
     } catch (e) {}
   })();
 
+  // Renderiza cada bloco em uma chamada separada (em vez do capítulo inteiro de uma vez),
+  // e marca o resultado de cada um com data-idx — assim dá pra pular direto pro trecho certo
+  // clicando na barra do bloco, em vez de tentar acompanhar a rolagem (que nunca batia certinho).
   function renderPreview() {
     if (!previewReady || !window.SiteRenderer) return;
     Promise.all([
@@ -753,35 +762,29 @@
       root.innerHTML = "";
       var article = doc.createElement("article");
       article.className = "chapter";
-      var raw = serializeChapter(blocks);
-      var node = window.SiteRenderer.renderText(raw, "preview", res[0], res[1]);
-      doc.adoptNode(node);
-      article.appendChild(node);
+      blocks.forEach(function (b, idx) {
+        var raw = serializeBlock(b);
+        if (!raw.trim()) return;
+        var node = window.SiteRenderer.renderText(raw, "preview-" + idx, res[0], res[1]);
+        doc.adoptNode(node);
+        node.dataset.idx = String(idx);
+        article.appendChild(node);
+      });
       root.appendChild(article);
     });
   }
 
   function renderAll() { renderBlocksList(); renderPreview(); }
 
-  // ---------- rolagem sincronizada (proporcional: % rolado de um lado = % rolado do outro) ----------
+  // ---------- clique na barra do bloco pula a pré-visualização pro trecho dele ----------
   var blocksCol = document.getElementById("blocks-col");
-  var syncTicking = false;
-  function syncPreviewToBlocks() {
-    syncTicking = false;
+  function jumpPreviewTo(idx) {
     if (!previewReady) return;
     var doc = previewFrame.contentDocument;
-    var scroller = doc.scrollingElement || doc.documentElement;
-    var maxBlocks = blocksCol.scrollHeight - blocksCol.clientHeight;
-    var maxPreview = scroller.scrollHeight - previewFrame.clientHeight;
-    if (maxBlocks <= 0 || maxPreview <= 0) return;
-    var ratio = blocksCol.scrollTop / maxBlocks;
-    scroller.scrollTop = ratio * maxPreview;
+    var target = doc.querySelector('[data-idx="' + idx + '"]');
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  blocksCol.addEventListener("scroll", function () {
-    if (syncTicking) return;
-    syncTicking = true;
-    requestAnimationFrame(syncPreviewToBlocks);
-  }, { passive: true });
 
   document.querySelectorAll("[data-add]").forEach(function (btn) {
     btn.addEventListener("click", function () {

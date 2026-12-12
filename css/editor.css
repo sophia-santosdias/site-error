@@ -65,6 +65,7 @@ a { color: var(--accent); }
   background: var(--bg); border-bottom: 1px solid var(--border); font-size: 11px;
   text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
 }
+.ed-block-head:hover { filter: brightness(0.96); }
 .ed-block-head .tipo { font-weight: 700; color: var(--text); }
 .ed-block-head .ed-block-actions { margin-left: auto; display: flex; gap: 4px; }
 .ed-block-head button {
