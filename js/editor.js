@@ -723,10 +723,23 @@
   var previewFrame = document.getElementById("preview-frame");
   var previewReady = false;
 
-  previewFrame.addEventListener("load", function () {
+  function markPreviewReady() {
+    if (previewReady) return;
     previewReady = true;
     renderPreview();
-  });
+  }
+  previewFrame.addEventListener("load", markPreviewReady);
+  // em rede real (ao contrário do localhost), o <iframe> às vezes termina de carregar
+  // antes desse script rodar — o evento "load" passa batido e nunca mais dispara.
+  // Então checamos aqui também se ele já tinha terminado.
+  (function checkIfAlreadyLoaded() {
+    try {
+      var doc = previewFrame.contentDocument;
+      if (doc && doc.readyState === "complete" && doc.getElementById("pv-root")) {
+        markPreviewReady();
+      }
+    } catch (e) {}
+  })();
 
   function renderPreview() {
     if (!previewReady || !window.SiteRenderer) return;
