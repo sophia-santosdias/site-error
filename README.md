@@ -1,6 +1,6 @@
 # Site de leitura de histórias
 
-Site estático (HTML/CSS/JS puro) para publicar no GitHub Pages. A página inicial (`index.html`, "Tresvariótecaverso") mostra as capas das histórias; cada uma vive na sua pasta.
+Site estático (HTML/CSS/JS puro) para publicar no GitHub Pages. A página inicial (`index.html`, "Tresvariotecaversodáriorandice") mostra as capas das histórias; cada uma vive na sua pasta.
 
 ## Estrutura
     index.html          página inicial (capas com link para as histórias)

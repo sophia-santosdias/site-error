@@ -1,16 +1,15 @@
-/* Página inicial (Tresvariótecaverso): sempre preta com texto branco,
+/* Página inicial (Tresvariotecaversodáriorandice): sempre preta com texto branco,
    independente do modo claro/escuro do sistema e do tema das histórias. */
 :root {
   color-scheme: dark;
   --bg: #000; --text: #fff; --muted: #d6d6d6; --line: rgba(255, 255, 255, .4);
-  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Fraunces", Georgia, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font-family: var(--sans); font-weight: 300;
+  font-family: var(--display); font-weight: 300;
   font-size: 17px; line-height: 1.6;
 }
 /* Grão leve sobre o preto: só CSS (SVG embutido), estático, sem capturar cliques. */
@@ -48,18 +47,31 @@ body::before {
   display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
   padding-bottom: calc(var(--u) * 1); text-align: center;
 }
-/* Bloco do título: a frase em curva fica presa a ele, sempre à mesma distância. */
+/* Bloco do título: a frase com linhas fica presa a ele, sempre à mesma distância. */
 .hub-titles { position: relative; }
 .hub-head h1, .hub-head p { margin: 0; }
 
-/* Frase parada: sobe pela lateral, faz uma curva grande e termina reta por cima do "T". */
-.hub-corner {
-  position: absolute; left: calc(var(--u) * -19.2); top: calc(var(--u) * -6.5);
-  width: calc(var(--u) * 32); height: auto; pointer-events: none; overflow: visible;
+/* Frase parada, em duas partes ligadas por uma quina: a linha sobe pela lateral (passando por trás de
+   "Algumas vidas,", de pé), dobra no canto de cima e segue para a direita até "as mesmas duas.",
+   com mais uma linha depois do texto. Tudo em em: escala com o texto.
+   Medidas da quina: coluna vertical com 1.2em (centro em .6em); a linha de cima começa nesse centro. */
+.hub-phrase {
+  --rule: rgb(255, 255, 255);
+  position: absolute; left: -3em; right: 2em; top: -2.6em;
+  font-size: calc(var(--u) * 2.7); font-weight: 300; line-height: 1.2; letter-spacing: .01em;
+  display: grid; grid-template-columns: 1.2em 1fr; pointer-events: none;
 }
-.hub-corner-text { fill: var(--text); font-family: var(--sans); font-weight: 300; font-size: 29px; letter-spacing: .01em; }
+.hp-h { grid-column: 1 / -1; display: flex; align-items: center; gap: .6em; white-space: nowrap; }
+/* Largura do traço antes de "as mesmas duas.": faz o texto começar alinhado com o "e" de "Tresvario…"
+   (o "e" fica a ~1.55 do tamanho do título à direita do T). */
+.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 2px; margin-left: calc(.6em - 1px); background: var(--rule); }
+.hp-h::after { content: ""; flex: 1; height: 2px; background: var(--rule); }
+.hp-v { grid-column: 1; margin-top: calc(-.6em - 1px); display: flex; flex-direction: column; align-items: center; gap: .5em; }
+.hp-v::before { content: ""; width: 2px; height: 3.2em; background: var(--rule); }
+.hp-v span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.hp-v::after { content: ""; width: 2px; height: 3.2em; background: var(--rule); }
 
-/* A frase em texto normal fica só para leitores de tela (a do SVG é decorativa). */
+/* A frase em texto normal fica só para leitores de tela (a de cima é decorativa). */
 .hub-tag {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
@@ -71,7 +83,7 @@ body::before {
 .hub-t { font-weight: 800; font-size: 1.75em; line-height: .8; letter-spacing: 0; }
 /* O seletor longo é de propósito: precisa vencer o "margin: 0" de .hub-head p. */
 .hub-head .hub-sub {
-  margin: calc(var(--u) * 6) 0 0;
+  margin: calc(var(--u) * 1.5) 0 0; text-align: left;
   font-size: calc(var(--u) * 2.7); font-weight: 300; letter-spacing: .02em; line-height: 1.4;
   color: var(--muted);
 }
@@ -154,16 +166,17 @@ body::before {
 }
 
 /* Telas estreitas: o conjunto todo fica no meio da tela, o nome quebra em duas linhas
-   (Tresvarió / tecaverso) e a frase em curva ocupa uma coluna à esquerda. */
+   (Tresvario / tecaverso / dáriorandice) e a frase em curva ocupa uma coluna à esquerda. */
 @media (max-width: 860px) {
   /* Mesma ideia do desktop: faixa de cima (cabeçalho) e faixa de baixo (vazia) iguais, pôsteres no meio. */
   .hub { grid-template-rows: 1.5fr auto 1fr; row-gap: 8vw; align-content: stretch; padding: 36px 20px; }
   .hub-head { height: auto; align-self: end; display: block; width: 100%; padding-bottom: 0; }
   /* Recuo igual dos dois lados (título centralizado); a curva fica na coluna da esquerda e no topo. */
-  .hub-titles { display: block; padding: 22vw 11vw 0; min-height: 62vw; }
-  .hub-corner { right: auto; left: 0; top: 0; width: 66vw; }
-  .hub-title { font-size: 12.5vw; }
-  .hub-head .hub-sub { margin: 7vw -6vw 0; font-size: 4.7vw; text-wrap: balance; }
+  .hub-titles { display: block; padding: 18vw 11vw 0; min-height: 62vw; }
+  .hub-phrase { font-size: 4.6vw; left: 0; right: 8vw; top: 0; }
+  .hub-title { font-size: 11.5vw; }
+  .hub-head .hub-sub { margin: 2vw -6vw 0 7.1vw; font-size: 4.7vw; text-wrap: balance; }
+  .hp-h::before { width: calc(5.94em + 1px); }
   /* Os três pôsteres cabem numa fileira só. */
   .works { flex-wrap: nowrap; gap: 12px; width: 100%; }
   .work { --tilt-k: .5; flex: 0 0 auto; width: min(calc((100% - 24px) / 3), 170px); }
