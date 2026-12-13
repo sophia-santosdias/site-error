@@ -2357,7 +2357,8 @@
     foot.appendChild(box);
 
     if (authorLoggedIn()) {
-      box.appendChild(el("span", null, "autora conectada · "));
+      var sessao = readSession();
+      box.appendChild(el("span", null, (sessao && sessao.name ? sessao.name : "autora") + " conectada · "));
       box.appendChild(el("a", { href: "editor.html", "class": "author-login-link" }, "editar capítulos"));
       box.appendChild(document.createTextNode(" · "));
       var out = el("button", { type: "button", "class": "author-login-link" }, "sair");
