@@ -1746,6 +1746,12 @@ body.ig-modal-open { overflow: hidden; }
 }
 .pc-janela-botao:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
 .pc-janela-botao.pc-janela-fechar:hover { background: #c0392b; color: #fff; }
+.pc-janela-botao.pc-janela-ajuda { background: transparent; border: 0; cursor: pointer; }
+.pc-janela-dica {
+  position: absolute; top: calc(100% + 6px); right: 8px; z-index: 5; max-width: 280px;
+  padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  font-family: var(--mono); font-size: .76rem; color: var(--text); line-height: 1.5;
+}
 
 /* terminal (verde fixo do CRT, não segue o tema do site, pra sempre ficar legível) */
 .pc-terminal { display: flex; flex-direction: column; font-size: .88rem; color: #63ff8a; line-height: 1.6; }

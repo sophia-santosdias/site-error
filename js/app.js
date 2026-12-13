@@ -2046,11 +2046,11 @@
   }
 
   var PC_APPS = [
-    { id: "terminal", nome: "Terminal", glifo: ">_" },
-    { id: "vscode", nome: "VS Code", glifo: "{ }" },
-    { id: "arquivos", nome: "Arquivos", glifo: "▤" },
-    { id: "editor", nome: "Editor de Texto", glifo: "✎" },
-    { id: "navegador", nome: "Tor Browser", glifo: "🧅" }
+    { id: "terminal", nome: "Terminal", glifo: ">_", dica: "comandos: ls, cd, pwd, cat, whoami, clear, echo, mkdir, touch, rm, history, neofetch" },
+    { id: "vscode", nome: "VS Code", glifo: "{ }", dica: "clique num arquivo na lateral pra abrir ele" },
+    { id: "arquivos", nome: "Arquivos", glifo: "▤", dica: "clique numa pasta pra entrar, num arquivo pra ler, ou em \"..\" pra voltar" },
+    { id: "editor", nome: "Editor de Texto", glifo: "✎", dica: "" },
+    { id: "navegador", nome: "Tor Browser", glifo: "🧅", dica: "" }
   ];
 
   function pcClock() {
@@ -2200,7 +2200,6 @@
     formLinha.appendChild(input);
 
     // a linha de digitar fica sempre como a última da saída, como um terminal de verdade
-    saida.appendChild(el("pre", { "class": "pc-term-out" }, "comandos: ls, cd, pwd, cat, whoami, clear, echo, mkdir, touch, rm, history, neofetch"));
     saida.appendChild(formLinha);
 
     var historicoIdx = -1;
@@ -2433,6 +2432,14 @@
       barra.appendChild(el("span", { "class": "pc-janela-titulo" }, app ? app.nome : "Computador"));
       var botoes = el("div", { "class": "pc-janela-botoes" });
       botoes.appendChild(el("a", { href: "#/computador", "class": "pc-janela-botao pc-janela-min", "aria-label": "Minimizar" }, "–"));
+      if (app && app.dica) {
+        var dicaPopup = el("div", { "class": "pc-janela-dica" }, app.dica);
+        dicaPopup.hidden = true;
+        var botaoDica = el("button", { type: "button", "class": "pc-janela-botao pc-janela-ajuda", "aria-label": "Ajuda" }, "?");
+        botaoDica.addEventListener("click", function () { dicaPopup.hidden = !dicaPopup.hidden; });
+        botoes.appendChild(botaoDica);
+        barra.appendChild(dicaPopup);
+      }
       botoes.appendChild(el("a", { href: "#/computador", "class": "pc-janela-botao pc-janela-fechar", "aria-label": "Fechar" }, "×"));
       barra.appendChild(botoes);
       wrap.appendChild(barra);
