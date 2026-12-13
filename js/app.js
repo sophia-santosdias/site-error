@@ -2041,7 +2041,14 @@
     var icons = el("div", { "class": "pc-icons" });
     PC_APPS.forEach(function (app) {
       var icon = el("a", { "class": "pc-icon", href: "#/computador/" + app.id });
-      icon.appendChild(el("span", { "class": "pc-icon-glyph" }, app.glifo));
+      var glyphBox = el("span", { "class": "pc-icon-glyph" });
+      var img = el("img", { src: "img/computador/" + app.id + ".svg", alt: "", loading: "lazy" });
+      var fallback = el("span", { "class": "pc-icon-fallback" }, app.glifo);
+      fallback.hidden = true;
+      img.addEventListener("error", function () { img.hidden = true; fallback.hidden = false; });
+      glyphBox.appendChild(img);
+      glyphBox.appendChild(fallback);
+      icon.appendChild(glyphBox);
       icon.appendChild(el("span", { "class": "pc-icon-label" }, app.nome));
       icons.appendChild(icon);
     });
