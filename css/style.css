@@ -1753,6 +1753,44 @@ body.ig-modal-open { overflow: hidden; }
   font-family: var(--mono); font-size: .76rem; color: var(--text); line-height: 1.5;
 }
 
+/* janelas flutuantes (só fora do celular) */
+.pc-win {
+  position: absolute; display: flex; flex-direction: column;
+  min-width: 260px; min-height: 180px;
+  background: var(--strip); border: 1px solid var(--border); border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
+  overflow: hidden;
+}
+.pc-win-barra {
+  flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px; background: var(--surface); border-bottom: 1px solid var(--border);
+  font-family: var(--mono); font-size: .78rem; cursor: move; touch-action: none; user-select: none;
+}
+.pc-win-titulo { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-win-botoes { flex-shrink: 0; display: flex; gap: 4px; margin-left: 10px; }
+.pc-win-botao {
+  width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; border-radius: 4px; color: var(--muted); cursor: pointer;
+  font-family: var(--mono); font-size: .8rem;
+}
+.pc-win-botao:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
+.pc-win-botao.pc-win-fechar:hover { background: #c0392b; color: #fff; }
+.pc-win-corpo { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.pc-win-resize {
+  position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none;
+}
+.pc-win-resize::after {
+  content: ""; position: absolute; right: 3px; bottom: 3px; width: 7px; height: 7px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+}
+
+.pc-bar-janelas { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; margin: 0 12px; }
+.pc-taskbar-chip {
+  flex-shrink: 0; padding: 3px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px;
+  color: var(--muted); font-family: var(--mono); font-size: .72rem; cursor: pointer;
+}
+.pc-taskbar-chip.ativo { color: var(--text); border-color: var(--code); }
+
 /* terminal (verde fixo do CRT, não segue o tema do site, pra sempre ficar legível) */
 .pc-terminal { display: flex; flex-direction: column; font-size: .88rem; color: #63ff8a; line-height: 1.6; }
 .pc-term-saida { flex: 1; min-height: 0; overflow: auto; }

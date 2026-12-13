@@ -2059,7 +2059,13 @@
     return dois(d.getHours()) + ":" + dois(d.getMinutes());
   }
 
-  function buildPcDesktop() {
+  function pcEhTelaPequena() {
+    return window.matchMedia("(max-width: 520px), (max-height: 520px)").matches;
+  }
+
+  // onAbrirApp: chamado no clique de um ícone, só fora do celular (no celular continua navegando
+  // pro link normal, em tela cheia, que é mais fácil no toque).
+  function buildPcDesktop(onAbrirApp) {
     var wrap = el("div", { "class": "pc-desktop" });
     wrap.appendChild(el("a", { href: "#/", "class": "pc-sair", "aria-label": "Sair do computador" }, "×"));
     var icons = el("div", { "class": "pc-icons" });
@@ -2074,12 +2080,20 @@
       glyphBox.appendChild(fallback);
       icon.appendChild(glyphBox);
       icon.appendChild(el("span", { "class": "pc-icon-label" }, app.nome));
+      if (onAbrirApp) {
+        icon.addEventListener("click", function (e) {
+          if (pcEhTelaPequena()) return;
+          e.preventDefault();
+          onAbrirApp(app.id);
+        });
+      }
       icons.appendChild(icon);
     });
     wrap.appendChild(icons);
 
     var bar = el("div", { "class": "pc-bar" });
     bar.appendChild(el("span", { "class": "pc-bar-user" }, "lorena@archlinux"));
+    bar.appendChild(el("div", { "class": "pc-bar-janelas" }));
     bar.appendChild(el("span", { "class": "pc-bar-clock" }, pcClock()));
     wrap.appendChild(bar);
 
@@ -2408,6 +2422,157 @@
     return aviso;
   }
 
+  // ---------- gerenciador de janelas do computador (só fora do celular) ----------
+  var PC_JANELA_MIN_W = 260, PC_JANELA_MIN_H = 180;
+
+  function criarGerenciadorJanelas(desktopEl, d, fs) {
+    var janelas = {}; // appId -> estado da janela
+    var zTopo = 10;
+    var taskbar = desktopEl.querySelector(".pc-bar-janelas");
+
+    function trazerParaFrente(janelaEl) {
+      zTopo++;
+      janelaEl.style.zIndex = zTopo;
+    }
+
+    function atualizarTaskbar() {
+      taskbar.replaceChildren();
+      Object.keys(janelas).forEach(function (appId) {
+        var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
+        var j = janelas[appId];
+        var chip = el("button", {
+          type: "button",
+          "class": "pc-taskbar-chip" + (j.minimizado ? "" : " ativo")
+        }, app ? app.nome : appId);
+        chip.addEventListener("click", function () {
+          if (j.minimizado) { j.minimizado = false; j.el.hidden = false; trazerParaFrente(j.el); }
+          else { j.minimizado = true; j.el.hidden = true; }
+          atualizarTaskbar();
+        });
+        taskbar.appendChild(chip);
+      });
+    }
+
+    function fecharJanela(appId) {
+      var j = janelas[appId];
+      if (!j) return;
+      j.el.remove();
+      delete janelas[appId];
+      atualizarTaskbar();
+    }
+
+    function abrirJanela(appId) {
+      if (janelas[appId]) {
+        var existente = janelas[appId];
+        existente.minimizado = false;
+        existente.el.hidden = false;
+        trazerParaFrente(existente.el);
+        atualizarTaskbar();
+        return;
+      }
+      var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
+      var builder = PC_BUILDERS[appId];
+
+      var idx = Object.keys(janelas).length;
+      var janela = el("div", { "class": "pc-win" });
+      janela.style.left = (24 + idx * 26) + "px";
+      janela.style.top = (16 + idx * 22) + "px";
+      janela.style.width = "60%";
+      janela.style.height = "60%";
+
+      var barra = el("div", { "class": "pc-win-barra" });
+      barra.appendChild(el("span", { "class": "pc-win-titulo" }, app ? app.nome : appId));
+      var botoes = el("div", { "class": "pc-win-botoes" });
+      var btnMin = el("button", { type: "button", "class": "pc-win-botao pc-win-min", "aria-label": "Minimizar" }, "–");
+      var btnMax = el("button", { type: "button", "class": "pc-win-botao pc-win-max", "aria-label": "Maximizar" }, "□");
+      var btnFechar = el("button", { type: "button", "class": "pc-win-botao pc-win-fechar", "aria-label": "Fechar" }, "×");
+      botoes.appendChild(btnMin);
+      botoes.appendChild(btnMax);
+      botoes.appendChild(btnFechar);
+      barra.appendChild(botoes);
+      janela.appendChild(barra);
+
+      var corpo = el("div", { "class": "pc-win-corpo" });
+      corpo.appendChild(builder ? builder(d, fs) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
+      janela.appendChild(corpo);
+
+      var alca = el("div", { "class": "pc-win-resize", "aria-hidden": "true" });
+      janela.appendChild(alca);
+
+      desktopEl.appendChild(janela);
+      var estado = { el: janela, minimizado: false, maximizado: false, rectAnterior: null };
+      janelas[appId] = estado;
+      trazerParaFrente(janela);
+
+      janela.addEventListener("pointerdown", function () { trazerParaFrente(janela); });
+
+      // arrastar pela barra
+      var arrastando = null;
+      barra.addEventListener("pointerdown", function (e) {
+        if (e.target.closest(".pc-win-botao") || estado.maximizado) return;
+        arrastando = { x: e.clientX, y: e.clientY, left: janela.offsetLeft, top: janela.offsetTop };
+        barra.setPointerCapture(e.pointerId);
+      });
+      barra.addEventListener("pointermove", function (e) {
+        if (!arrastando) return;
+        var maxLeft = Math.max(0, desktopEl.clientWidth - 60);
+        var maxTop = Math.max(0, desktopEl.clientHeight - 32);
+        var novoLeft = Math.max(0, Math.min(maxLeft, arrastando.left + (e.clientX - arrastando.x)));
+        var novoTop = Math.max(0, Math.min(maxTop, arrastando.top + (e.clientY - arrastando.y)));
+        janela.style.left = novoLeft + "px";
+        janela.style.top = novoTop + "px";
+      });
+      function pararArraste() { arrastando = null; }
+      barra.addEventListener("pointerup", pararArraste);
+      barra.addEventListener("pointercancel", pararArraste);
+
+      // redimensionar pela alça do canto
+      var redimensionando = null;
+      alca.addEventListener("pointerdown", function (e) {
+        if (estado.maximizado) return;
+        redimensionando = { x: e.clientX, y: e.clientY, w: janela.offsetWidth, h: janela.offsetHeight };
+        alca.setPointerCapture(e.pointerId);
+        e.stopPropagation();
+      });
+      alca.addEventListener("pointermove", function (e) {
+        if (!redimensionando) return;
+        var novaLargura = Math.max(PC_JANELA_MIN_W, redimensionando.w + (e.clientX - redimensionando.x));
+        var novaAltura = Math.max(PC_JANELA_MIN_H, redimensionando.h + (e.clientY - redimensionando.y));
+        janela.style.width = novaLargura + "px";
+        janela.style.height = novaAltura + "px";
+      });
+      function pararRedim() { redimensionando = null; }
+      alca.addEventListener("pointerup", pararRedim);
+      alca.addEventListener("pointercancel", pararRedim);
+
+      btnMin.addEventListener("click", function () {
+        estado.minimizado = true;
+        janela.hidden = true;
+        atualizarTaskbar();
+      });
+      btnMax.addEventListener("click", function () {
+        if (!estado.maximizado) {
+          estado.rectAnterior = { left: janela.style.left, top: janela.style.top, width: janela.style.width, height: janela.style.height };
+          janela.style.left = "0px";
+          janela.style.top = "0px";
+          janela.style.width = "100%";
+          janela.style.height = "100%";
+          estado.maximizado = true;
+        } else {
+          var r = estado.rectAnterior;
+          if (r) { janela.style.left = r.left; janela.style.top = r.top; janela.style.width = r.width; janela.style.height = r.height; }
+          estado.maximizado = false;
+        }
+        trazerParaFrente(janela);
+      });
+      btnFechar.addEventListener("click", function () { fecharJanela(appId); });
+
+      atualizarTaskbar();
+    }
+
+    return { abrirJanela: abrirJanela };
+  }
+
   function computadorPage(appId) {
     Promise.all([loadComputadorData(), loadPcArquivos()]).then(function (res) {
       var d = res[0], fs = res[1];
@@ -2416,11 +2581,14 @@
 
       if (!appId) {
         document.title = "Computador · " + cfg.title;
+        var gerenciador = null;
+        var desktopEl = buildPcDesktop(function (idApp) { if (gerenciador) gerenciador.abrirJanela(idApp); });
         var bezelDesktop = el("div", { "class": "pc-bezel" });
-        bezelDesktop.appendChild(buildPcDesktop());
+        bezelDesktop.appendChild(desktopEl);
         pagina.appendChild(bezelDesktop);
         view.replaceChildren(pagina);
         window.scrollTo(0, 0);
+        gerenciador = criarGerenciadorJanelas(desktopEl, d, fs);
         return;
       }
       var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
@@ -2797,8 +2965,7 @@
     var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
     view.classList.toggle("pc-page", !!mPc);
     document.body.classList.toggle("pc-fullscreen", !!mPc);
-    var pcTelaPequena = window.matchMedia("(max-width: 520px), (max-height: 520px)").matches;
-    if (mPc && pcTelaPequena) { if (!document.fullscreenElement) pcFullscreenEnter(); }
+    if (mPc && pcEhTelaPequena()) { if (!document.fullscreenElement) pcFullscreenEnter(); }
     else { pcFullscreenExit(); }
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
