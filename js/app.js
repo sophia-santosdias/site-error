@@ -2577,7 +2577,8 @@
     var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
     view.classList.toggle("pc-page", !!mPc);
     document.body.classList.toggle("pc-fullscreen", !!mPc);
-    if (mPc) { if (!document.fullscreenElement) pcFullscreenEnter(); }
+    var pcTelaPequena = window.matchMedia("(max-width: 520px), (max-height: 520px)").matches;
+    if (mPc && pcTelaPequena) { if (!document.fullscreenElement) pcFullscreenEnter(); }
     else { pcFullscreenExit(); }
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }

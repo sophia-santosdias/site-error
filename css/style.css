@@ -1635,9 +1635,9 @@ body.ig-modal-open { overflow: hidden; }
 /* moldura (bezel) do monitor */
 .pc-bezel {
   width: 100%; max-width: 100%; margin: .4em auto 1.4em;
-  padding: 24px 30px; border-radius: 14px;
+  padding: 24px 30px; border-radius: 5px;
   background: linear-gradient(160deg, #3a3f3c, #1a1d1b 60%, #0f1110);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, .9), 0 20px 40px rgba(0, 0, 0, .4);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .9), 0 -20px -40px rgba(0, 0, 0, .4);
 }
 
 /* vidro (CRT): fundo esverdeado abaulado, linhas de varredura, reflexo */
