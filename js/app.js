@@ -3070,14 +3070,30 @@
     } catch (e) {}
   }
 
+  // ---------- botão de tela cheia do site (independente do Computador) ----------
+  var fsToggle = document.getElementById("fullscreen-toggle");
+  if (fsToggle) {
+    var atualizarFsToggle = function () {
+      var ativo = !!document.fullscreenElement;
+      fsToggle.textContent = ativo ? "⤢" : "⛶";
+      fsToggle.setAttribute("aria-label", ativo ? "Sair da tela cheia" : "Tela cheia");
+    };
+    fsToggle.addEventListener("click", function () {
+      if (document.fullscreenElement) pcFullscreenExit(); else pcFullscreenEnter();
+    });
+    document.addEventListener("fullscreenchange", atualizarFsToggle);
+    atualizarFsToggle();
+  }
+
   // ---------- roteamento ----------
   function route() {
     updateMobileBar();
     var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
     view.classList.toggle("pc-page", !!mPc);
     document.body.classList.toggle("pc-fullscreen", !!mPc);
-    if (mPc && pcEhTelaPequena()) { if (!document.fullscreenElement) pcFullscreenEnter(); }
-    else { pcFullscreenExit(); }
+    // a tela cheia agora é independente da navegação: só entra sozinha aqui, dentro do
+    // Computador; só sai pelo botão de tela cheia do site (nunca sozinha ao navegar).
+    if (mPc && pcEhTelaPequena() && !document.fullscreenElement) pcFullscreenEnter();
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
     if (mPc) { computadorPage(mPc[1] || null); return; }

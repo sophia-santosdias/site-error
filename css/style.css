@@ -57,6 +57,16 @@ a { color: var(--accent); }
 
 #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 10; }
 
+#fullscreen-toggle {
+  display: none; position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 70;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .25); color: #fff;
+  font-size: 1rem; cursor: pointer; align-items: center; justify-content: center;
+}
+@media (max-width: 520px) {
+  #fullscreen-toggle { display: flex; }
+}
+
 /* ---------- topo ---------- */
 .topbar {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
