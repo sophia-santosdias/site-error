@@ -2188,11 +2188,22 @@
     editor: buildPcEditor, navegador: buildPcNavegador
   };
 
+  function buildPcRotateAviso() {
+    var aviso = el("div", { "class": "pc-rotate-aviso" });
+    aviso.appendChild(el("div", { "class": "pc-rotate-icone", "aria-hidden": "true" }, "⟳"));
+    aviso.appendChild(el("p", null, "Gire o celular pra usar o computador da Lorena"));
+    return aviso;
+  }
+
   function computadorPage(appId) {
     loadComputadorData().then(function (d) {
+      var pagina = el("div", { "class": "pc-page-wrap" });
+      pagina.appendChild(buildPcRotateAviso());
+
       if (!appId) {
         document.title = "Computador · " + cfg.title;
-        view.replaceChildren(buildPcDesktop());
+        pagina.appendChild(buildPcDesktop());
+        view.replaceChildren(pagina);
         window.scrollTo(0, 0);
         return;
       }
@@ -2210,7 +2221,8 @@
       wrap.appendChild(barra);
 
       wrap.appendChild(builder ? builder(d) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
-      view.replaceChildren(wrap);
+      pagina.appendChild(wrap);
+      view.replaceChildren(pagina);
       window.scrollTo(0, 0);
     });
   }
