@@ -2080,45 +2080,84 @@
     return box;
   }
 
+  var PC_EXT_COLORS = {
+    py: "#3572A5", js: "#f0db4f", ts: "#3178c6", json: "#cbcb41",
+    md: "#9e9e9e", html: "#e44d26", css: "#264de4", txt: "#9e9e9e"
+  };
+  function pcFileExt(nome) {
+    var m = /\.([a-z0-9]+)$/i.exec(nome || "");
+    return m ? m[1].toLowerCase() : "";
+  }
+
+  // número da linha + comentário (# ou //) destacado à parte; sem interpretar o resto da sintaxe
+  function buildPcCode(conteudo) {
+    var box = el("div", { "class": "pc-code" });
+    (conteudo || "").split("\n").forEach(function (linha, i) {
+      var row = el("div", { "class": "pc-code-line" });
+      row.appendChild(el("span", { "class": "pc-code-num" }, String(i + 1)));
+      var idx = linha.search(/#|\/\//);
+      var codigo = idx === -1 ? linha : linha.slice(0, idx);
+      var comentario = idx === -1 ? "" : linha.slice(idx);
+      row.appendChild(el("span", { "class": "pc-code-text" }, codigo));
+      if (comentario) row.appendChild(el("span", { "class": "pc-code-comment" }, comentario));
+      box.appendChild(row);
+    });
+    return box;
+  }
+
   function buildPcVscode(d) {
     var v = d.vscode || {};
     var arquivos = v.arquivos || [];
     var box = el("div", { "class": "pc-app pc-vscode" });
 
+    var activity = el("div", { "class": "pc-vscode-activity" });
+    ["▤", "⌕", "⎇", "▦"].forEach(function (g, i) {
+      activity.appendChild(el("span", { "class": "pc-vscode-activity-icon" + (i === 0 ? " ativo" : "") }, g));
+    });
+    box.appendChild(activity);
+
     var sidebar = el("div", { "class": "pc-vscode-sidebar" });
     sidebar.appendChild(el("div", { "class": "pc-vscode-projeto" }, v.projeto || "projeto"));
     var lista = el("ul", { "class": "pc-vscode-files" });
     arquivos.forEach(function (f, i) {
-      lista.appendChild(el("li", { "class": "pc-vscode-file" + (i === 0 ? " ativo" : "") }, f.nome));
+      var li = el("li", { "class": "pc-vscode-file" + (i === 0 ? " ativo" : "") });
+      li.appendChild(el("span", {
+        "class": "pc-vscode-file-dot",
+        style: "background:" + (PC_EXT_COLORS[pcFileExt(f.nome)] || "var(--muted)")
+      }));
+      li.appendChild(document.createTextNode(f.nome));
+      lista.appendChild(li);
     });
     sidebar.appendChild(lista);
     box.appendChild(sidebar);
 
-    var main = el("div", { "class": "pc-vscode-main" });
+    var mainCol = el("div", { "class": "pc-vscode-main-col" });
     var primeiro = arquivos[0];
     if (primeiro) {
-      main.appendChild(el("div", { "class": "pc-vscode-tab" }, primeiro.nome));
-      main.appendChild(el("pre", { "class": "pc-vscode-code" }, primeiro.conteudo || ""));
+      var tabs = el("div", { "class": "pc-vscode-tabs" });
+      tabs.appendChild(el("span", { "class": "pc-vscode-tab ativo" }, primeiro.nome));
+      mainCol.appendChild(tabs);
+      mainCol.appendChild(buildPcCode(primeiro.conteudo || ""));
     }
-    box.appendChild(main);
+    box.appendChild(mainCol);
     return box;
   }
+
+  var PC_FOLDER_SVG = '<svg viewBox="0 0 24 24" width="40" height="40"><path fill="#64a8e0" d="M3 6a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>';
 
   function buildPcArquivos(d) {
     var a = d.arquivos || {};
     var box = el("div", { "class": "pc-app pc-arquivos" });
+    var grid = el("div", { "class": "pc-pastas-grid" });
     (a.pastas || []).forEach(function (pasta) {
-      var secao = el("div", { "class": "pc-pasta" });
-      secao.appendChild(el("div", { "class": "pc-pasta-nome" }, pasta.nome));
-      var itens = el("div", { "class": "pc-pasta-itens" });
-      var lista = pasta.itens || [];
-      lista.forEach(function (item) {
-        itens.appendChild(el("span", { "class": "pc-arquivo-item" }, item.nome));
-      });
-      if (!lista.length) itens.appendChild(el("span", { "class": "pc-pasta-vazia" }, "(vazia)"));
-      secao.appendChild(itens);
-      box.appendChild(secao);
+      var tile = el("div", { "class": "pc-pasta-tile" });
+      var icone = el("span", { "class": "pc-pasta-icone", "aria-hidden": "true" });
+      icone.innerHTML = PC_FOLDER_SVG;
+      tile.appendChild(icone);
+      tile.appendChild(el("span", { "class": "pc-pasta-nome" }, pasta.nome));
+      grid.appendChild(tile);
     });
+    box.appendChild(grid);
     return box;
   }
 
@@ -2493,9 +2532,10 @@
   // ---------- roteamento ----------
   function route() {
     updateMobileBar();
+    var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
+    view.classList.toggle("pc-page", !!mPc);
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
-    var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
     if (mPc) { computadorPage(mPc[1] || null); return; }
     var m = location.hash.match(/^#\/cap\/([\w-]+)$/);
     if (m) chapterPage(m[1]); else home();

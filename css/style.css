@@ -1630,18 +1630,23 @@ body.ig-modal-open { overflow: hidden; }
 }
 
 /* ---------- Computador da Lorena (desktop Arch Linux simulado) ---------- */
-.pc-desktop, .pc-screen {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; margin: 1.4em auto;
-  background: var(--strip); border: 1px solid var(--border); border-radius: 10px;
-  overflow: auto;
-}
-.pc-desktop { padding: 22px 18px 50px; }
-.pc-screen { padding: 16px; font-family: var(--mono); }
+#view.pc-page { max-width: 1100px; }
 
-.pc-icons { display: flex; flex-direction: column; gap: 20px; width: fit-content; }
+.pc-desktop, .pc-screen {
+  display: flex; flex-direction: column;
+  width: 100%; height: min(78vh, 640px); margin: 1.4em auto;
+  background: var(--strip); border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden;
+}
+.pc-screen { font-family: var(--mono); }
+
+.pc-icons {
+  flex: 1; min-height: 0; overflow: auto; padding: 24px 20px;
+  display: grid; grid-template-columns: repeat(auto-fill, 84px); gap: 22px; align-content: start;
+}
 .pc-icon {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
-  width: 76px; text-decoration: none; color: var(--text); padding: 6px; border-radius: 6px;
+  width: 84px; text-decoration: none; color: var(--text); padding: 6px; border-radius: 6px;
 }
 .pc-icon:hover, .pc-icon:focus-visible { background: rgba(255, 255, 255, .06); }
 .pc-icon-glyph {
@@ -1653,11 +1658,13 @@ body.ig-modal-open { overflow: hidden; }
 .pc-icon-label { font-family: var(--mono); font-size: .72rem; text-align: center; }
 
 .pc-bar {
-  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center;
-  justify-content: space-between; padding: 8px 16px; background: var(--surface);
-  border-top: 1px solid var(--border); border-radius: 0 0 10px 10px;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 16px; background: var(--surface); border-top: 1px solid var(--border);
   font-family: var(--mono); font-size: .8rem;
 }
+
+.pc-app-topo { flex-shrink: 0; padding: 12px 16px 0; }
+.pc-app { flex: 1; min-height: 0; overflow: auto; padding: 16px; }
 .pc-bar-user { color: var(--code); }
 .pc-bar-clock { color: var(--muted); }
 
@@ -1678,23 +1685,34 @@ body.ig-modal-open { overflow: hidden; }
 @keyframes pc-blink { 50% { opacity: 0; } }
 
 /* vscode */
-.pc-vscode { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; min-height: 320px; }
+.pc-vscode { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.pc-vscode-activity {
+  width: 40px; flex-shrink: 0; background: #1e1e1e; display: flex; flex-direction: column;
+  align-items: center; gap: 16px; padding: 12px 0; border-right: 1px solid var(--border);
+}
+.pc-vscode-activity-icon { color: var(--muted); font-size: 1.05rem; }
+.pc-vscode-activity-icon.ativo { color: var(--text); }
 .pc-vscode-sidebar { width: 180px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 10px; }
 .pc-vscode-projeto { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 10px; }
 .pc-vscode-files { list-style: none; margin: 0; padding: 0; font-size: .85rem; }
-.pc-vscode-file { padding: 4px 6px; border-radius: 4px; color: var(--muted); }
+.pc-vscode-file { display: flex; align-items: center; padding: 4px 6px; border-radius: 4px; color: var(--muted); }
 .pc-vscode-file.ativo { background: var(--bg); color: var(--text); }
-.pc-vscode-main { flex: 1; min-width: 0; }
-.pc-vscode-tab { padding: 6px 14px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: .82rem; }
-.pc-vscode-code { margin: 0; padding: 14px; font-size: .85rem; color: var(--text); white-space: pre-wrap; overflow-x: auto; }
+.pc-vscode-file-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; flex-shrink: 0; }
+.pc-vscode-main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pc-vscode-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.pc-vscode-tab { padding: 6px 14px; font-size: .82rem; color: var(--muted); }
+.pc-vscode-tab.ativo { color: var(--text); background: var(--bg); border-top: 2px solid var(--accent); }
+.pc-code { flex: 1; min-height: 0; overflow: auto; padding: 10px 0; font-size: .85rem; }
+.pc-code-line { display: flex; }
+.pc-code-num { width: 36px; flex-shrink: 0; text-align: right; padding-right: 10px; color: var(--muted); user-select: none; }
+.pc-code-text { color: var(--text); white-space: pre; }
+.pc-code-comment { color: var(--muted); font-style: italic; white-space: pre; }
 
 /* arquivos */
-.pc-arquivos { display: flex; flex-direction: column; gap: 18px; }
-.pc-pasta-nome { font-weight: 700; color: var(--text); margin-bottom: 6px; }
-.pc-pasta-nome::before { content: "▸ "; color: var(--code); }
-.pc-pasta-itens { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-left: 14px; }
-.pc-arquivo-item { font-size: .85rem; color: var(--text); }
-.pc-pasta-vazia { font-size: .82rem; color: var(--muted); font-style: italic; }
+.pc-pastas-grid { display: grid; grid-template-columns: repeat(auto-fill, 92px); gap: 20px; }
+.pc-pasta-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.pc-pasta-icone { display: flex; }
+.pc-pasta-nome { font-size: .8rem; color: var(--text); }
 
 /* editor de texto */
 .pc-editor-titulo { font-size: .82rem; color: var(--muted); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
