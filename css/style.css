@@ -1663,14 +1663,23 @@ body.ig-modal-open { overflow: hidden; }
   font-family: var(--mono); font-size: .8rem;
 }
 
-.pc-app-topo { flex-shrink: 0; padding: 12px 16px 0; }
 .pc-app { flex: 1; min-height: 0; overflow: auto; padding: 16px; }
 .pc-bar-user { color: var(--code); }
 .pc-bar-clock { color: var(--muted); }
 
-.pc-app-topo { margin-bottom: 14px; }
-.pc-voltar { font-family: var(--mono); font-size: .82rem; color: var(--muted); text-decoration: none; }
-.pc-voltar:hover { color: var(--accent); }
+/* barra de janela (topo de cada aplicativo, estilo GNOME/KDE) */
+.pc-janela-barra {
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative;
+  padding: 9px 10px; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.pc-janela-titulo { font-family: var(--mono); font-size: .82rem; color: var(--text); }
+.pc-janela-botoes { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
+.pc-janela-botao {
+  width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  border-radius: 5px; color: var(--muted); text-decoration: none; font-family: var(--mono); font-size: .9rem;
+}
+.pc-janela-botao:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
+.pc-janela-botao.pc-janela-fechar:hover { background: #c0392b; color: #fff; }
 
 /* terminal */
 .pc-terminal { font-size: .88rem; color: var(--code); line-height: 1.6; }

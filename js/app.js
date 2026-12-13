@@ -2199,10 +2199,16 @@
       var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
       document.title = (app ? app.nome : "Computador") + " · " + cfg.title;
       var builder = PC_BUILDERS[appId];
+
       var wrap = el("div", { "class": "pc-screen" });
-      var topo = el("div", { "class": "pc-app-topo" });
-      topo.appendChild(el("a", { href: "#/computador", "class": "pc-voltar" }, "← área de trabalho"));
-      wrap.appendChild(topo);
+      var barra = el("div", { "class": "pc-janela-barra" });
+      barra.appendChild(el("span", { "class": "pc-janela-titulo" }, app ? app.nome : "Computador"));
+      var botoes = el("div", { "class": "pc-janela-botoes" });
+      botoes.appendChild(el("a", { href: "#/computador", "class": "pc-janela-botao pc-janela-min", "aria-label": "Minimizar" }, "–"));
+      botoes.appendChild(el("a", { href: "#/computador", "class": "pc-janela-botao pc-janela-fechar", "aria-label": "Fechar" }, "×"));
+      barra.appendChild(botoes);
+      wrap.appendChild(barra);
+
       wrap.appendChild(builder ? builder(d) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
       view.replaceChildren(wrap);
       window.scrollTo(0, 0);
