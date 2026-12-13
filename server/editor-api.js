@@ -226,12 +226,18 @@ const server = http.createServer(async function (req, res) {
     // ---------- comentários: listar (público) ----------
     if (pathname === "/api/public/comments" && req.method === "GET") {
       const chapterId = parsed.searchParams.get("chapter_id") || "";
+      const paraParam = parsed.searchParams.get("paragraph_index");
       if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
-      const r = await pool.query(
-        "select id, chapter_id, paragraph_index, author, body, parent_id, is_author, created_at " +
-        "from comments where chapter_id = $1 order by created_at asc",
-        [chapterId]
-      );
+      const campos = "id, chapter_id, paragraph_index, author, body, parent_id, is_author, created_at";
+      const r = paraParam != null
+        ? await pool.query(
+            "select " + campos + " from comments where chapter_id = $1 and paragraph_index = $2 order by created_at asc",
+            [chapterId, parseInt(paraParam, 10) || 0]
+          )
+        : await pool.query(
+            "select " + campos + " from comments where chapter_id = $1 order by created_at asc",
+            [chapterId]
+          );
       return sendJson(res, 200, r.rows);
     }
 

@@ -5,7 +5,7 @@
   var _bv = BUILD_VER ? "?v=" + BUILD_VER : "";
 
   var cfg = window.SITE_CONFIG;
-  // Prefixo por história: separa comentários/reações/views (Supabase) e o progresso (localStorage)
+  // Prefixo por história: separa comentários/reações/views (backend próprio) e o progresso (localStorage)
   // entre histórias. Vazio na história "Error" para manter os dados já existentes.
   var P = cfg.idPrefix || "";
   var view = document.getElementById("view");
@@ -986,11 +986,8 @@
         }
       }
 
-      // Carrega as respostas do Supabase
-      api("comments?select=author,body,created_at&chapter_id=eq." +
-          encodeURIComponent(chapterId) +
-          "&paragraph_index=eq." + paraIdx +
-          "&order=created_at.asc&limit=100")
+      // Carrega as respostas
+      api("/api/public/comments?chapter_id=" + encodeURIComponent(chapterId) + "&paragraph_index=" + paraIdx)
         .then(function (r) { return r.json(); })
         .then(function (rows) {
           replyCount = rows.length;
@@ -1024,9 +1021,9 @@
         submitBtn.textContent = "Postando...";
         notice.textContent = "";
 
-        api("comments", {
+        api("/api/public/comments", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             chapter_id: chapterId,
             paragraph_index: paraIdx,
@@ -1233,15 +1230,16 @@
     applyTheme(e.target.value);
   });
 
-  // ---------- comentários (Supabase, sem login para o leitor) ----------
+  // ---------- comentários/reações/views (backend próprio, server/editor-api.js) ----------
+  // Leitores comentam sem login. Só a autora entra (e-mail + senha, conta criada com
+  // server/criar-usuario.js). A senha nunca é guardada aqui: o backend devolve um token
+  // de sessão, e quem decide o que a autora pode fazer são as checagens no próprio backend.
   function api(path, options) {
-    var c = cfg.comments;
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 10000);
     options = options || {};
     options.signal = ctrl.signal;
-    options.headers = Object.assign({ apikey: c.anonKey }, options.headers || {});
-    return fetch(c.url + "/rest/v1/" + path, options).then(function (r) {
+    return fetch(path, options).then(function (r) {
       clearTimeout(timer);
       if (!r.ok) throw new Error("http");
       return r;
@@ -1250,85 +1248,39 @@
 
   function commentsEnabled() {
     var c = cfg.comments;
-    return !!(c && /^https:\/\/[\w-]+\.supabase\.co$/.test(c.url || "") && c.anonKey);
+    return !!(c && c.enabled);
   }
 
-  // ---------- sessão da autora (Supabase Auth) ----------
-  // Leitores comentam sem login. Só a autora entra (e-mail + senha, conta criada por você no Supabase).
-  // A senha nunca é guardada aqui: o Supabase devolve tokens, e quem decide o que a autora pode fazer
-  // são as regras do banco (supabase/setup.sql) — a checagem abaixo só esconde/mostra botões.
   var SESSION_KEY = "author_session"; // compartilhada entre as histórias (sem prefixo)
-  var AUTHOR_NAME = (cfg.author && cfg.author.name) || "Autora";
 
   function readSession() {
     try { return JSON.parse(store(SESSION_KEY) || "null"); } catch (e) { return null; }
   }
   function saveSession(s) { store(SESSION_KEY, s ? JSON.stringify(s) : ""); }
-
-  function jwtClaims(token) {
-    try {
-      return JSON.parse(atob(String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-    } catch (e) { return null; }
-  }
-  function authorLoggedIn() {
-    var s = readSession();
-    var cl = s && jwtClaims(s.access_token);
-    return !!(cl && cl.app_metadata && cl.app_metadata.role === "author");
-  }
-
-  function authApi(path, body, token) {
-    var c = cfg.comments;
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 10000);
-    var headers = { apikey: c.anonKey, "Content-Type": "application/json" };
-    if (token) headers.Authorization = "Bearer " + token;
-    return fetch(c.url + "/auth/v1/" + path, {
-      method: "POST", headers: headers, body: JSON.stringify(body || {}), signal: ctrl.signal
-    }).then(function (r) {
-      clearTimeout(timer);
-      if (!r.ok) throw new Error("http");
-      return r;
-    });
-  }
-  function storeTokens(d) {
-    saveSession({
-      access_token: d.access_token,
-      refresh_token: d.refresh_token,
-      expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600)
-    });
-  }
+  function authorLoggedIn() { return !!readSession(); }
 
   function authorLogin(email, password) {
-    return authApi("token?grant_type=password", { email: email, password: password })
+    return api("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: password })
+    })
       .then(function (r) { return r.json(); })
-      .then(function (d) {
-        storeTokens(d);
-        if (!authorLoggedIn()) { saveSession(null); throw new Error("not author"); }
-      });
+      .then(function (d) { saveSession({ token: d.token, name: d.name }); });
   }
   function authorLogout() {
     var s = readSession();
     saveSession(null);
-    if (s) authApi("logout", {}, s.access_token).catch(function () {});
+    if (s) api("/api/auth/logout", { method: "POST", headers: { Authorization: "Bearer " + s.token } }).catch(function () {});
   }
 
-  // token válido (renova pelo refresh_token quando falta menos de 1 min)
-  function freshToken() {
-    var s = readSession();
-    if (!s) return Promise.reject(new Error("no session"));
-    if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s.access_token);
-    return authApi("token?grant_type=refresh_token", { refresh_token: s.refresh_token })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { storeTokens(d); return d.access_token; })
-      .catch(function (e) { saveSession(null); throw e; });
-  }
   // como api(), mas autenticada como autora
   function authorApi(path, options) {
-    return freshToken().then(function (tok) {
-      options = options || {};
-      options.headers = Object.assign({ Authorization: "Bearer " + tok }, options.headers || {});
-      return api(path, options);
-    });
+    var s = readSession();
+    if (!s) return Promise.reject(new Error("no session"));
+    options = options || {};
+    options.headers = Object.assign({ Authorization: "Bearer " + s.token }, options.headers || {});
+    return api(path, options);
   }
 
   // ctx = { chapterId, paraIdx, reload }. replies = lista de respostas (null = já é uma resposta).
@@ -1360,9 +1312,8 @@
       dbtn.addEventListener("click", function () {
         if (!window.confirm(replies && replies.length ? "Apagar este comentário e as respostas dele?" : "Apagar este comentário?")) return;
         dbtn.disabled = true;
-        authorApi("comments?id=eq." + encodeURIComponent(c.id), { method: "DELETE", headers: { Prefer: "return=representation" } })
-          .then(function (r) { return r.json(); })
-          .then(function (rows) { if (!rows.length) throw new Error("nada apagado"); ctx.reload(); })
+        authorApi("/api/comments/" + encodeURIComponent(c.id), { method: "DELETE" })
+          .then(function () { ctx.reload(); })
           .catch(function () { dbtn.disabled = false; dbtn.textContent = "Erro ao apagar"; });
       });
       actions.appendChild(dbtn);
@@ -1389,12 +1340,12 @@
       if (!text) return;
       btn.disabled = true;
       msg.textContent = "Enviando...";
-      authorApi("comments", {
+      authorApi("/api/comments/reply", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chapter_id: ctx.chapterId, paragraph_index: ctx.paraIdx,
-          author: AUTHOR_NAME, body: text, parent_id: parent.id, is_author: true
+          body: text, parent_id: parent.id
         })
       }).then(function () { ctx.reload(); })
         .catch(function () { msg.textContent = "Erro ao responder. Entre de novo e tente outra vez."; btn.disabled = false; });
@@ -1432,10 +1383,7 @@
     function loadComments() {
       list.innerHTML = "";
       status.textContent = "Carregando...";
-      api("comments?select=id,author,body,created_at,parent_id,is_author&chapter_id=eq." +
-          encodeURIComponent(chapterId) +
-          "&paragraph_index=eq." + paraIdx +
-          "&order=created_at.asc&limit=200")
+      api("/api/public/comments?chapter_id=" + encodeURIComponent(chapterId) + "&paragraph_index=" + paraIdx)
         .then(function (r) { return r.json(); })
         .then(function (rows) {
           status.textContent = rows.length ? "" : "Nenhum comentário ainda.";
@@ -1469,9 +1417,9 @@
       if (!author || !text) return;
       btn.disabled = true;
       msg.textContent = "Enviando...";
-      api("comments", {
+      api("/api/public/comments", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chapter_id: chapterId, paragraph_index: paraIdx, author: author, body: text })
       }).then(function () {
         store("lastComment", String(Date.now()));
@@ -1527,11 +1475,11 @@
 
     // carrega contagens
     function fetchCounts() {
-      api("reactions?chapter_id=eq." + encodeURIComponent(chapter.id) + "&select=emoji")
+      api("/api/public/reactions?chapter_id=" + encodeURIComponent(chapter.id))
         .then(function (r) { return r.json(); })
         .then(function (rows) {
           var map = {};
-          rows.forEach(function (row) { map[row.emoji] = (map[row.emoji] || 0) + 1; });
+          rows.forEach(function (row) { map[row.emoji] = row.total; });
           loadedReactions(chapter.id, btns, map);
         })
         .catch(function () {}); // silencioso — contagens não são críticas
@@ -1554,9 +1502,9 @@
         store("rx_" + chapter.id, emoji);
         btns.forEach(function (b) { b.classList.toggle("rx-active", b.dataset.emoji === emoji); });
 
-        api("reactions", {
+        api("/api/public/reactions", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chapter_id: chapter.id, emoji: emoji })
         }).then(function () {
           fetchCounts();
@@ -1610,21 +1558,21 @@
     }
 
     // busca contagem atual
-    api("views?chapter_id=eq." + encodeURIComponent(chapterId) + "&select=id")
+    api("/api/public/views?chapter_id=" + encodeURIComponent(chapterId))
       .then(function (r) { return r.json(); })
-      .then(function (rows) { showCount(rows.length + 1); }) // +1 pela visita atual
+      .then(function (d) { showCount(d.total + 1); }) // +1 pela visita atual
       .catch(function () {});
 
     // registra visita (sem await — dispara e esquece)
-    api("views", {
+    api("/api/public/views", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chapter_id: chapterId })
     }).then(function () {
       // após registrar, busca contagem atualizada
-      api("views?chapter_id=eq." + encodeURIComponent(chapterId) + "&select=id")
+      api("/api/public/views?chapter_id=" + encodeURIComponent(chapterId))
         .then(function (r) { return r.json(); })
-        .then(function (rows) { showCount(rows.length); })
+        .then(function (d) { showCount(d.total); })
         .catch(function () {});
     }).catch(function () {});
   }
@@ -1878,9 +1826,13 @@
     }
     paintLikes();
     if (online) {
-      api("reactions?chapter_id=eq." + cid + "&emoji=eq." + encodeURIComponent("\u2764\uFE0F") + "&select=id")
+      api("/api/public/reactions?chapter_id=" + cid)
         .then(function (r) { return r.json(); })
-        .then(function (rows) { real = rows.length; paintLikes(); })
+        .then(function (rows) {
+          var row = rows.filter(function (r) { return r.emoji === "\u2764\uFE0F"; })[0];
+          real = row ? row.total : 0;
+          paintLikes();
+        })
         .catch(function () {});
     }
     likeBtn.addEventListener("click", function () {
@@ -1889,9 +1841,9 @@
         if (!posted) {
           posted = true; real++; store(pk, "1");
           if (online) {
-            api("reactions", {
+            api("/api/public/reactions", {
               method: "POST",
-              headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+              headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ chapter_id: cid, emoji: "\u2764\uFE0F" })
             }).catch(function () {});
           }
@@ -1917,7 +1869,7 @@
     if (opts.comments && online) {
       var list = el("ul", { "class": "ig-comments" });
       card.appendChild(list);
-      api("comments?select=author,body,created_at&chapter_id=eq." + cid + "&order=created_at.asc&limit=100")
+      api("/api/public/comments?chapter_id=" + cid + "&paragraph_index=0")
         .then(function (r) { return r.json(); })
         .then(function (rows) { rows.forEach(function (row) { list.appendChild(igCommentItem(row)); }); })
         .catch(function () {});
@@ -1937,9 +1889,9 @@
         var author = nameIn.value.trim(), text = bodyIn.value.trim();
         if (!author || !text) return;
         send.disabled = true; msg.textContent = "";
-        api("comments", {
+        api("/api/public/comments", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chapter_id: cid, paragraph_index: 0, author: author, body: text })
         }).then(function () {
           store("lastComment", String(Date.now()));
@@ -2315,7 +2267,7 @@
           var viewsEl = el("span", { "class": "meta-views" });
           metaEl.appendChild(viewsEl);
           art.appendChild(metaEl);
-          var cid = P + c.id; // id usado no Supabase
+          var cid = P + c.id; // chapter_id usado no banco de comentários/reações/views
           art.appendChild(renderText(raw, cid, pData, igData));
           trackView(cid, viewsEl);
 

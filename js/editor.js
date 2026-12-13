@@ -6,8 +6,6 @@
   // whatsapp individual, nota da autora, imagem. Grupo/instagram/story/spotify ficam como
   // "bloco bruto" (texto livre) até ganharem formulário próprio.
 
-  var cfg = window.SITE_CONFIG || {};
-
   // ---------- auth da autora (igual js/app.js, copiado pq app.js não exporta essas funções) ----------
   function store(key, value) {
     try {
@@ -18,60 +16,37 @@
   var SESSION_KEY = "author_session";
   function readSession() { try { return JSON.parse(store(SESSION_KEY) || "null"); } catch (e) { return null; } }
   function saveSession(s) { store(SESSION_KEY, s ? JSON.stringify(s) : ""); }
-  function jwtClaims(token) {
-    try { return JSON.parse(atob(String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); }
-    catch (e) { return null; }
-  }
-  function authorLoggedIn() {
-    var s = readSession();
-    var cl = s && jwtClaims(s.access_token);
-    return !!(cl && cl.app_metadata && cl.app_metadata.role === "author");
-  }
-  function authApi(path, body) {
-    var c = cfg.comments || {};
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 10000);
-    return fetch(c.url + "/auth/v1/" + path, {
-      method: "POST",
-      headers: { apikey: c.anonKey, "Content-Type": "application/json" },
-      body: JSON.stringify(body || {}), signal: ctrl.signal
-    }).then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error("http"); return r; });
-  }
-  function storeTokens(d) {
-    saveSession({ access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600) });
-  }
-  function authorLogin(email, password) {
-    return authApi("token?grant_type=password", { email: email, password: password })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        storeTokens(d);
-        if (!authorLoggedIn()) { saveSession(null); throw new Error("not author"); }
-      });
-  }
-  // token válido pra chamar o backend (renova pelo refresh_token se estiver perto de expirar)
-  function freshToken() {
-    var s = readSession();
-    if (!s) return Promise.reject(new Error("sem sessão"));
-    if (s.expires_at - 60 > Date.now() / 1000) return Promise.resolve(s.access_token);
-    return authApi("token?grant_type=refresh_token", { refresh_token: s.refresh_token })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { storeTokens(d); return d.access_token; })
-      .catch(function (e) { saveSession(null); throw e; });
-  }
+  function authorLoggedIn() { return !!readSession(); }
 
   // ---------- backend do editor (server/editor-api.js) ----------
-  // Endereço do backend: enquanto roda local, aponta pra porta do Node; quando migrar
-  // pro jarvis, troca só isso (ou configura window.EDITOR_API_BASE no editor.html).
+  // "" = mesma origem de onde a página carregou (editor.html e o backend são servidos juntos).
   var API_BASE = typeof window.EDITOR_API_BASE === "string" ? window.EDITOR_API_BASE : "http://127.0.0.1:8787";
+
+  function authorLogin(email, password) {
+    return fetch(API_BASE + "/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("login falhou");
+      return r.json();
+    }).then(function (d) { saveSession({ token: d.token, name: d.name }); });
+  }
+  function authorLogout() {
+    var s = readSession();
+    saveSession(null);
+    if (s) fetch(API_BASE + "/api/auth/logout", { method: "POST", headers: { Authorization: "Bearer " + s.token } }).catch(function () {});
+  }
+
   function apiEditor(path, options) {
-    return freshToken().then(function (tok) {
-      options = options || {};
-      options.headers = Object.assign({ Authorization: "Bearer " + tok }, options.headers || {});
-      return fetch(API_BASE + path, options).then(function (r) {
-        return r.json().then(function (data) {
-          if (!r.ok) throw new Error(data.erro || "erro no servidor");
-          return data;
-        });
+    var s = readSession();
+    if (!s) return Promise.reject(new Error("sem sessão"));
+    options = options || {};
+    options.headers = Object.assign({ Authorization: "Bearer " + s.token }, options.headers || {});
+    return fetch(API_BASE + path, options).then(function (r) {
+      return r.json().then(function (data) {
+        if (!r.ok) throw new Error(data.erro || "erro no servidor");
+        return data;
       });
     });
   }
@@ -936,11 +911,11 @@
     notice.textContent = "Entrando...";
     authorLogin(document.getElementById("login-email").value.trim(), document.getElementById("login-pass").value)
       .then(showApp)
-      .catch(function () { notice.textContent = "Não foi possível entrar (confira e-mail/senha, ou se js/config.local.js está preenchido)."; });
+      .catch(function () { notice.textContent = "Não foi possível entrar (confira e-mail/senha)."; });
   });
 
   document.getElementById("btn-logout").addEventListener("click", function () {
-    saveSession(null);
+    authorLogout();
     location.reload();
   });
 })();

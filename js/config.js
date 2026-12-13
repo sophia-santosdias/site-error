@@ -9,12 +9,9 @@ window.SITE_CONFIG = {
     avatar: ""           // caminho para uma foto (ex: "img/autora.jpg") — deixe "" para usar inicial
   },
 
-  // Comentários via Supabase (passo a passo no README.md).
-  // Enquanto url e anonKey estiverem vazios, a seção de comentários não aparece no site.
-  // A chave "anon/publishable" é PÚBLICA por design: a proteção vem das regras do banco (supabase/setup.sql).
-  // NUNCA coloque aqui a chave "service_role" / "secret".
+  // Comentários/reações/visualizações, via backend próprio (server/editor-api.js).
+  // Enquanto "enabled" for false, essa seção não aparece no site (nem tenta chamar a API).
   comments: {
-    url: "",      // ex.: https://abcdxyz.supabase.co
-    anonKey: ""   // chave anon / publishable
+    enabled: false
   }
 };
