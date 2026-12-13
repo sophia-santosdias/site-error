@@ -117,6 +117,41 @@ body::before {
   color: var(--text); font-size: 1.4rem; text-align: center;
 }
 
+/* Chuva de números binários: camada atrás do conteúdo, só aparece com a sinopse aberta. */
+.hub-rain {
+  position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0; transition: opacity .6s ease;
+}
+.hub-rain.is-on { opacity: .55; }
+
+/* Sinopse: painel embaixo da tela. No computador abre com o mouse (sem botões);
+   no celular (sem hover) abre com o toque e mostra o botão de confirmar a leitura. */
+.synopsis {
+  position: fixed; left: 50%; bottom: 0; z-index: 3;
+  width: min(680px, 100%); padding: 20px 28px 24px;
+  background: rgba(0, 0, 0, .9); border: 1px solid rgba(61, 220, 132, .45); border-bottom: 0;
+  border-radius: 6px 6px 0 0; box-shadow: 0 -8px 30px rgba(61, 220, 132, .18);
+  transform: translate(-50%, 105%); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform .35s ease, opacity .35s ease, visibility 0s linear .35s;
+}
+.synopsis.is-open {
+  transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s;
+}
+.synopsis-title {
+  margin: 0 0 8px; font-family: var(--display); font-weight: 300; font-size: 1.4rem; letter-spacing: .04em;
+}
+.synopsis-body p { margin: 0 0 8px; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.synopsis-body p:last-child { margin-bottom: 0; color: var(--text); }
+.synopsis-actions { display: none; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.synopsis-confirm {
+  font: inherit; font-size: .95rem; font-weight: 400; padding: 10px 18px; border-radius: 3px; cursor: pointer; text-decoration: none;
+  background: rgb(61, 220, 132); color: #000; border: 1px solid rgb(61, 220, 132);
+}
+@media (hover: none) {
+  .synopsis { pointer-events: auto; }
+  .synopsis-actions { display: flex; }
+}
+
 /* Telas estreitas: o conjunto todo fica no meio da tela, o nome quebra em duas linhas
    (Tresvarió / tecaverso) e a frase em curva ocupa uma coluna à esquerda. */
 @media (max-width: 860px) {
@@ -135,6 +170,7 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .synopsis, .hub-rain { transition: none; }
   .work { --tilt-k: 0; transition: none; }
   .work:hover, .work:focus-within { transform: none; }
   .work-cover { transition: none; }
