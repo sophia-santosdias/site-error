@@ -1676,6 +1676,8 @@ body.ig-modal-open { overflow: hidden; }
     font-family: var(--mono); color: var(--muted);
   }
   #view.pc-page .pc-rotate-icone { font-size: 2.6rem; color: var(--code); animation: pc-rotate-spin 2s ease-in-out infinite; }
+  #view.pc-page .pc-rotate-voltar { font-family: var(--mono); font-size: .85rem; color: var(--muted); text-decoration: none; margin-top: 10px; }
+  #view.pc-page .pc-rotate-voltar:hover { color: var(--accent); }
 }
 @keyframes pc-rotate-spin {
   0%, 100% { transform: rotate(0deg); }

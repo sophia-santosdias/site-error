@@ -2193,6 +2193,7 @@
     var aviso = el("div", { "class": "pc-rotate-aviso" });
     aviso.appendChild(el("div", { "class": "pc-rotate-icone", "aria-hidden": "true" }, "⟳"));
     aviso.appendChild(el("p", null, "Para melhor experiência no celular, vire a tela"));
+    aviso.appendChild(el("a", { href: "#/", "class": "pc-rotate-voltar" }, "← voltar para a história"));
     return aviso;
   }
 
