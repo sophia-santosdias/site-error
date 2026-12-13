@@ -211,7 +211,8 @@
         "descricao": [
           "Casada com Eduardo, Catarina é uma mulher de 56 anos, Arquiteta e a famosa mãe coruja.",
           "Apelidada carinhosamente de Juca porque apenas o nome 'José' havia sido escolhido até descobrirem ser uma menina, Catarina é uma mulher engraçada e de referência na área que atua."
-        ]
+        ],
+        "apelidos": ["Juca", "Mamãe"]
       },
       {
         "nome": "Eduardo Fragoso",
@@ -238,7 +239,7 @@
           },
           {
             "tipo": "in",
-            "autor": "Maninho",
+            "autor": "Mano",
             "autor_cor": "#b842bd",
             "foto": "img/personagens/apresentacao/paulo-fragoso.jpeg",
             "texto": "Paulinho",
@@ -246,7 +247,7 @@
           },
           {
             "tipo": "in",
-            "autor": "Maninha",
+            "autor": "Lice",
             "autor_cor": "#2196f3",
             "foto": "img/personagens/apresentacao/alice-fragoso.jpeg",
             "texto": "Alice",
@@ -262,7 +263,7 @@
           },
           {
             "tipo": "in",
-            "autor": "Best",
+            "autor": "Mag",
             "autor_cor": "#e67e22",
             "foto": "img/personagens/apresentacao/maggye-damatta.jpeg",
             "texto": "Maggye",
@@ -273,7 +274,7 @@
       {
         "id": "benca-seu-agenor",
         "nome": "Bença, Seu Agenor",
-        "membros": "Papaizinho, Mamãe, Maninho, Maninha, Você",
+        "membros": "Papaizinho, Juca, Mano, Lice, Você",
         "foto": "img/personagens/apresentacao/catarina-fragoso.jpeg",
         "fundo": "img/personagens/apresentacao/wallpaper-fragoso.png",
         "mensagens": [
@@ -293,7 +294,7 @@
           },
           {
             "tipo": "in",
-            "autor": "Mamãe",
+            "autor": "Juca",
             "autor_cor": "#8fa31e",
             "foto": "img/personagens/apresentacao/catarina-fragoso.jpeg",
             "texto": "Catarina",
@@ -301,7 +302,7 @@
           },
           {
             "tipo": "in",
-            "autor": "Maninha",
+            "autor": "Lice",
             "autor_cor": "#2196f3",
             "foto": "img/personagens/apresentacao/alice-fragoso.jpeg",
             "texto": "Alice",
@@ -309,7 +310,7 @@
           },
           {
             "tipo": "in",
-            "autor": "Maninho",
+            "autor": "Mano",
             "autor_cor": "#e67e22",
             "foto": "img/personagens/apresentacao/paulo-fragoso.jpeg",
             "texto": "Paulinho",
