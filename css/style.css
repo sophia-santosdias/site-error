@@ -849,6 +849,7 @@ body[data-theme="dark"]       { --wa-bg:#0a0a14; --wa-head:#10101e; --wa-in:#141
 }
 .rx-btn:hover { border-color: var(--accent); background: var(--bg); transform: scale(1.08); }
 .rx-btn.rx-active { border-color: var(--accent); background: var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+.rx-icone { width: 1.15rem; height: 1.15rem; object-fit: contain; }
 .rx-count {
   font-family: var(--mono); font-size: .72rem; color: var(--muted); min-width: 0;
 }

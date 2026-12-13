@@ -1436,7 +1436,15 @@
   }
 
   // ---------- reações por capítulo ----------
-  var REACTIONS = ["\u2764\uFE0F", "😭", "👀", "🔥", "🥺"];
+  // emoji = valor salvo no banco (nao muda); icone = desenho 2D fixo, pra nao depender
+  // de como cada aparelho desenha o emoji nativo (Windows, Android, iPhone ficam bem diferentes).
+  var REACTIONS = [
+    { emoji: "❤️", icone: "img/reacoes/coracao.svg", rotulo: "Amei" },
+    { emoji: "😭", icone: "img/reacoes/choro.svg", rotulo: "Chorei" },
+    { emoji: "👀", icone: "img/reacoes/olhos.svg", rotulo: "De olho" },
+    { emoji: "🔥", icone: "img/reacoes/fogo.svg", rotulo: "Pegando fogo" },
+    { emoji: "🥺", icone: "img/reacoes/implorando.svg", rotulo: "Imploro" }
+  ];
 
   function reactionsEnabled() { return commentsEnabled(); }
 
@@ -1457,14 +1465,14 @@
 
     var voted = store("rx_" + chapter.id); // emoji já votado neste capítulo
 
-    var btns = REACTIONS.map(function (emoji) {
+    var btns = REACTIONS.map(function (r) {
       var btn = el("button", {
-        "class": "rx-btn" + (voted === emoji ? " rx-active" : ""),
-        "data-emoji": emoji,
-        "aria-label": "Reagir com " + emoji,
+        "class": "rx-btn" + (voted === r.emoji ? " rx-active" : ""),
+        "data-emoji": r.emoji,
+        "aria-label": "Reagir com " + r.rotulo,
         "type": "button"
       });
-      btn.appendChild(document.createTextNode(emoji));
+      btn.appendChild(el("img", { src: r.icone, alt: "", loading: "lazy", "class": "rx-icone" }));
       var cnt = el("span", { "class": "rx-count" });
       btn.appendChild(cnt);
       bar.appendChild(btn);
