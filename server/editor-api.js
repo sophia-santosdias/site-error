@@ -16,6 +16,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { execFileSync } = require("child_process");
 const { URL } = require("url");
 const { Pool } = require("pg");
 const { conferirSenha } = require("./auth-hash");
@@ -51,6 +52,22 @@ async function autorPorToken(token) {
     [token]
   );
   return r.rows[0] || null;
+}
+
+// Manda pro GitHub o que foi escrito pelo editor (os capítulos ficam só no disco do jarvis
+// até alguém rodar isso; ver botão "Sincronizar com GitHub" no editor).
+function gitSync() {
+  execFileSync("git", ["add", "-A"], { cwd: ROOT });
+  let commitou = true;
+  try {
+    execFileSync("git", ["commit", "-m", "Sincronizar capitulos (via editor)"], { cwd: ROOT });
+  } catch (e) {
+    const saida = String((e.stdout || "") + (e.stderr || ""));
+    if (!/nothing to commit|nada a submeter/i.test(saida)) throw e;
+    commitou = false;
+  }
+  execFileSync("git", ["push"], { cwd: ROOT });
+  return commitou;
 }
 
 function sendJson(res, status, obj) {
@@ -327,6 +344,17 @@ const server = http.createServer(async function (req, res) {
       if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
       await pool.query("insert into views (chapter_id) values ($1)", [chapterId]);
       return sendJson(res, 200, { ok: true });
+    }
+
+    // ---------- sincronizar capítulos com o GitHub ----------
+    if (pathname === "/api/sync" && req.method === "POST") {
+      if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      try {
+        const commitou = gitSync();
+        return sendJson(res, 200, { ok: true, commitou: commitou });
+      } catch (e) {
+        return sendJson(res, 500, { erro: "falha ao sincronizar: " + String((e && e.message) || e) });
+      }
     }
 
     return sendJson(res, 404, { erro: "rota não encontrada" });

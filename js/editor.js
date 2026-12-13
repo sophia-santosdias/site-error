@@ -898,6 +898,15 @@
     });
   });
 
+  document.getElementById("btn-sync").addEventListener("click", function () {
+    statusText.textContent = "sincronizando com o GitHub...";
+    apiEditor("/api/sync", { method: "POST" }).then(function (d) {
+      statusText.textContent = d.commitou ? "sincronizado com o GitHub" : "já estava tudo sincronizado";
+    }).catch(function (e) {
+      statusText.textContent = "erro ao sincronizar: " + e.message;
+    });
+  });
+
   // ---------- login ----------
   var gate = document.getElementById("login-gate");
   var appEl = document.getElementById("editor-app");
