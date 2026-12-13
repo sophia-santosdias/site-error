@@ -52,6 +52,24 @@ create table if not exists reactions (
 
 create index if not exists reactions_chapter_idx on reactions (chapter_id, emoji);
 
+-- Contas com acesso de autora (login proprio, sem Supabase).
+create table if not exists users (
+  id            bigserial primary key,
+  email         text        not null unique check (char_length(email) between 3 and 100),
+  password_hash text       not null,
+  name          text        not null default 'Autora',
+  created_at    timestamptz not null default now()
+);
+
+create table if not exists sessions (
+  token      text        primary key,
+  user_id    bigint      not null references users(id) on delete cascade,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists sessions_user_idx on sessions (user_id);
+
 create table if not exists views (
   id         bigserial primary key,
   chapter_id text        not null check (chapter_id ~ '^[A-Za-z0-9_-]{1,20}$'),

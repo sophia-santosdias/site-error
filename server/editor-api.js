@@ -1,35 +1,57 @@
-// Backend minimo do editor de capitulos — sem dependencias externas (so Node puro),
-// de proposito, pra dar pra rodar no jarvis so com o Node instalado, sem "npm install".
+// Backend do editor de capitulos + comentarios/reacoes/views do site, com banco
+// Postgres proprio no jarvis (substitui o Supabase). Unica dependencia externa: "pg".
 //
-// Faz duas coisas:
+// Faz tres coisas:
 //   1. Serve os arquivos estaticos do site (substitui o "python -m http.server" nos testes).
 //   2. Expoe rotas /api/... que a autora usa pelo editor pra salvar rascunho, atualizar
-//      um capitulo que ja existe, ou publicar um capitulo novo.
+//      um capitulo que ja existe, publicar ou excluir um capitulo.
+//   3. Expoe rotas /api/public/... (comentarios, reacoes, visualizacoes) e /api/auth/...
+//      (login/logout da autora), ligadas ao banco Postgres (server/schema.sql).
 //
-// Autenticacao: todo pedido de escrita manda o token da autora (o mesmo token que o
-// Supabase ja devolve no login do site). Este servidor NAO confia em nada que vem do
-// navegador sem conferir: ele pergunta pro proprio Supabase "esse token e de verdade,
-// e e da autora?" antes de deixar escrever qualquer arquivo.
+// Autenticacao: login proprio (e-mail + senha, hash com scrypt do Node) gera um token de
+// sessao guardado na tabela "sessions". Todo pedido de escrita manda esse token; o servidor
+// confere no banco se ele e valido antes de aceitar.
 
 const http = require("http");
-const https = require("https");
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { URL } = require("url");
+const { Pool } = require("pg");
+const { conferirSenha } = require("./auth-hash");
 
 const ROOT = path.join(__dirname, ".."); // raiz do site (onde ficam error/, css/, js/)
 const DRAFTS_DIR = path.join(__dirname, "data", "drafts");
 const PORT = process.env.PORT || 8787;
+const SESSAO_DIAS = 30;
 
 let cfg = {};
 try {
   cfg = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf8"));
 } catch (e) {
-  console.warn("Aviso: server/config.json nao encontrado. Crie um com:");
-  console.warn('{ "supabaseUrl": "https://SEUPROJETO.supabase.co", "supabaseAnonKey": "SUA_CHAVE_ANON" }');
+  console.warn("Aviso: server/config.json nao encontrado. Copie server/config.example.json e preencha.");
 }
 
+const pool = new Pool(cfg.database || {});
+
 fs.mkdirSync(DRAFTS_DIR, { recursive: true });
+
+// ---------- sessao ----------
+async function criarSessao(userId) {
+  const token = crypto.randomBytes(32).toString("hex");
+  const expiresAt = new Date(Date.now() + SESSAO_DIAS * 24 * 60 * 60 * 1000);
+  await pool.query("insert into sessions (token, user_id, expires_at) values ($1, $2, $3)", [token, userId, expiresAt]);
+  return token;
+}
+// Confere o token de sessao no banco. Retorna o usuario (autora) ou null.
+async function autorPorToken(token) {
+  if (!token) return null;
+  const r = await pool.query(
+    "select u.id, u.email, u.name from sessions s join users u on u.id = s.user_id where s.token = $1 and s.expires_at > now()",
+    [token]
+  );
+  return r.rows[0] || null;
+}
 
 function sendJson(res, status, obj) {
   const body = JSON.stringify(obj);
@@ -55,31 +77,6 @@ function getToken(req) {
   const h = req.headers.authorization || "";
   const m = h.match(/^Bearer\s+(.+)$/i);
   return m ? m[1] : "";
-}
-
-// Confirma com o Supabase que o token pertence a autora (app_metadata.role === "author").
-function verificarAutora(token) {
-  return new Promise(function (resolve) {
-    if (!token || !cfg.supabaseUrl || !cfg.supabaseAnonKey) return resolve(false);
-    let u;
-    try { u = new URL(cfg.supabaseUrl.replace(/\/$/, "") + "/auth/v1/user"); } catch (e) { return resolve(false); }
-    const reqOpts = {
-      hostname: u.hostname, path: u.pathname, method: "GET",
-      headers: { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + token }
-    };
-    const r = https.request(reqOpts, function (resp) {
-      let data = "";
-      resp.on("data", function (c) { data += c; });
-      resp.on("end", function () {
-        try {
-          const user = JSON.parse(data);
-          resolve(resp.statusCode === 200 && !!user.app_metadata && user.app_metadata.role === "author");
-        } catch (e) { resolve(false); }
-      });
-    });
-    r.on("error", function () { resolve(false); });
-    r.end();
-  });
 }
 
 // slug/arquivo só pode ter letras, números, - e _ — bloqueia qualquer tentativa de sair da pasta
@@ -118,7 +115,7 @@ const server = http.createServer(async function (req, res) {
   // Quando for pro jarvis, isso pode ficar restrito a um domínio só.
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   if (req.method === "OPTIONS") { res.writeHead(204); res.end(); return; }
 
   if (!pathname.startsWith("/api/")) {
@@ -128,7 +125,7 @@ const server = http.createServer(async function (req, res) {
   try {
     // ---------- listar rascunhos ----------
     if (pathname === "/api/drafts" && req.method === "GET") {
-      if (!(await verificarAutora(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
       const arquivos = fs.readdirSync(DRAFTS_DIR).filter(function (f) { return f.endsWith(".json"); });
       const lista = arquivos.map(function (f) {
         const d = JSON.parse(fs.readFileSync(path.join(DRAFTS_DIR, f), "utf8"));
@@ -140,7 +137,7 @@ const server = http.createServer(async function (req, res) {
     // ---------- carregar um rascunho ----------
     const mDraftGet = pathname.match(/^\/api\/drafts\/([^/]+)$/);
     if (mDraftGet && req.method === "GET") {
-      if (!(await verificarAutora(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
       if (!nomeSeguro(mDraftGet[1])) return sendJson(res, 400, { erro: "slug inválido" });
       const fp = path.join(DRAFTS_DIR, mDraftGet[1] + ".json");
       if (!fs.existsSync(fp)) return sendJson(res, 404, { erro: "rascunho não encontrado" });
@@ -149,7 +146,7 @@ const server = http.createServer(async function (req, res) {
 
     // ---------- salvar rascunho (cria ou substitui) ----------
     if (pathname === "/api/drafts" && req.method === "POST") {
-      if (!(await verificarAutora(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
       const body = await readBody(req);
       if (!nomeSeguro(body.slug)) return sendJson(res, 400, { erro: "slug inválido (só letras, números, - e _)" });
       const registro = { titulo: body.titulo || "", conteudo: body.conteudo || "", atualizadoEm: new Date().toISOString() };
@@ -160,7 +157,7 @@ const server = http.createServer(async function (req, res) {
     // ---------- atualizar capítulo que já existe ----------
     const mUpdate = pathname.match(/^\/api\/chapters\/([^/]+)$/);
     if (mUpdate && req.method === "PUT") {
-      if (!(await verificarAutora(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
       const file = mUpdate[1];
       if (!arquivoTxtSeguro(file)) return sendJson(res, 400, { erro: "nome de arquivo inválido" });
       const body = await readBody(req);
@@ -175,7 +172,7 @@ const server = http.createServer(async function (req, res) {
 
     // ---------- excluir capítulo ----------
     if (mUpdate && req.method === "DELETE") {
-      if (!(await verificarAutora(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
       const file = mUpdate[1];
       if (!arquivoTxtSeguro(file)) return sendJson(res, 400, { erro: "nome de arquivo inválido" });
       const chaptersJsonPath = path.join(ROOT, "error", "chapters", "chapters.json");
@@ -190,7 +187,7 @@ const server = http.createServer(async function (req, res) {
 
     // ---------- publicar capítulo novo ----------
     if (pathname === "/api/chapters" && req.method === "POST") {
-      if (!(await verificarAutora(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
       const body = await readBody(req);
       if (!arquivoTxtSeguro(body.file || "")) return sendJson(res, 400, { erro: "nome de arquivo inválido" });
       if (!body.id || !body.title) return sendJson(res, 400, { erro: "faltou id ou title" });
@@ -203,6 +200,126 @@ const server = http.createServer(async function (req, res) {
       fs.writeFileSync(path.join(ROOT, "error", "chapters", body.file), body.conteudo || "", "utf8");
       lista.push({ id: String(body.id), title: body.title, file: body.file });
       fs.writeFileSync(chaptersJsonPath, JSON.stringify(lista, null, 2) + "\n", "utf8");
+      return sendJson(res, 200, { ok: true });
+    }
+
+    // ---------- login da autora ----------
+    if (pathname === "/api/auth/login" && req.method === "POST") {
+      const body = await readBody(req);
+      const email = String(body.email || "").trim().toLowerCase();
+      const r = await pool.query("select id, password_hash, name from users where email = $1", [email]);
+      const user = r.rows[0];
+      if (!user || !conferirSenha(String(body.password || ""), user.password_hash)) {
+        return sendJson(res, 401, { erro: "e-mail ou senha incorretos" });
+      }
+      const token = await criarSessao(user.id);
+      return sendJson(res, 200, { token: token, name: user.name });
+    }
+
+    // ---------- logout da autora ----------
+    if (pathname === "/api/auth/logout" && req.method === "POST") {
+      const token = getToken(req);
+      if (token) await pool.query("delete from sessions where token = $1", [token]);
+      return sendJson(res, 200, { ok: true });
+    }
+
+    // ---------- comentários: listar (público) ----------
+    if (pathname === "/api/public/comments" && req.method === "GET") {
+      const chapterId = parsed.searchParams.get("chapter_id") || "";
+      if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
+      const r = await pool.query(
+        "select id, chapter_id, paragraph_index, author, body, parent_id, is_author, created_at " +
+        "from comments where chapter_id = $1 order by created_at asc",
+        [chapterId]
+      );
+      return sendJson(res, 200, r.rows);
+    }
+
+    // ---------- comentários: leitor comenta (público, sem login) ----------
+    if (pathname === "/api/public/comments" && req.method === "POST") {
+      const body = await readBody(req);
+      const chapterId = String(body.chapter_id || "");
+      const author = String(body.author || "").trim();
+      const texto = String(body.body || "").trim();
+      const paraIdx = Number.isInteger(body.paragraph_index) ? body.paragraph_index : -1;
+      if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
+      if (author.length < 1 || author.length > 50) return sendJson(res, 400, { erro: "nome inválido" });
+      if (texto.length < 1 || texto.length > 2000) return sendJson(res, 400, { erro: "comentário inválido" });
+      const r = await pool.query(
+        "insert into comments (chapter_id, paragraph_index, author, body) values ($1, $2, $3, $4) returning id, created_at",
+        [chapterId, paraIdx, author, texto]
+      );
+      return sendJson(res, 200, { id: r.rows[0].id, created_at: r.rows[0].created_at });
+    }
+
+    // ---------- comentários: resposta da autora ----------
+    if (pathname === "/api/comments/reply" && req.method === "POST") {
+      const autor = await autorPorToken(getToken(req));
+      if (!autor) return sendJson(res, 401, { erro: "não autorizada" });
+      const body = await readBody(req);
+      const chapterId = String(body.chapter_id || "");
+      const texto = String(body.body || "").trim();
+      const paraIdx = Number.isInteger(body.paragraph_index) ? body.paragraph_index : -1;
+      const parentId = Number(body.parent_id);
+      if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
+      if (!Number.isInteger(parentId)) return sendJson(res, 400, { erro: "parent_id inválido" });
+      if (texto.length < 1 || texto.length > 2000) return sendJson(res, 400, { erro: "resposta inválida" });
+      try {
+        const r = await pool.query(
+          "insert into comments (chapter_id, paragraph_index, author, body, parent_id, is_author) " +
+          "values ($1, $2, $3, $4, $5, true) returning id, created_at",
+          [chapterId, paraIdx, autor.name, texto, parentId]
+        );
+        return sendJson(res, 200, { id: r.rows[0].id, created_at: r.rows[0].created_at });
+      } catch (e) {
+        return sendJson(res, 400, { erro: "resposta inválida (comentário original não encontrado ou não é raiz)" });
+      }
+    }
+
+    // ---------- comentários: apagar (autora) ----------
+    const mComment = pathname.match(/^\/api\/comments\/(\d+)$/);
+    if (mComment && req.method === "DELETE") {
+      if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });
+      await pool.query("delete from comments where id = $1", [Number(mComment[1])]);
+      return sendJson(res, 200, { ok: true });
+    }
+
+    // ---------- reações: listar (público) ----------
+    if (pathname === "/api/public/reactions" && req.method === "GET") {
+      const chapterId = parsed.searchParams.get("chapter_id") || "";
+      if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
+      const r = await pool.query(
+        "select emoji, count(*)::int as total from reactions where chapter_id = $1 group by emoji",
+        [chapterId]
+      );
+      return sendJson(res, 200, r.rows);
+    }
+
+    // ---------- reações: reagir (público) ----------
+    if (pathname === "/api/public/reactions" && req.method === "POST") {
+      const body = await readBody(req);
+      const chapterId = String(body.chapter_id || "");
+      const emoji = String(body.emoji || "");
+      if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
+      if (["💔", "😭", "👀", "🔥", "🥺", "❤️"].indexOf(emoji) === -1) return sendJson(res, 400, { erro: "emoji inválido" });
+      await pool.query("insert into reactions (chapter_id, emoji) values ($1, $2)", [chapterId, emoji]);
+      return sendJson(res, 200, { ok: true });
+    }
+
+    // ---------- visualizações: ler contagem (público) ----------
+    if (pathname === "/api/public/views" && req.method === "GET") {
+      const chapterId = parsed.searchParams.get("chapter_id") || "";
+      if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
+      const r = await pool.query("select count(*)::int as total from views where chapter_id = $1", [chapterId]);
+      return sendJson(res, 200, { total: r.rows[0].total });
+    }
+
+    // ---------- visualizações: registrar (público) ----------
+    if (pathname === "/api/public/views" && req.method === "POST") {
+      const body = await readBody(req);
+      const chapterId = String(body.chapter_id || "");
+      if (!nomeSeguro(chapterId, 20)) return sendJson(res, 400, { erro: "chapter_id inválido" });
+      await pool.query("insert into views (chapter_id) values ($1)", [chapterId]);
       return sendJson(res, 200, { ok: true });
     }
 

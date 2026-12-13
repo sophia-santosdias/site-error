@@ -1,4 +1,9 @@
 {
-  "supabaseUrl": "https://SEUPROJETO.supabase.co",
-  "supabaseAnonKey": "SUA_CHAVE_ANON_AQUI"
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "siteerror",
+    "user": "siteerror_app",
+    "password": "SUA_SENHA_AQUI"
+  }
 }
