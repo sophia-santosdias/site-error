@@ -3055,11 +3055,17 @@
   // Tela cheia de verdade (esconde a barra do próprio navegador), não só o CSS da página.
   // Precisa de gesto do usuário pra funcionar; se o navegador recusar, ignora silenciosamente.
   // iPhone (Safari) não permite isso fora de vídeo — limitação da Apple, sem contorno.
-  function pcFullscreenEnter() {
+  // aoEntrar: chamado só depois que a tela cheia realmente ligar (precisa esperar, porque
+  // travar a orientação da tela só funciona depois que a tela cheia já está ativa).
+  function pcFullscreenEnter(aoEntrar) {
     var raiz = document.documentElement;
     try {
-      if (raiz.requestFullscreen) raiz.requestFullscreen().catch(function () {});
-      else if (raiz.webkitRequestFullscreen) raiz.webkitRequestFullscreen();
+      if (raiz.requestFullscreen) {
+        raiz.requestFullscreen().then(function () { if (aoEntrar) aoEntrar(); }).catch(function () {});
+      } else if (raiz.webkitRequestFullscreen) {
+        raiz.webkitRequestFullscreen();
+        if (aoEntrar) aoEntrar();
+      }
     } catch (e) {}
   }
   function pcFullscreenExit() {
@@ -3067,6 +3073,19 @@
       if (!document.fullscreenElement) return;
       if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
       else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (e) {}
+  }
+
+  // Trava a orientação em paisagem (só funciona com a tela já em tela cheia; não existe no
+  // Safari do iPhone — a Apple nunca liberou essa função ali).
+  function pcOrientacaoTravar() {
+    try {
+      if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
+    } catch (e) {}
+  }
+  function pcOrientacaoDestravar() {
+    try {
+      if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
     } catch (e) {}
   }
 
@@ -3085,7 +3104,17 @@
     atualizarFsToggle();
   }
 
+  // Liga a tela cheia sozinha no primeiro toque na página, em qualquer lugar (o navegador
+  // exige algum toque real pra permitir tela cheia; isso faz parecer automático).
+  if (pcEhTelaPequena()) {
+    document.addEventListener("click", function primeiraInteracao() {
+      document.removeEventListener("click", primeiraInteracao);
+      if (!document.fullscreenElement) pcFullscreenEnter();
+    }, { once: true });
+  }
+
   // ---------- roteamento ----------
+  var pcComputadorAberto = false; // pra saber quando está SAINDO do Computador (destravar orientação)
   function route() {
     updateMobileBar();
     var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
@@ -3093,7 +3122,13 @@
     document.body.classList.toggle("pc-fullscreen", !!mPc);
     // a tela cheia agora é independente da navegação: só entra sozinha aqui, dentro do
     // Computador; só sai pelo botão de tela cheia do site (nunca sozinha ao navegar).
-    if (mPc && pcEhTelaPequena() && !document.fullscreenElement) pcFullscreenEnter();
+    if (mPc && pcEhTelaPequena()) {
+      if (!document.fullscreenElement) pcFullscreenEnter(pcOrientacaoTravar);
+      else pcOrientacaoTravar();
+    } else if (pcComputadorAberto) {
+      pcOrientacaoDestravar();
+    }
+    pcComputadorAberto = !!mPc;
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
     if (mPc) { computadorPage(mPc[1] || null); return; }
