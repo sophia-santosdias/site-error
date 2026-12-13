@@ -2022,6 +2022,29 @@
       .catch(function () { return {}; });
   }
 
+  // Sistema de arquivos do computador da Lorena (banco de dados, via server/editor-api.js).
+  // Vem em lista plana (cada item sabe sua pasta-mãe); aqui vira uma árvore navegável.
+  var _pcFsCache = null;
+  function loadPcArquivos() {
+    if (_pcFsCache) return Promise.resolve(_pcFsCache);
+    return api("/api/public/pc-arquivos")
+      .then(function (r) { return r.json(); })
+      .catch(function () { return []; })
+      .then(function (linhas) {
+        var porId = {};
+        linhas.forEach(function (l) { porId[l.id] = Object.assign({}, l, { filhos: [] }); });
+        var raiz = [];
+        linhas.forEach(function (l) {
+          var no = porId[l.id];
+          if (l.pasta_pai != null && porId[l.pasta_pai]) porId[l.pasta_pai].filhos.push(no);
+          else raiz.push(no);
+        });
+        var fs = { porId: porId, raiz: raiz };
+        _pcFsCache = fs;
+        return fs;
+      });
+  }
+
   var PC_APPS = [
     { id: "terminal", nome: "Terminal", glifo: ">_" },
     { id: "vscode", nome: "VS Code", glifo: "{ }" },
@@ -2063,21 +2086,156 @@
     return wrap;
   }
 
-  function buildPcTerminal(d) {
-    var t = d.terminal || {};
-    var prompt = (t.usuario || "lorena") + "@" + (t.host || "archlinux");
+  // ---------- sistema de arquivos (terminal + gerenciador de arquivos) ----------
+  function pcFsFilhos(fs, pastaId) {
+    if (pastaId == null) return fs.raiz;
+    var no = fs.porId[pastaId];
+    return no ? no.filhos : [];
+  }
+  function pcFsCaminho(fs, pastaId) {
+    var partes = [];
+    var atual = pastaId;
+    while (atual != null) {
+      var no = fs.porId[atual];
+      if (!no) break;
+      partes.unshift(no.nome);
+      atual = no.pasta_pai;
+    }
+    return "~" + (partes.length ? "/" + partes.join("/") : "");
+  }
+  function pcFsAchar(fs, pastaId, nome) {
+    return pcFsFilhos(fs, pastaId).filter(function (n) { return n.nome === nome; })[0];
+  }
+
+  var PC_NEOFETCH = [
+    "       /\\         lorena@archlinux",
+    "      /  \\        ------------------",
+    "     /\\   \\       OS: Arch Linux x86_64",
+    "    /      \\      Kernel: 6.12.9-arch1-1",
+    "   /   ,,   \\     Shell: zsh 5.9",
+    "  /   |  |   \\    WM: i3",
+    " /_-''    ''-_\\   Terminal: foot"
+  ];
+
+  function pcExecutar(fs, estado, linha) {
+    var partes = linha.trim().split(/\s+/).filter(Boolean);
+    var cmd = partes[0] || "";
+    var args = partes.slice(1);
+    if (cmd === "") return [];
+    if (cmd === "pwd") return [pcFsCaminho(fs, estado.cwdId)];
+    if (cmd === "whoami") return ["lorena"];
+    if (cmd === "clear") { estado.limpar = true; return []; }
+    if (cmd === "echo") return [args.join(" ")];
+    if (cmd === "history") return estado.historico.map(function (c, i) { return (i + 1) + "  " + c; });
+    if (cmd === "neofetch") return PC_NEOFETCH.slice();
+    if (cmd === "ls") {
+      var filhos = pcFsFilhos(fs, estado.cwdId);
+      if (!filhos.length) return [];
+      return [filhos.map(function (n) { return n.tipo === "pasta" ? n.nome + "/" : n.nome; }).join("  ")];
+    }
+    if (cmd === "cd") {
+      var alvo = args[0];
+      if (!alvo || alvo === "~") { estado.cwdId = null; return []; }
+      if (alvo === "..") {
+        var atualNo = fs.porId[estado.cwdId];
+        estado.cwdId = atualNo ? atualNo.pasta_pai : null;
+        return [];
+      }
+      var noCd = pcFsAchar(fs, estado.cwdId, alvo);
+      if (!noCd) return ["bash: cd: " + alvo + ": Arquivo ou diretório inexistente"];
+      if (noCd.tipo !== "pasta") return ["bash: cd: " + alvo + ": Not a directory"];
+      estado.cwdId = noCd.id;
+      return [];
+    }
+    if (cmd === "cat") {
+      if (!args[0]) return ["cat: faltou um nome de arquivo"];
+      var noCat = pcFsAchar(fs, estado.cwdId, args[0]);
+      if (!noCat) return ["cat: " + args[0] + ": Arquivo ou diretório inexistente"];
+      if (noCat.tipo === "pasta") return ["cat: " + args[0] + ": É um diretório"];
+      if (noCat.tipo === "imagem") return ["cat: " + args[0] + ": (arquivo binário, abra pelo Arquivos)"];
+      return (noCat.conteudo || "").split("\n");
+    }
+    if (cmd === "mkdir") {
+      if (!args[0]) return ["mkdir: faltou um nome"];
+      if (pcFsAchar(fs, estado.cwdId, args[0])) return ["mkdir: não foi possível criar o diretório '" + args[0] + "': Arquivo existe"];
+      var novaPasta = { id: "tmp" + Date.now() + Math.random(), pasta_pai: estado.cwdId, nome: args[0], tipo: "pasta", filhos: [] };
+      pcFsFilhos(fs, estado.cwdId).push(novaPasta);
+      fs.porId[novaPasta.id] = novaPasta;
+      return [];
+    }
+    if (cmd === "touch") {
+      if (!args[0]) return ["touch: faltou um nome"];
+      if (pcFsAchar(fs, estado.cwdId, args[0])) return [];
+      var novoArq = { id: "tmp" + Date.now() + Math.random(), pasta_pai: estado.cwdId, nome: args[0], tipo: "texto", conteudo: "", filhos: [] };
+      pcFsFilhos(fs, estado.cwdId).push(novoArq);
+      fs.porId[novoArq.id] = novoArq;
+      return [];
+    }
+    if (cmd === "rm") {
+      if (!args[0]) return ["rm: faltou um nome"];
+      var listaAtual = pcFsFilhos(fs, estado.cwdId);
+      var idxRm = listaAtual.findIndex(function (n) { return n.nome === args[0]; });
+      if (idxRm === -1) return ["rm: não é possível remover '" + args[0] + "': Arquivo ou diretório inexistente"];
+      listaAtual.splice(idxRm, 1);
+      return [];
+    }
+    return ["bash: " + cmd + ": comando não encontrado"];
+  }
+
+  function buildPcTerminal(d, fs) {
     var box = el("div", { "class": "pc-app pc-terminal" });
-    (t.linhas || []).forEach(function (linha) {
+    var saida = el("div", { "class": "pc-term-saida" });
+    box.appendChild(saida);
+
+    var estado = { cwdId: null, historico: [] };
+    function linhaPrompt() { return "lorena@archlinux:" + pcFsCaminho(fs, estado.cwdId) + "$ "; }
+
+    function escreverComando(texto) {
       var l = el("div", { "class": "pc-term-line" });
-      l.appendChild(el("span", { "class": "pc-term-prompt" }, prompt + " $ "));
-      l.appendChild(el("span", { "class": "pc-term-cmd" }, linha.comando || ""));
-      box.appendChild(l);
-      if (linha.saida) box.appendChild(el("pre", { "class": "pc-term-out" }, linha.saida));
+      l.appendChild(el("span", { "class": "pc-term-prompt" }, linhaPrompt()));
+      l.appendChild(el("span", { "class": "pc-term-cmd" }, texto));
+      saida.appendChild(l);
+    }
+    function escreverSaida(linhas) {
+      linhas.forEach(function (texto) { saida.appendChild(el("pre", { "class": "pc-term-out" }, texto)); });
+    }
+
+    var formLinha = el("div", { "class": "pc-term-line pc-term-input-line" });
+    var promptEl = el("span", { "class": "pc-term-prompt" }, linhaPrompt());
+    var input = el("input", {
+      "class": "pc-term-input", type: "text", autocomplete: "off",
+      autocapitalize: "off", spellcheck: "false", "aria-label": "Comando"
     });
-    var cursor = el("div", { "class": "pc-term-line" });
-    cursor.appendChild(el("span", { "class": "pc-term-prompt" }, prompt + " $ "));
-    cursor.appendChild(el("span", { "class": "pc-term-cursor" }));
-    box.appendChild(cursor);
+    formLinha.appendChild(promptEl);
+    formLinha.appendChild(input);
+    box.appendChild(formLinha);
+    box.appendChild(el("p", { "class": "pc-term-ajuda" }, "comandos: ls, cd, pwd, cat, whoami, clear, echo, mkdir, touch, rm, history, neofetch"));
+
+    var historicoIdx = -1;
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        var texto = input.value;
+        input.value = "";
+        escreverComando(texto);
+        if (texto.trim()) estado.historico.push(texto.trim());
+        historicoIdx = estado.historico.length;
+        var resultado = pcExecutar(fs, estado, texto);
+        if (estado.limpar) { saida.replaceChildren(); estado.limpar = false; }
+        else escreverSaida(resultado);
+        promptEl.textContent = linhaPrompt();
+        saida.scrollTop = saida.scrollHeight;
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (historicoIdx > 0) { historicoIdx--; input.value = estado.historico[historicoIdx] || ""; }
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (historicoIdx < estado.historico.length - 1) { historicoIdx++; input.value = estado.historico[historicoIdx] || ""; }
+        else { historicoIdx = estado.historico.length; input.value = ""; }
+      }
+    });
+    box.addEventListener("click", function () { input.focus(); });
+    setTimeout(function () { input.focus(); }, 50);
+
     return box;
   }
 
@@ -2146,19 +2304,72 @@
 
   var PC_FOLDER_SVG = '<svg viewBox="0 0 24 24" width="40" height="40"><path fill="#64a8e0" d="M3 6a2 2 0 0 1 2-2h4.5l2 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>';
 
-  function buildPcArquivos(d) {
-    var a = d.arquivos || {};
+  function buildPcArquivos(d, fs) {
     var box = el("div", { "class": "pc-app pc-arquivos" });
+    var trilha = el("div", { "class": "pc-arq-trilha" });
     var grid = el("div", { "class": "pc-pastas-grid" });
-    (a.pastas || []).forEach(function (pasta) {
-      var tile = el("div", { "class": "pc-pasta-tile" });
-      var icone = el("span", { "class": "pc-pasta-icone", "aria-hidden": "true" });
-      icone.innerHTML = PC_FOLDER_SVG;
-      tile.appendChild(icone);
-      tile.appendChild(el("span", { "class": "pc-pasta-nome" }, pasta.nome));
-      grid.appendChild(tile);
-    });
+    var leitor = el("div", { "class": "pc-arq-leitor" });
+    leitor.hidden = true;
+    var leitorTitulo = el("div", { "class": "pc-arq-leitor-titulo" });
+    var leitorVoltar = el("a", { href: "#", "class": "pc-arq-leitor-voltar" }, "← voltar");
+    var leitorTexto = el("pre", { "class": "pc-arq-leitor-texto" });
+    leitor.appendChild(leitorVoltar);
+    leitor.appendChild(leitorTitulo);
+    leitor.appendChild(leitorTexto);
+    box.appendChild(trilha);
     box.appendChild(grid);
+    box.appendChild(leitor);
+
+    var cwdId = null;
+
+    function abrirTexto(no) {
+      leitorTitulo.textContent = no.nome;
+      leitorTexto.textContent = no.conteudo || "";
+      leitor.hidden = false;
+      grid.hidden = true;
+    }
+    leitorVoltar.addEventListener("click", function (e) {
+      e.preventDefault();
+      leitor.hidden = true;
+      grid.hidden = false;
+    });
+
+    function render() {
+      trilha.textContent = pcFsCaminho(fs, cwdId);
+      grid.replaceChildren();
+      if (cwdId != null) {
+        var voltar = el("div", { "class": "pc-pasta-tile" });
+        voltar.appendChild(el("span", { "class": "pc-pasta-icone pc-pasta-icone-voltar", "aria-hidden": "true" }, "←"));
+        voltar.appendChild(el("span", { "class": "pc-pasta-nome" }, ".."));
+        voltar.addEventListener("click", function () {
+          var atual = fs.porId[cwdId];
+          cwdId = atual ? atual.pasta_pai : null;
+          render();
+        });
+        grid.appendChild(voltar);
+      }
+      var filhos = pcFsFilhos(fs, cwdId);
+      filhos.forEach(function (no) {
+        var tile = el("div", { "class": "pc-pasta-tile" });
+        var icone = el("span", { "class": "pc-pasta-icone", "aria-hidden": "true" });
+        if (no.tipo === "pasta") {
+          icone.innerHTML = PC_FOLDER_SVG;
+          tile.addEventListener("click", function () { cwdId = no.id; render(); });
+        } else if (no.tipo === "imagem") {
+          var src = safeImgSrc(no.caminho_imagem);
+          if (src) icone.appendChild(el("img", { src: src, alt: no.nome, loading: "lazy" }));
+          tile.addEventListener("click", function () { if (src) window.open(src, "_blank"); });
+        } else {
+          icone.textContent = "▤";
+          tile.addEventListener("click", function () { abrirTexto(no); });
+        }
+        tile.appendChild(icone);
+        tile.appendChild(el("span", { "class": "pc-pasta-nome" }, no.nome));
+        grid.appendChild(tile);
+      });
+      if (!filhos.length) grid.appendChild(el("span", { "class": "pc-pasta-vazia" }, "(vazia)"));
+    }
+    render();
     return box;
   }
 
@@ -2198,7 +2409,8 @@
   }
 
   function computadorPage(appId) {
-    loadComputadorData().then(function (d) {
+    Promise.all([loadComputadorData(), loadPcArquivos()]).then(function (res) {
+      var d = res[0], fs = res[1];
       var pagina = el("div", { "class": "pc-page-wrap" });
       pagina.appendChild(buildPcRotateAviso());
 
@@ -2224,7 +2436,7 @@
       barra.appendChild(botoes);
       wrap.appendChild(barra);
 
-      wrap.appendChild(builder ? builder(d) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
+      wrap.appendChild(builder ? builder(d, fs) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
       var bezelApp = el("div", { "class": "pc-bezel" });
       bezelApp.appendChild(wrap);
       pagina.appendChild(bezelApp);

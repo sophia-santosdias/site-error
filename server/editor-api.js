@@ -346,6 +346,14 @@ const server = http.createServer(async function (req, res) {
       return sendJson(res, 200, { ok: true });
     }
 
+    // ---------- computador da Lorena: arquivos (público, só leitura por enquanto) ----------
+    if (pathname === "/api/public/pc-arquivos" && req.method === "GET") {
+      const r = await pool.query(
+        "select id, pasta_pai, nome, tipo, conteudo, caminho_imagem from pc_arquivos order by pasta_pai nulls first, ordem, nome"
+      );
+      return sendJson(res, 200, r.rows);
+    }
+
     // ---------- sincronizar capítulos com o GitHub ----------
     if (pathname === "/api/sync" && req.method === "POST") {
       if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });

@@ -77,3 +77,21 @@ create table if not exists views (
 );
 
 create index if not exists views_chapter_idx on views (chapter_id);
+
+-- ============================================================
+-- Computador da Lorena: sistema de arquivos simulado (terminal,
+-- gerenciador de arquivos e VS Code leem tudo daqui).
+-- ============================================================
+create table if not exists pc_arquivos (
+  id             bigserial primary key,
+  pasta_pai      bigint references pc_arquivos(id) on delete cascade,
+  nome           text    not null check (char_length(nome) between 1 and 80),
+  tipo           text    not null check (tipo in ('pasta', 'texto', 'imagem')),
+  conteudo       text,          -- usado quando tipo = 'texto'
+  caminho_imagem text,          -- usado quando tipo = 'imagem' (ex.: img/computador/fotos/x.jpg)
+  ordem          integer not null default 0,
+  created_at     timestamptz not null default now(),
+  constraint pc_arquivos_nome_unico_na_pasta unique (pasta_pai, nome)
+);
+
+create index if not exists pc_arquivos_pasta_idx on pc_arquivos (pasta_pai, ordem);
