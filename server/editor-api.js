@@ -354,6 +354,22 @@ const server = http.createServer(async function (req, res) {
       return sendJson(res, 200, r.rows);
     }
 
+    // ---------- computador da Lorena: diário (público, só leitura por enquanto) ----------
+    if (pathname === "/api/public/pc-diario" && req.method === "GET") {
+      const autores = (await pool.query("select id, nome from pc_diario_autores order by ordem, nome")).rows;
+      const entradas = (await pool.query(
+        "select id, autor_id, data, titulo, paginas from pc_diario_entradas order by autor_id, ordem"
+      )).rows;
+      const porAutor = {};
+      entradas.forEach(function (e) {
+        (porAutor[e.autor_id] = porAutor[e.autor_id] || []).push(e);
+      });
+      const resultado = autores.map(function (a) {
+        return { id: a.id, nome: a.nome, entradas: porAutor[a.id] || [] };
+      });
+      return sendJson(res, 200, resultado);
+    }
+
     // ---------- sincronizar capítulos com o GitHub ----------
     if (pathname === "/api/sync" && req.method === "POST") {
       if (!(await autorPorToken(getToken(req)))) return sendJson(res, 401, { erro: "não autorizada" });

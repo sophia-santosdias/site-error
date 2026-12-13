@@ -1845,9 +1845,34 @@ body.ig-modal-open { overflow: hidden; }
 .pc-arq-leitor-titulo { font-size: .85rem; color: var(--text); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
 .pc-arq-leitor-texto { margin: 0; font-size: .88rem; color: var(--text); white-space: pre-wrap; }
 
-/* editor de texto */
-.pc-editor-titulo { font-size: .82rem; color: var(--muted); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-.pc-editor-conteudo { margin: 0; font-size: .9rem; color: var(--text); white-space: pre-wrap; }
+/* diário (editor de texto): caderno com abas por pessoa, lista de entradas e páginas */
+.pc-diario { display: flex; flex-direction: column; }
+.pc-diario-abas { flex-shrink: 0; display: flex; gap: 4px; }
+.pc-diario-aba {
+  padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-bottom: 0;
+  border-radius: 6px 6px 0 0; color: var(--muted); font-family: var(--mono); font-size: .78rem; cursor: pointer;
+}
+.pc-diario-aba.ativa { background: #e8dcc0; color: #3a2e1f; }
+.pc-diario-corpo { flex: 1; min-height: 0; display: flex; gap: 14px; background: #e8dcc0; border-radius: 0 6px 6px 6px; padding: 14px; }
+.pc-diario-lista { width: 150px; flex-shrink: 0; overflow: auto; border-right: 2px dashed #b8a87c; padding-right: 10px; }
+.pc-diario-item { padding: 8px 6px; border-bottom: 1px solid #cbb98f; cursor: pointer; }
+.pc-diario-item.ativo { background: #fff6e0; }
+.pc-diario-item-data { display: block; font-size: .68rem; color: #8a7a55; font-family: var(--mono); }
+.pc-diario-item-titulo { display: block; font-size: .78rem; color: #3a2e1f; }
+.pc-diario-leitor { flex: 1; min-width: 0; overflow: auto; }
+.pc-diario-pagina { background: #fffaf0; border: 1px solid #cbb98f; border-radius: 4px; padding: 16px; min-height: 100%; }
+.pc-diario-texto {
+  margin: 0; font-family: "Comic Sans MS", var(--mono); font-size: .9rem;
+  color: #3a2e1f; white-space: pre-wrap; line-height: 1.6;
+}
+.pc-diario-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+.pc-diario-nav-btn {
+  width: 26px; height: 26px; border-radius: 50%; border: 1px solid #b8a87c; background: #fffaf0;
+  color: #3a2e1f; cursor: pointer;
+}
+.pc-diario-nav-btn:disabled { opacity: .35; cursor: default; }
+.pc-diario-nav-contador { font-family: var(--mono); font-size: .78rem; color: #6b5c3f; }
+.pc-diario-vazio { color: #6b5c3f; font-style: italic; font-size: .85rem; }
 
 /* navegador (Tor Browser) */
 .pc-navegador { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }

@@ -95,3 +95,21 @@ create table if not exists pc_arquivos (
 );
 
 create index if not exists pc_arquivos_pasta_idx on pc_arquivos (pasta_pai, ordem);
+
+-- Diario: abas por pessoa, cada uma com uma lista de entradas, cada entrada com paginas
+create table if not exists pc_diario_autores (
+  id    bigserial primary key,
+  nome  text    not null unique check (char_length(nome) between 1 and 40),
+  ordem integer not null default 0
+);
+
+create table if not exists pc_diario_entradas (
+  id       bigserial primary key,
+  autor_id bigint  not null references pc_diario_autores(id) on delete cascade,
+  data     text,                       -- ex.: "02-16-1996"
+  titulo   text    not null default '',
+  paginas  text[]  not null default '{}',
+  ordem    integer not null default 0
+);
+
+create index if not exists pc_diario_entradas_autor_idx on pc_diario_entradas (autor_id, ordem);

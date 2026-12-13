@@ -2045,11 +2045,20 @@
       });
   }
 
+  var _pcDiarioCache = null;
+  function loadPcDiario() {
+    if (_pcDiarioCache) return Promise.resolve(_pcDiarioCache);
+    return api("/api/public/pc-diario")
+      .then(function (r) { return r.json(); })
+      .catch(function () { return []; })
+      .then(function (autores) { _pcDiarioCache = autores; return autores; });
+  }
+
   var PC_APPS = [
-    { id: "terminal", nome: "Terminal", glifo: ">_", dica: "comandos: ls, cd, pwd, cat, whoami, clear, echo, mkdir, touch, rm, history, neofetch" },
+    { id: "terminal", nome: "Terminal", glifo: ">_", dica: "digite \"help\" dentro do terminal pra ver a lista de comandos" },
     { id: "vscode", nome: "VS Code", glifo: "{ }", dica: "clique num arquivo na lateral pra abrir ele" },
     { id: "arquivos", nome: "Arquivos", glifo: "▤", dica: "clique numa pasta pra entrar, num arquivo pra ler, ou em \"..\" pra voltar" },
-    { id: "editor", nome: "Editor de Texto", glifo: "✎", dica: "" },
+    { id: "editor", nome: "Editor de Texto", glifo: "✎", dica: "clique numa aba pra trocar de pessoa, e numa entrada da lista pra ler" },
     { id: "navegador", nome: "Tor Browser", glifo: "🧅", dica: "" }
   ];
 
@@ -2131,6 +2140,22 @@
     " /_-''    ''-_\\   Terminal: foot"
   ];
 
+  var PC_HELP = [
+    "ls        lista os arquivos e pastas da pasta atual",
+    "cd        entra numa pasta (cd .. volta, cd sozinho vai pra raiz)",
+    "pwd       mostra o caminho da pasta atual",
+    "cat       mostra o conteúdo de um arquivo de texto",
+    "whoami    mostra o usuário atual",
+    "clear     limpa a tela",
+    "echo      repete de volta o texto digitado",
+    "mkdir     cria uma pasta nova",
+    "touch     cria um arquivo de texto vazio",
+    "rm        apaga um arquivo ou pasta",
+    "history   mostra os comandos já digitados",
+    "neofetch  mostra informações do sistema",
+    "help      mostra esta lista"
+  ];
+
   function pcExecutar(fs, estado, linha) {
     var partes = linha.trim().split(/\s+/).filter(Boolean);
     var cmd = partes[0] || "";
@@ -2142,6 +2167,7 @@
     if (cmd === "echo") return [args.join(" ")];
     if (cmd === "history") return estado.historico.map(function (c, i) { return (i + 1) + "  " + c; });
     if (cmd === "neofetch") return PC_NEOFETCH.slice();
+    if (cmd === "help") return PC_HELP.slice();
     if (cmd === "ls") {
       var filhos = pcFsFilhos(fs, estado.cwdId);
       if (!filhos.length) return [];
@@ -2387,11 +2413,88 @@
     return box;
   }
 
-  function buildPcEditor(d) {
-    var e2 = d.editor || {};
-    var box = el("div", { "class": "pc-app pc-editor" });
-    box.appendChild(el("div", { "class": "pc-editor-titulo" }, e2.arquivo || "sem-titulo.txt"));
-    box.appendChild(el("pre", { "class": "pc-editor-conteudo" }, e2.conteudo || ""));
+  // Diário: abas por pessoa, lista de entradas, leitor com páginas (dados de server/seed-pc-diario.sql)
+  function buildPcEditor(d, fs, diario) {
+    var box = el("div", { "class": "pc-app pc-diario" });
+    var autores = diario || [];
+
+    var abas = el("div", { "class": "pc-diario-abas" });
+    var corpo = el("div", { "class": "pc-diario-corpo" });
+    var lista = el("div", { "class": "pc-diario-lista" });
+    var leitor = el("div", { "class": "pc-diario-leitor" });
+    corpo.appendChild(lista);
+    corpo.appendChild(leitor);
+    box.appendChild(abas);
+    box.appendChild(corpo);
+
+    var autorAtivo = autores[0] || null;
+    var entradaAtiva = null;
+    var paginaAtual = 0;
+
+    function renderLeitor() {
+      leitor.replaceChildren();
+      if (!entradaAtiva) {
+        leitor.appendChild(el("p", { "class": "pc-diario-vazio" }, "Selecione uma entrada ao lado."));
+        return;
+      }
+      var paginas = entradaAtiva.paginas || [];
+      var pagina = el("div", { "class": "pc-diario-pagina" });
+      pagina.appendChild(el("p", { "class": "pc-diario-texto" }, paginas[paginaAtual] || ""));
+      leitor.appendChild(pagina);
+
+      if (paginas.length > 1) {
+        var nav = el("div", { "class": "pc-diario-nav" });
+        var prev = el("button", { type: "button", "class": "pc-diario-nav-btn" }, "◄");
+        var cont = el("span", { "class": "pc-diario-nav-contador" }, (paginaAtual + 1) + "/" + paginas.length);
+        var next = el("button", { type: "button", "class": "pc-diario-nav-btn" }, "►");
+        prev.disabled = paginaAtual === 0;
+        next.disabled = paginaAtual >= paginas.length - 1;
+        prev.addEventListener("click", function () { paginaAtual--; renderLeitor(); });
+        next.addEventListener("click", function () { paginaAtual++; renderLeitor(); });
+        nav.appendChild(prev);
+        nav.appendChild(cont);
+        nav.appendChild(next);
+        leitor.appendChild(nav);
+      }
+    }
+
+    function renderLista() {
+      lista.replaceChildren();
+      var entradas = (autorAtivo && autorAtivo.entradas) || [];
+      if (!entradas.length) { lista.appendChild(el("p", { "class": "pc-diario-vazio" }, "(sem entradas)")); return; }
+      entradas.forEach(function (e) {
+        var item = el("div", { "class": "pc-diario-item" + (entradaAtiva === e ? " ativo" : "") });
+        item.appendChild(el("span", { "class": "pc-diario-item-data" }, e.data || ""));
+        item.appendChild(el("span", { "class": "pc-diario-item-titulo" }, e.titulo || "(sem título)"));
+        item.addEventListener("click", function () {
+          entradaAtiva = e;
+          paginaAtual = 0;
+          renderLista();
+          renderLeitor();
+        });
+        lista.appendChild(item);
+      });
+    }
+
+    function renderAbas() {
+      abas.replaceChildren();
+      autores.forEach(function (a) {
+        var aba = el("button", { type: "button", "class": "pc-diario-aba" + (autorAtivo === a ? " ativa" : "") }, a.nome);
+        aba.addEventListener("click", function () {
+          autorAtivo = a;
+          entradaAtiva = null;
+          paginaAtual = 0;
+          renderAbas();
+          renderLista();
+          renderLeitor();
+        });
+        abas.appendChild(aba);
+      });
+    }
+
+    renderAbas();
+    renderLista();
+    renderLeitor();
     return box;
   }
 
@@ -2425,7 +2528,7 @@
   // ---------- gerenciador de janelas do computador (só fora do celular) ----------
   var PC_JANELA_MIN_W = 260, PC_JANELA_MIN_H = 180;
 
-  function criarGerenciadorJanelas(desktopEl, d, fs) {
+  function criarGerenciadorJanelas(desktopEl, d, fs, diario) {
     var janelas = {}; // appId -> estado da janela
     var zTopo = 10;
     var taskbar = desktopEl.querySelector(".pc-bar-janelas");
@@ -2493,7 +2596,7 @@
       janela.appendChild(barra);
 
       var corpo = el("div", { "class": "pc-win-corpo" });
-      corpo.appendChild(builder ? builder(d, fs) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
+      corpo.appendChild(builder ? builder(d, fs, diario) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
       janela.appendChild(corpo);
 
       var alca = el("div", { "class": "pc-win-resize", "aria-hidden": "true" });
@@ -2574,8 +2677,8 @@
   }
 
   function computadorPage(appId) {
-    Promise.all([loadComputadorData(), loadPcArquivos()]).then(function (res) {
-      var d = res[0], fs = res[1];
+    Promise.all([loadComputadorData(), loadPcArquivos(), loadPcDiario()]).then(function (res) {
+      var d = res[0], fs = res[1], diario = res[2];
       var pagina = el("div", { "class": "pc-page-wrap" });
       pagina.appendChild(buildPcRotateAviso());
 
@@ -2588,7 +2691,7 @@
         pagina.appendChild(bezelDesktop);
         view.replaceChildren(pagina);
         window.scrollTo(0, 0);
-        gerenciador = criarGerenciadorJanelas(desktopEl, d, fs);
+        gerenciador = criarGerenciadorJanelas(desktopEl, d, fs, diario);
         return;
       }
       var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
@@ -2612,7 +2715,7 @@
       barra.appendChild(botoes);
       wrap.appendChild(barra);
 
-      wrap.appendChild(builder ? builder(d, fs) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
+      wrap.appendChild(builder ? builder(d, fs, diario) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
       var bezelApp = el("div", { "class": "pc-bezel" });
       bezelApp.appendChild(wrap);
       pagina.appendChild(bezelApp);
