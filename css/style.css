@@ -1646,19 +1646,15 @@ body.ig-modal-open { overflow: hidden; }
   width: 100%; aspect-ratio: 16 / 9; max-height: min(78vh, 640px); margin: 0 auto;
   border-radius: 1px;
   background: radial-gradient(ellipse at center, #0d2a16 0%, #06140a 75%, #020603 100%);
-  box-shadow: inset 0 0 60px rgba(0, 0, 0, .85), inset 0 0 8px rgba(80, 255, 120, .08);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .7);
   overflow: hidden;
   color: #63ff8a;
-  text-shadow: 0 0 4px rgba(99, 255, 138, .7), 0 0 12px rgba(99, 255, 138, .35);
+  text-shadow: 0 0 1px rgba(99, 255, 138, .5);
 }
 .pc-screen { font-family: var(--mono); }
 .pc-desktop::before, .pc-screen::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
-  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, .28) 3px);
-}
-.pc-desktop::after, .pc-screen::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  background: linear-gradient(115deg, rgba(255, 255, 255, .03) 0%, rgba(255, 255, 255, 0) 35%);
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 3px, rgba(0, 0, 0, .12) 4px);
 }
 
 .pc-sair {
@@ -1751,17 +1747,17 @@ body.ig-modal-open { overflow: hidden; }
 .pc-janela-botao:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
 .pc-janela-botao.pc-janela-fechar:hover { background: #c0392b; color: #fff; }
 
-/* terminal */
-.pc-terminal { display: flex; flex-direction: column; font-size: .88rem; color: var(--code); line-height: 1.6; }
+/* terminal (verde fixo do CRT, não segue o tema do site, pra sempre ficar legível) */
+.pc-terminal { display: flex; flex-direction: column; font-size: .88rem; color: #63ff8a; line-height: 1.6; }
 .pc-term-saida { flex: 1; min-height: 0; overflow: auto; }
 .pc-term-line { white-space: pre-wrap; }
-.pc-term-prompt { color: var(--code); font-weight: 700; white-space: pre; }
-.pc-term-cmd { color: var(--text); }
-.pc-term-out { margin: 0 0 .6em; color: var(--muted); white-space: pre-wrap; font-family: var(--mono); }
+.pc-term-prompt { color: #9dffb8; font-weight: 700; white-space: pre; }
+.pc-term-cmd { color: #63ff8a; }
+.pc-term-out { margin: 0 0 .6em; color: #4ca868; white-space: pre-wrap; font-family: var(--mono); }
 .pc-term-input-line { display: flex; align-items: center; flex-shrink: 0; }
 .pc-term-input {
   flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
-  color: var(--text); font-family: var(--mono); font-size: inherit; caret-color: var(--code);
+  color: #63ff8a; font-family: var(--mono); font-size: inherit; caret-color: #9dffb8;
 }
 
 /* vscode */
