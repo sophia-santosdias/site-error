@@ -1,40 +1,141 @@
-/* Página inicial (lista de histórias): visual neutro e independente do tema do Error.
-   Segue o modo claro/escuro do sistema do leitor. */
+/* Página inicial (Tresvariótecaverso): sempre preta com texto branco,
+   independente do modo claro/escuro do sistema e do tema das histórias. */
 :root {
-  color-scheme: light dark;
-  --bg: #fafaf8; --surface: #ffffff; --text: #1f2328; --muted: #656d76;
-  --border: #e3e1dc; --accent: #3b5bdb;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15161a; --surface: #1d1f24; --text: #e8e6e3; --muted: #9aa0a6;
-    --border: #2b2e35; --accent: #8fa8ff;
-  }
+  color-scheme: dark;
+  --bg: #000; --text: #fff; --muted: #d6d6d6; --line: rgba(255, 255, 255, .4);
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--sans); font-weight: 300;
   font-size: 17px; line-height: 1.6;
 }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.hub { max-width: 640px; margin: 0 auto; padding: 56px 20px 72px; }
-.hub-title { font-size: clamp(2rem, 7vw, 2.6rem); font-weight: 700; line-height: 1.15; margin: 0 0 6px; }
-.hub-sub { margin: 0 0 32px; color: var(--muted); }
-
-.story-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.story-card {
-  display: flex; flex-direction: column; gap: 6px; padding: 18px 20px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  color: var(--text); text-decoration: none;
-  transition: border-color .15s, transform .15s;
+/* Grão leve sobre o preto: só CSS (SVG embutido), estático, sem capturar cliques. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: .07; background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-a.story-card:hover, a.story-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
-.story-card-name { font-size: 1.25rem; font-weight: 700; }
-.story-card-desc { color: var(--muted); font-size: .95rem; }
-.story-card-go { color: var(--accent); font-size: .9rem; font-weight: 600; }
-.story-card--soon { opacity: .6; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
-@media (prefers-reduced-motion: reduce) { .story-card { transition: none; } }
+/* Layout em três faixas: cabeçalho, pôsteres e uma faixa vazia IGUAL à do cabeçalho.
+   Como as duas faixas têm a mesma altura, os pôsteres ficam no meio exato da tela
+   (vertical e horizontal). O tamanho do pôster (--pw) vem primeiro; o que sobra da altura
+   da tela é dividido entre as duas faixas (--head), e o título (--u) se ajusta para caber nela. */
+.hub {
+  --vh: 100vh;
+  --pw: clamp(120px, min(15vw, 30vh), 300px);   /* largura de cada pôster */
+  --rg: max(20px, 3.5vh);                        /* espaço entre cabeçalho e pôsteres (e embaixo) */
+  --base: calc((var(--vh) - 48px - var(--pw) * 4 / 3 - var(--rg) * 2) / 2);
+  --drop: calc(var(--vh) * .09);                 /* quanto os pôsteres descem abaixo do meio da tela */
+  --head: calc(var(--base) + var(--drop));       /* faixa de cima (cabeçalho), maior */
+  --foot: max(0px, calc(var(--base) - var(--drop))); /* faixa de baixo (vazia), menor */
+  --u: max(5px, min(.85vw, 11px, calc(var(--head) / 30)));
+  position: relative; z-index: 1;
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 24px;
+  min-height: var(--vh);
+  display: grid; grid-template-rows: var(--head) auto var(--foot);
+  row-gap: var(--rg);
+  justify-items: center; align-content: center;
+}
+@supports (height: 100dvh) { .hub { --vh: 100dvh; } }
+
+.hub-head {
+  grid-row: 1; width: 100%; height: var(--head);
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  padding-bottom: calc(var(--u) * 1); text-align: center;
+}
+/* Bloco do título: a frase em curva fica presa a ele, sempre à mesma distância. */
+.hub-titles { position: relative; }
+.hub-head h1, .hub-head p { margin: 0; }
+
+/* Frase parada: sobe pela lateral, faz uma curva grande e termina reta por cima do "T". */
+.hub-corner {
+  position: absolute; left: calc(var(--u) * -19.2); top: calc(var(--u) * -6.5);
+  width: calc(var(--u) * 32); height: auto; pointer-events: none; overflow: visible;
+}
+.hub-corner-text { fill: var(--text); font-family: var(--sans); font-weight: 300; font-size: 29px; letter-spacing: .01em; }
+
+/* A frase em texto normal fica só para leitores de tela (a do SVG é decorativa). */
+.hub-tag {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.hub-title {
+  font-family: var(--display); font-weight: 300; line-height: 1; letter-spacing: -.01em;
+  font-size: calc(var(--u) * 8.2);
+}
+.hub-t { font-weight: 800; font-size: 1.75em; line-height: .8; letter-spacing: 0; }
+/* O seletor longo é de propósito: precisa vencer o "margin: 0" de .hub-head p. */
+.hub-head .hub-sub {
+  margin: calc(var(--u) * 6) 0 0;
+  font-size: calc(var(--u) * 2.7); font-weight: 300; letter-spacing: .02em; line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Pôsteres (centro da tela). */
+.works {
+  grid-row: 2; list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 28px calc(var(--pw) * .14); align-items: flex-start;
+}
+.work {
+  --tilt: 0; --tilt-k: 1; --glow: rgba(255, 255, 255, .3);
+  width: var(--pw);
+  transform: rotate(calc(var(--tilt) * var(--tilt-k) * 1deg));
+  transition: transform .25s ease;
+}
+.work:nth-child(1) { --tilt: -2.5; }
+.work:nth-child(2) { --tilt: 2; }
+.work:nth-child(3) { --tilt: -1.2; }
+.work--error { --glow: rgba(61, 220, 132, .55); }
+.work--espatodea { --glow: rgba(255, 138, 60, .55); }
+
+.work-link { display: block; }
+.work-cover {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 2px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .7);
+  transition: filter .25s ease, box-shadow .25s ease;
+}
+/* Só apaga as capas onde existe hover; no toque elas ficam acesas. */
+@media (hover: hover) {
+  .work-cover { filter: brightness(.72); }
+}
+.work:hover, .work:focus-within { transform: rotate(0) translateY(-4px); }
+.work:hover .work-cover, .work:focus-within .work-cover {
+  filter: brightness(1);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .75), 0 0 34px var(--glow);
+}
+
+/* "Em breve": discreto, tracejado sobre o preto. */
+.work-soon {
+  aspect-ratio: 3 / 4; display: grid; place-items: center;
+  border: 1px dashed var(--line); border-radius: 2px;
+  color: var(--text); font-size: 1.4rem; text-align: center;
+}
+
+/* Telas estreitas: o conjunto todo fica no meio da tela, o nome quebra em duas linhas
+   (Tresvarió / tecaverso) e a frase em curva ocupa uma coluna à esquerda. */
+@media (max-width: 860px) {
+  /* Mesma ideia do desktop: faixa de cima (cabeçalho) e faixa de baixo (vazia) iguais, pôsteres no meio. */
+  .hub { grid-template-rows: 1.5fr auto 1fr; row-gap: 8vw; align-content: stretch; padding: 36px 20px; }
+  .hub-head { height: auto; align-self: end; display: block; width: 100%; padding-bottom: 0; }
+  /* Recuo igual dos dois lados (título centralizado); a curva fica na coluna da esquerda e no topo. */
+  .hub-titles { display: block; padding: 22vw 11vw 0; min-height: 62vw; }
+  .hub-corner { right: auto; left: 0; top: 0; width: 66vw; }
+  .hub-title { font-size: 12.5vw; }
+  .hub-head .hub-sub { margin: 7vw -6vw 0; font-size: 4.7vw; text-wrap: balance; }
+  /* Os três pôsteres cabem numa fileira só. */
+  .works { flex-wrap: nowrap; gap: 12px; width: 100%; }
+  .work { --tilt-k: .5; flex: 0 0 auto; width: min(calc((100% - 24px) / 3), 170px); }
+  .work-soon { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work { --tilt-k: 0; transition: none; }
+  .work:hover, .work:focus-within { transform: none; }
+  .work-cover { transition: none; }
+}

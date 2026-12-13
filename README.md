@@ -1,9 +1,10 @@
 # Site de leitura de histórias
 
-Site estático (HTML/CSS/JS puro) para publicar no GitHub Pages. A página inicial (`index.html`) lista as histórias; cada uma vive na sua pasta.
+Site estático (HTML/CSS/JS puro) para publicar no GitHub Pages. A página inicial (`index.html`, "Tresvariótecaverso") mostra as capas das histórias; cada uma vive na sua pasta.
 
 ## Estrutura
-    index.html          página inicial (links para as histórias)
+    index.html          página inicial (capas com link para as histórias)
+    img/capas/          capas exibidas na página inicial
     css/, js/app.js     código compartilhado por todas as histórias
     js/config.js        config compartilhada (autora, Supabase)
     error/              história "Error 404" (com a animação de intro 404)
@@ -14,7 +15,7 @@ Cada pasta de história contém: `index.html`, `story.js` (título, sinopse, `id
 ## Adicionar uma nova história
 1. Copie a pasta `espatodea/` para `minha-historia/` e edite `story.js` (use um `idPrefix` único, ex.: `"minha-"`, para separar comentários/reações/leituras no Supabase e o progresso de leitura).
 2. Ajuste o `<title>` e o texto do `.brand` no `index.html` da pasta.
-3. Adicione um card em `index.html` (raiz) apontando para `minha-historia/`.
+3. Suba a capa em `img/capas/` (ex.: `minha-historia.jpg`, proporção 3:4) e adicione um item `<li class="work work--minha">` em `index.html` (raiz), copiando o de uma obra existente: o link aponta para `minha-historia/` e o `alt` da imagem leva o nome da história. A cor do brilho no hover vem da variável `--glow` (defina em `css/hub.css`, como em `.work--error`). Para um item "Em breve", use o bloco `.work--soon`.
 
 ## Adicionar um capítulo
 1. Crie `<historia>/chapters/03.txt` com o texto. Parágrafos são separados por linha em branco; `---` sozinho vira separador de cena; `*itálico*` e `**negrito**` funcionam.
