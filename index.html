@@ -14,7 +14,7 @@
 </head>
 <body>
 
-  <!-- Chuva de números binários (só aparece quando a sinopse do Error 404 está aberta). -->
+  <!-- Chuva de números binários (só nos banners com data-rain, enquanto o painel está aberto). -->
   <canvas id="hub-rain" class="hub-rain" aria-hidden="true"></canvas>
 
   <main class="hub">
@@ -32,12 +32,13 @@
     </header>
 
     <ul class="works">
-      <li class="work work--error">
+      <!-- data-story: arquivo com título e sinopse da obra. data-rain: este banner faz chover binários. -->
+      <li class="work work--error" data-story="error/story.js" data-rain>
         <a class="work-link" href="error/">
           <img class="work-cover" src="img/capas/error-404.jpg" alt="Error 404" width="300" height="400">
         </a>
       </li>
-      <li class="work work--espatodea">
+      <li class="work work--espatodea" data-story="espatodea/story.js">
         <a class="work-link" href="espatodea/">
           <img class="work-cover" src="img/capas/espatodea.jpg" alt="Espatódea" width="300" height="400">
         </a>
@@ -48,16 +49,15 @@
     </ul>
   </main>
 
-  <!-- Sinopse do Error 404: texto preenchido por js/hub.js a partir de error/story.js. No computador abre ao passar o mouse; no celular, ao tocar na capa. -->
-  <section id="sinopse-error" class="synopsis" aria-hidden="true" aria-labelledby="sinopse-error-titulo">
-    <h2 id="sinopse-error-titulo" class="synopsis-title"></h2>
+  <!-- Painel único, preenchido por js/hub.js com os dados do banner ativo. No computador abre ao passar o mouse (se houver sinopse); no celular, ao tocar na capa. -->
+  <section id="synopsis" class="synopsis" aria-hidden="true" aria-labelledby="synopsis-titulo">
+    <h2 id="synopsis-titulo" class="synopsis-title"></h2>
     <div class="synopsis-body"></div>
     <div class="synopsis-actions">
       <a class="synopsis-confirm" href="error/">Confirmar leitura</a>
     </div>
   </section>
 
-  <script src="error/story.js"></script>
   <script src="js/hub.js"></script>
 </body>
 </html>
