@@ -2548,12 +2548,32 @@
     });
   }
 
+  // Tela cheia de verdade (esconde a barra do próprio navegador), não só o CSS da página.
+  // Precisa de gesto do usuário pra funcionar; se o navegador recusar, ignora silenciosamente.
+  // iPhone (Safari) não permite isso fora de vídeo — limitação da Apple, sem contorno.
+  function pcFullscreenEnter() {
+    var raiz = document.documentElement;
+    try {
+      if (raiz.requestFullscreen) raiz.requestFullscreen().catch(function () {});
+      else if (raiz.webkitRequestFullscreen) raiz.webkitRequestFullscreen();
+    } catch (e) {}
+  }
+  function pcFullscreenExit() {
+    try {
+      if (!document.fullscreenElement) return;
+      if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (e) {}
+  }
+
   // ---------- roteamento ----------
   function route() {
     updateMobileBar();
     var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
     view.classList.toggle("pc-page", !!mPc);
     document.body.classList.toggle("pc-fullscreen", !!mPc);
+    if (mPc) { if (!document.fullscreenElement) pcFullscreenEnter(); }
+    else { pcFullscreenExit(); }
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
     if (mPc) { computadorPage(mPc[1] || null); return; }
