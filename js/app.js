@@ -2038,6 +2038,7 @@
 
   function buildPcDesktop() {
     var wrap = el("div", { "class": "pc-desktop" });
+    wrap.appendChild(el("a", { href: "#/", "class": "pc-sair", "aria-label": "Sair do computador" }, "×"));
     var icons = el("div", { "class": "pc-icons" });
     PC_APPS.forEach(function (app) {
       var icon = el("a", { "class": "pc-icon", href: "#/computador/" + app.id });
@@ -2191,7 +2192,7 @@
   function buildPcRotateAviso() {
     var aviso = el("div", { "class": "pc-rotate-aviso" });
     aviso.appendChild(el("div", { "class": "pc-rotate-icone", "aria-hidden": "true" }, "⟳"));
-    aviso.appendChild(el("p", null, "Gire o celular pra usar o computador da Lorena"));
+    aviso.appendChild(el("p", null, "Para melhor experiência no celular, vire a tela"));
     return aviso;
   }
 
@@ -2552,6 +2553,7 @@
     updateMobileBar();
     var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
     view.classList.toggle("pc-page", !!mPc);
+    document.body.classList.toggle("pc-fullscreen", !!mPc);
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
     if (mPc) { computadorPage(mPc[1] || null); return; }
