@@ -2190,16 +2190,6 @@
     var estado = { cwdId: null, historico: [] };
     function linhaPrompt() { return "lorena@archlinux:" + pcFsCaminho(fs, estado.cwdId) + "$ "; }
 
-    function escreverComando(texto) {
-      var l = el("div", { "class": "pc-term-line" });
-      l.appendChild(el("span", { "class": "pc-term-prompt" }, linhaPrompt()));
-      l.appendChild(el("span", { "class": "pc-term-cmd" }, texto));
-      saida.appendChild(l);
-    }
-    function escreverSaida(linhas) {
-      linhas.forEach(function (texto) { saida.appendChild(el("pre", { "class": "pc-term-out" }, texto)); });
-    }
-
     var formLinha = el("div", { "class": "pc-term-line pc-term-input-line" });
     var promptEl = el("span", { "class": "pc-term-prompt" }, linhaPrompt());
     var input = el("input", {
@@ -2208,20 +2198,31 @@
     });
     formLinha.appendChild(promptEl);
     formLinha.appendChild(input);
-    box.appendChild(formLinha);
-    box.appendChild(el("p", { "class": "pc-term-ajuda" }, "comandos: ls, cd, pwd, cat, whoami, clear, echo, mkdir, touch, rm, history, neofetch"));
+
+    // a linha de digitar fica sempre como a última da saída, como um terminal de verdade
+    saida.appendChild(el("pre", { "class": "pc-term-out" }, "comandos: ls, cd, pwd, cat, whoami, clear, echo, mkdir, touch, rm, history, neofetch"));
+    saida.appendChild(formLinha);
 
     var historicoIdx = -1;
     input.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         var texto = input.value;
         input.value = "";
-        escreverComando(texto);
+
+        var linhaFeita = el("div", { "class": "pc-term-line" });
+        linhaFeita.appendChild(el("span", { "class": "pc-term-prompt" }, linhaPrompt()));
+        linhaFeita.appendChild(el("span", { "class": "pc-term-cmd" }, texto));
+        saida.insertBefore(linhaFeita, formLinha);
+
         if (texto.trim()) estado.historico.push(texto.trim());
         historicoIdx = estado.historico.length;
         var resultado = pcExecutar(fs, estado, texto);
-        if (estado.limpar) { saida.replaceChildren(); estado.limpar = false; }
-        else escreverSaida(resultado);
+        if (estado.limpar) {
+          saida.replaceChildren(formLinha);
+          estado.limpar = false;
+        } else {
+          resultado.forEach(function (l) { saida.insertBefore(el("pre", { "class": "pc-term-out" }, l), formLinha); });
+        }
         promptEl.textContent = linhaPrompt();
         saida.scrollTop = saida.scrollHeight;
       } else if (e.key === "ArrowUp") {
