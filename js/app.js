@@ -2010,6 +2010,159 @@
     });
   }
 
+  // ---------- Computador da Lorena (desktop Arch Linux simulado) ----------
+  // Conteúdo real (comandos do terminal, arquivos, textos, página do navegador) vem de
+  // error/computador.json — o que está aqui é só a moldura; o texto de cada app é dela.
+  var _pcCache = null;
+  function loadComputadorData() {
+    if (_pcCache) return Promise.resolve(_pcCache);
+    return fetch("computador.json" + _bv)
+      .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+      .then(function (d) { _pcCache = d; return d; })
+      .catch(function () { return {}; });
+  }
+
+  var PC_APPS = [
+    { id: "terminal", nome: "Terminal", glifo: ">_" },
+    { id: "vscode", nome: "VS Code", glifo: "{ }" },
+    { id: "arquivos", nome: "Arquivos", glifo: "▤" },
+    { id: "editor", nome: "Editor de Texto", glifo: "✎" },
+    { id: "navegador", nome: "Tor Browser", glifo: "🧅" }
+  ];
+
+  function pcClock() {
+    var d = new Date();
+    function dois(n) { return String(n).padStart(2, "0"); }
+    return dois(d.getHours()) + ":" + dois(d.getMinutes());
+  }
+
+  function buildPcDesktop() {
+    var wrap = el("div", { "class": "pc-desktop" });
+    var icons = el("div", { "class": "pc-icons" });
+    PC_APPS.forEach(function (app) {
+      var icon = el("a", { "class": "pc-icon", href: "#/computador/" + app.id });
+      icon.appendChild(el("span", { "class": "pc-icon-glyph" }, app.glifo));
+      icon.appendChild(el("span", { "class": "pc-icon-label" }, app.nome));
+      icons.appendChild(icon);
+    });
+    wrap.appendChild(icons);
+
+    var bar = el("div", { "class": "pc-bar" });
+    bar.appendChild(el("span", { "class": "pc-bar-user" }, "lorena@archlinux"));
+    bar.appendChild(el("span", { "class": "pc-bar-clock" }, pcClock()));
+    wrap.appendChild(bar);
+
+    return wrap;
+  }
+
+  function buildPcTerminal(d) {
+    var t = d.terminal || {};
+    var prompt = (t.usuario || "lorena") + "@" + (t.host || "archlinux");
+    var box = el("div", { "class": "pc-app pc-terminal" });
+    (t.linhas || []).forEach(function (linha) {
+      var l = el("div", { "class": "pc-term-line" });
+      l.appendChild(el("span", { "class": "pc-term-prompt" }, prompt + " $ "));
+      l.appendChild(el("span", { "class": "pc-term-cmd" }, linha.comando || ""));
+      box.appendChild(l);
+      if (linha.saida) box.appendChild(el("pre", { "class": "pc-term-out" }, linha.saida));
+    });
+    var cursor = el("div", { "class": "pc-term-line" });
+    cursor.appendChild(el("span", { "class": "pc-term-prompt" }, prompt + " $ "));
+    cursor.appendChild(el("span", { "class": "pc-term-cursor" }));
+    box.appendChild(cursor);
+    return box;
+  }
+
+  function buildPcVscode(d) {
+    var v = d.vscode || {};
+    var arquivos = v.arquivos || [];
+    var box = el("div", { "class": "pc-app pc-vscode" });
+
+    var sidebar = el("div", { "class": "pc-vscode-sidebar" });
+    sidebar.appendChild(el("div", { "class": "pc-vscode-projeto" }, v.projeto || "projeto"));
+    var lista = el("ul", { "class": "pc-vscode-files" });
+    arquivos.forEach(function (f, i) {
+      lista.appendChild(el("li", { "class": "pc-vscode-file" + (i === 0 ? " ativo" : "") }, f.nome));
+    });
+    sidebar.appendChild(lista);
+    box.appendChild(sidebar);
+
+    var main = el("div", { "class": "pc-vscode-main" });
+    var primeiro = arquivos[0];
+    if (primeiro) {
+      main.appendChild(el("div", { "class": "pc-vscode-tab" }, primeiro.nome));
+      main.appendChild(el("pre", { "class": "pc-vscode-code" }, primeiro.conteudo || ""));
+    }
+    box.appendChild(main);
+    return box;
+  }
+
+  function buildPcArquivos(d) {
+    var a = d.arquivos || {};
+    var box = el("div", { "class": "pc-app pc-arquivos" });
+    (a.pastas || []).forEach(function (pasta) {
+      var secao = el("div", { "class": "pc-pasta" });
+      secao.appendChild(el("div", { "class": "pc-pasta-nome" }, pasta.nome));
+      var itens = el("div", { "class": "pc-pasta-itens" });
+      var lista = pasta.itens || [];
+      lista.forEach(function (item) {
+        itens.appendChild(el("span", { "class": "pc-arquivo-item" }, item.nome));
+      });
+      if (!lista.length) itens.appendChild(el("span", { "class": "pc-pasta-vazia" }, "(vazia)"));
+      secao.appendChild(itens);
+      box.appendChild(secao);
+    });
+    return box;
+  }
+
+  function buildPcEditor(d) {
+    var e2 = d.editor || {};
+    var box = el("div", { "class": "pc-app pc-editor" });
+    box.appendChild(el("div", { "class": "pc-editor-titulo" }, e2.arquivo || "sem-titulo.txt"));
+    box.appendChild(el("pre", { "class": "pc-editor-conteudo" }, e2.conteudo || ""));
+    return box;
+  }
+
+  function buildPcNavegador(d) {
+    var n = d.navegador || {};
+    var box = el("div", { "class": "pc-app pc-navegador" });
+    var barra = el("div", { "class": "pc-nav-barra" });
+    barra.appendChild(el("span", { "class": "pc-nav-cadeado" }, "🧅"));
+    barra.appendChild(el("span", { "class": "pc-nav-url" }, n.url || ""));
+    box.appendChild(barra);
+    var pagina = el("div", { "class": "pc-nav-pagina" });
+    if (n.titulo) pagina.appendChild(el("h2", null, n.titulo));
+    pagina.appendChild(el("p", null, n.conteudo || ""));
+    box.appendChild(pagina);
+    return box;
+  }
+
+  var PC_BUILDERS = {
+    terminal: buildPcTerminal, vscode: buildPcVscode, arquivos: buildPcArquivos,
+    editor: buildPcEditor, navegador: buildPcNavegador
+  };
+
+  function computadorPage(appId) {
+    loadComputadorData().then(function (d) {
+      if (!appId) {
+        document.title = "Computador · " + cfg.title;
+        view.replaceChildren(buildPcDesktop());
+        window.scrollTo(0, 0);
+        return;
+      }
+      var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
+      document.title = (app ? app.nome : "Computador") + " · " + cfg.title;
+      var builder = PC_BUILDERS[appId];
+      var wrap = el("div", { "class": "pc-screen" });
+      var topo = el("div", { "class": "pc-app-topo" });
+      topo.appendChild(el("a", { href: "#/computador", "class": "pc-voltar" }, "← área de trabalho"));
+      wrap.appendChild(topo);
+      wrap.appendChild(builder ? builder(d) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
+      view.replaceChildren(wrap);
+      window.scrollTo(0, 0);
+    });
+  }
+
   // ::: perfil ig01 ig03 ig02   (prévia do perfil com a grade; sem ids mostra todos os posts)
   function renderIgPerfilBlock(title, inner, igData) {
     if (!igData || !igData.posts) return null;
@@ -2308,12 +2461,15 @@
     var mbHome  = document.getElementById("mb-home");
     var mbChars = document.getElementById("mb-chars");
     var mbIg = document.getElementById("mb-ig");
+    var mbPc = document.getElementById("mb-pc");
     if (!mbHome) return;
     var isChars = location.hash === "#/personagens";
     var isIg = location.hash === "#/instagram";
-    mbHome.classList.toggle("active", !isChars && !isIg);
+    var isPc = /^#\/computador/.test(location.hash);
+    mbHome.classList.toggle("active", !isChars && !isIg && !isPc);
     if (mbChars) mbChars.classList.toggle("active", isChars);
     if (mbIg) mbIg.classList.toggle("active", isIg);
+    if (mbPc) mbPc.classList.toggle("active", isPc);
   }
 
   var mbTheme = document.getElementById("mb-theme-toggle");
@@ -2332,6 +2488,8 @@
     updateMobileBar();
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
+    var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
+    if (mPc) { computadorPage(mPc[1] || null); return; }
     var m = location.hash.match(/^#\/cap\/([\w-]+)$/);
     if (m) chapterPage(m[1]); else home();
   }

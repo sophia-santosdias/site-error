@@ -1,0 +1,32 @@
+{
+  "terminal": {
+    "usuario": "lorena",
+    "host": "archlinux",
+    "linhas": [
+      { "comando": "PLACEHOLDER-comando-1", "saida": "PLACEHOLDER — trocar pela saída real do comando" },
+      { "comando": "PLACEHOLDER-comando-2", "saida": "" }
+    ]
+  },
+  "vscode": {
+    "projeto": "PLACEHOLDER-projeto",
+    "arquivos": [
+      { "nome": "PLACEHOLDER.py", "conteudo": "# PLACEHOLDER — trocar pelo código/conteúdo real" }
+    ]
+  },
+  "arquivos": {
+    "pastas": [
+      { "nome": "Documentos", "itens": [] },
+      { "nome": "Downloads", "itens": [] },
+      { "nome": "Imagens", "itens": [] }
+    ]
+  },
+  "editor": {
+    "arquivo": "PLACEHOLDER.txt",
+    "conteudo": "PLACEHOLDER — trocar pelo texto real que a Lorena escreveu"
+  },
+  "navegador": {
+    "url": "PLACEHOLDER.onion",
+    "titulo": "PLACEHOLDER",
+    "conteudo": "PLACEHOLDER — trocar pelo conteúdo real da página"
+  }
+}

@@ -1603,6 +1603,7 @@ body.ig-modal-open { overflow: hidden; }
   .ig-profile { gap: 16px; }
   .ig-profile-avatar { width: 76px; height: 76px; }
   .btn[href="#/instagram"] { display: none; }
+  .btn[href="#/computador"] { display: none; }
 }
 
 /* ---------- foto normal nas mensagens: [foto caminho] legenda ---------- */
@@ -1626,5 +1627,86 @@ body.ig-modal-open { overflow: hidden; }
 .wa-msg-photo.wa-photo-only .wa-time {
   position: absolute; right: 9px; bottom: 7px; margin: 0; padding: 1px 6px;
   background: rgba(0, 0, 0, .45); border-radius: 8px; color: #fff; opacity: 1;
+}
+
+/* ---------- Computador da Lorena (desktop Arch Linux simulado) ---------- */
+.pc-desktop, .pc-screen {
+  position: relative; min-height: 60vh; background: var(--strip);
+  border: 1px solid var(--border); border-radius: 10px; margin: 1.4em 0;
+}
+.pc-desktop { padding: 28px 20px 60px; }
+.pc-screen { padding: 16px; font-family: var(--mono); }
+
+.pc-icons { display: flex; flex-direction: column; gap: 20px; width: fit-content; }
+.pc-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 76px; text-decoration: none; color: var(--text); padding: 6px; border-radius: 6px;
+}
+.pc-icon:hover, .pc-icon:focus-visible { background: rgba(255, 255, 255, .06); }
+.pc-icon-glyph {
+  font-family: var(--mono); font-size: 1.3rem; line-height: 1;
+  width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--code);
+}
+.pc-icon-label { font-family: var(--mono); font-size: .72rem; text-align: center; }
+
+.pc-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center;
+  justify-content: space-between; padding: 8px 16px; background: var(--surface);
+  border-top: 1px solid var(--border); border-radius: 0 0 10px 10px;
+  font-family: var(--mono); font-size: .8rem;
+}
+.pc-bar-user { color: var(--code); }
+.pc-bar-clock { color: var(--muted); }
+
+.pc-app-topo { margin-bottom: 14px; }
+.pc-voltar { font-family: var(--mono); font-size: .82rem; color: var(--muted); text-decoration: none; }
+.pc-voltar:hover { color: var(--accent); }
+
+/* terminal */
+.pc-terminal { font-size: .88rem; color: var(--code); line-height: 1.6; }
+.pc-term-line { white-space: pre-wrap; }
+.pc-term-prompt { color: var(--code); font-weight: 700; }
+.pc-term-cmd { color: var(--text); }
+.pc-term-out { margin: 0 0 .6em; color: var(--muted); white-space: pre-wrap; font-family: var(--mono); }
+.pc-term-cursor {
+  display: inline-block; width: .55em; height: 1em; background: var(--code);
+  vertical-align: text-bottom; animation: pc-blink 1s step-end infinite;
+}
+@keyframes pc-blink { 50% { opacity: 0; } }
+
+/* vscode */
+.pc-vscode { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; min-height: 320px; }
+.pc-vscode-sidebar { width: 180px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 10px; }
+.pc-vscode-projeto { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 10px; }
+.pc-vscode-files { list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.pc-vscode-file { padding: 4px 6px; border-radius: 4px; color: var(--muted); }
+.pc-vscode-file.ativo { background: var(--bg); color: var(--text); }
+.pc-vscode-main { flex: 1; min-width: 0; }
+.pc-vscode-tab { padding: 6px 14px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: .82rem; }
+.pc-vscode-code { margin: 0; padding: 14px; font-size: .85rem; color: var(--text); white-space: pre-wrap; overflow-x: auto; }
+
+/* arquivos */
+.pc-arquivos { display: flex; flex-direction: column; gap: 18px; }
+.pc-pasta-nome { font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.pc-pasta-nome::before { content: "▸ "; color: var(--code); }
+.pc-pasta-itens { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-left: 14px; }
+.pc-arquivo-item { font-size: .85rem; color: var(--text); }
+.pc-pasta-vazia { font-size: .82rem; color: var(--muted); font-style: italic; }
+
+/* editor de texto */
+.pc-editor-titulo { font-size: .82rem; color: var(--muted); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.pc-editor-conteudo { margin: 0; font-size: .9rem; color: var(--text); white-space: pre-wrap; }
+
+/* navegador (Tor Browser) */
+.pc-navegador { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.pc-nav-barra { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: .82rem; }
+.pc-nav-url { color: var(--muted); }
+.pc-nav-pagina { padding: 18px; }
+.pc-nav-pagina h2 { margin-top: 0; font-family: var(--mono); font-size: 1.05rem; }
+
+@media (max-width: 560px) {
+  .pc-vscode { flex-direction: column; }
+  .pc-vscode-sidebar { width: auto; border-right: 0; border-bottom: 1px solid var(--border); }
 }
 @media (max-width: 600px) { .wa-photo { width: 220px; } }
