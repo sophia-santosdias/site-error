@@ -1761,6 +1761,7 @@ body.ig-modal-open { overflow: hidden; }
   box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
   overflow: hidden;
 }
+.pc-win[hidden] { display: none; }
 .pc-win-barra {
   flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
   padding: 6px 8px; background: var(--surface); border-bottom: 1px solid var(--border);
