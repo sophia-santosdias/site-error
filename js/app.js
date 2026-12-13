@@ -2204,7 +2204,9 @@
 
       if (!appId) {
         document.title = "Computador · " + cfg.title;
-        pagina.appendChild(buildPcDesktop());
+        var bezelDesktop = el("div", { "class": "pc-bezel" });
+        bezelDesktop.appendChild(buildPcDesktop());
+        pagina.appendChild(bezelDesktop);
         view.replaceChildren(pagina);
         window.scrollTo(0, 0);
         return;
@@ -2223,7 +2225,9 @@
       wrap.appendChild(barra);
 
       wrap.appendChild(builder ? builder(d) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
-      pagina.appendChild(wrap);
+      var bezelApp = el("div", { "class": "pc-bezel" });
+      bezelApp.appendChild(wrap);
+      pagina.appendChild(bezelApp);
       view.replaceChildren(pagina);
       window.scrollTo(0, 0);
     });

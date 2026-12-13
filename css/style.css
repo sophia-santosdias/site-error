@@ -1632,13 +1632,34 @@ body.ig-modal-open { overflow: hidden; }
 /* ---------- Computador da Lorena (desktop Arch Linux simulado) ---------- */
 #view.pc-page { max-width: 1100px; }
 
+/* moldura (bezel) do monitor */
+.pc-bezel {
+  width: 100%; max-width: 100%; margin: 1.4em auto;
+  padding: 24px 30px; border-radius: 14px;
+  background: linear-gradient(160deg, #3a3f3c, #1a1d1b 60%, #0f1110);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .9), 0 20px 40px rgba(0, 0, 0, .4);
+}
+
+/* vidro (CRT): fundo esverdeado abaulado, linhas de varredura, reflexo */
 .pc-desktop, .pc-screen {
   position: relative; display: flex; flex-direction: column;
-  width: 100%; aspect-ratio: 16 / 9; max-height: min(78vh, 640px); margin: 1.4em auto;
-  background: var(--strip); border: 1px solid var(--border); border-radius: 10px;
+  width: 100%; aspect-ratio: 16 / 9; max-height: min(78vh, 640px); margin: 0 auto;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at center, #0d2a16 0%, #06140a 75%, #020603 100%);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .85), inset 0 0 8px rgba(80, 255, 120, .08);
   overflow: hidden;
+  color: #63ff8a;
+  text-shadow: 0 0 4px rgba(99, 255, 138, .7), 0 0 12px rgba(99, 255, 138, .35);
 }
 .pc-screen { font-family: var(--mono); }
+.pc-desktop::before, .pc-screen::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, .28) 3px);
+}
+.pc-desktop::after, .pc-screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .03) 0%, rgba(255, 255, 255, 0) 35%);
+}
 
 .pc-sair {
   position: absolute; top: 8px; right: 8px; z-index: 1;
@@ -1660,6 +1681,10 @@ body.ig-modal-open { overflow: hidden; }
     background: #000; display: flex; align-items: center; justify-content: center;
   }
   #view.pc-page .pc-page-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  #view.pc-page .pc-bezel {
+    width: 100%; height: 100%; max-width: none; margin: 0; padding: 0; border-radius: 0;
+    background: #000; box-shadow: none; display: flex; align-items: center; justify-content: center;
+  }
   #view.pc-page .pc-desktop, #view.pc-page .pc-screen {
     width: auto; height: 100%; max-height: 100%; margin: 0; border-radius: 0;
   }
