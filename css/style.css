@@ -1831,9 +1831,14 @@ body.ig-modal-open { overflow: hidden; }
 
   body.pc-fullscreen { overflow: hidden; }
 
-  /* uma foto de notebook de verdade não cola nas bordas da tela: limita o tamanho e
-     centraliza, em vez de esticar a largura até ocupar a tela do celular inteira */
-  #view.pc-page .pc-bezel { max-width: 320px; margin: 1.6em auto; }
+  /* quem manda no tamanho é a ALTURA (acompanha a tela do celular); a largura vem
+     sozinha pela proporção 16:9 e por isso sobra espaço nas laterais, sem esticar */
+  #view.pc-page .pc-bezel {
+    width: fit-content; max-width: 100%; height: 90vh; max-height: 90vh; margin: 1em auto;
+  }
+  #view.pc-page .pc-desktop, #view.pc-page .pc-screen, #view.pc-page .pc-boot {
+    width: auto; height: 100%; margin: 0;
+  }
 }
 
 /* esse aviso de girar a tela só faz sentido na tela cheia de verdade (onde o monitor
