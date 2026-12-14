@@ -1,7 +1,7 @@
 # Imagens dos personagens
 
 Coloque aqui as fotos de perfil de cada personagem.
-Formatos aceitos: .jpg, .jpeg, .png, .webp
+Formato recomendado: .webp (leve e rápido; .jpg e .png também funcionam)
 
 ## Como nomear
 
@@ -9,10 +9,10 @@ Use o nome do personagem em minúsculas, sem acentos e sem espaços:
 
 | Personagem          | Nome do arquivo          |
 |---------------------|--------------------------|
-| Eduarda Fragoso     | `eduarda-fragoso.jpg`    |
-| Marina              | `marina.jpg`             |
-| Rádio da Cidade     | `radio-da-cidade.jpg`    |
-| (adicione aqui...)  | `nome-do-personagem.jpg` |
+| Eduarda Fragoso     | `eduarda-fragoso.webp`    |
+| Marina              | `marina.webp`             |
+| Rádio da Cidade     | `radio-da-cidade.webp`    |
+| (adicione aqui...)  | `nome-do-personagem.webp` |
 
 ## Como usar no capítulo
 
@@ -25,7 +25,7 @@ Texto do tweet aqui.
 
 ```
 ::: whatsapp Marina
-:foto img/personagens/marina.jpg
+:foto img/personagens/marina.webp
 = Hoje
 < Você viu o céu agora? | 07:12
 :::
