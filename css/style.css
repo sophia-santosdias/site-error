@@ -1830,6 +1830,10 @@ body.ig-modal-open { overflow: hidden; }
   body.pc-fullscreen #view.pc-page .pc-page-wrap { width: 100%; display: flex; align-items: center; justify-content: center; }
 
   body.pc-fullscreen { overflow: hidden; }
+
+  /* uma foto de notebook de verdade não cola nas bordas da tela: limita o tamanho e
+     centraliza, em vez de esticar a largura até ocupar a tela do celular inteira */
+  #view.pc-page .pc-bezel { max-width: 320px; margin: 1.6em auto; }
 }
 
 /* esse aviso de girar a tela só faz sentido na tela cheia de verdade (onde o monitor
