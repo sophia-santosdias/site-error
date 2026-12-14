@@ -57,7 +57,9 @@ body::before {
    Medidas da quina: coluna vertical com 1.2em (centro em .6em); a linha de cima começa nesse centro. */
 .hub-phrase {
   --rule: rgb(255, 255, 255);
-  position: absolute; left: -3em; right: 2em; top: -2.6em;
+  --glitch-a: rgb(61, 220, 132);   /* verde do Error */
+  --glitch-b: rgb(255, 138, 60);   /* laranja do Error */
+  position: absolute; left: -3em; right: 0; top: -2.6em;
   font-size: calc(var(--u) * 2.7); font-weight: 300; line-height: 1.2; letter-spacing: .01em;
   display: grid; grid-template-columns: 1.2em 1fr; pointer-events: none;
 }
@@ -65,11 +67,52 @@ body::before {
 /* Largura do traço antes de "as mesmas duas.": faz o texto começar alinhado com o "e" de "Tresvario…"
    (o "e" fica a ~1.55 do tamanho do título à direita do T). */
 .hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 2px; margin-left: calc(.6em - 1px); background: var(--rule); }
-.hp-h::after { content: ""; flex: 1; height: 2px; background: var(--rule); }
+/* Pontas das linhas: somem aos poucos (degradê) e têm dois pontos de "falha", com a mesma separação de cor
+   (verde/laranja) do título ERROR 404. De tempos em tempos os pontos tremem de lugar (some com "reduzir movimento"). */
+.hp-h::after {
+  content: ""; flex: 1; height: 8px;
+  background-repeat: no-repeat;
+  background-size: 100% 2px, 5% 2px, 5% 2px, 3% 2px, 3% 2px;
+  background-position: 0 3px, 38% 1px, 41% 5px, 62% 5px, 60% 1px;
+  background-image:
+    linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%),
+    linear-gradient(var(--glitch-a), var(--glitch-a)),
+    linear-gradient(var(--glitch-b), var(--glitch-b)),
+    linear-gradient(var(--glitch-a), var(--glitch-a)),
+    linear-gradient(var(--glitch-b), var(--glitch-b));
+  animation: hp-glitch-h 7s steps(1) infinite;
+}
+@keyframes hp-glitch-h {
+  0%, 90%, 94%, 100% { background-position: 0 3px, 38% 1px, 41% 5px, 62% 5px, 60% 1px; }
+  91%                { background-position: 0 3px, 35% 1px, 45% 5px, 66% 5px, 56% 1px; }
+  92%                { background-position: 0 3px, 41% 5px, 36% 1px, 58% 1px, 64% 5px; }
+  93%                { background-position: 0 3px, 38% 1px, 43% 5px, 62% 5px, 60% 1px; }
+}
 .hp-v { grid-column: 1; margin-top: calc(-.6em - 1px); display: flex; flex-direction: column; align-items: center; gap: .5em; }
 .hp-v::before { content: ""; width: 2px; height: 3.2em; background: var(--rule); }
 .hp-v span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
-.hp-v::after { content: ""; width: 2px; height: 3.2em; background: var(--rule); }
+.hp-v::after {
+  content: ""; width: 8px; height: 6.4em;
+  background-repeat: no-repeat;
+  background-size: 2px 100%, 2px 5%, 2px 5%, 2px 3%, 2px 3%;
+  background-position: 3px 0, 1px 34%, 5px 37%, 5px 64%, 1px 62%;
+  background-image:
+    linear-gradient(to bottom, var(--rule) 0, var(--rule) 45%, transparent 100%),
+    linear-gradient(var(--glitch-a), var(--glitch-a)),
+    linear-gradient(var(--glitch-b), var(--glitch-b)),
+    linear-gradient(var(--glitch-a), var(--glitch-a)),
+    linear-gradient(var(--glitch-b), var(--glitch-b));
+  animation: hp-glitch-v 7s steps(1) infinite 1.4s;
+}
+@keyframes hp-glitch-v {
+  0%, 90%, 94%, 100% { background-position: 3px 0, 1px 34%, 5px 37%, 5px 64%, 1px 62%; }
+  91%                { background-position: 3px 0, 5px 30%, 1px 40%, 1px 68%, 5px 58%; }
+  92%                { background-position: 3px 0, 1px 38%, 5px 33%, 5px 60%, 1px 66%; }
+  93%                { background-position: 3px 0, 1px 34%, 5px 37%, 5px 64%, 1px 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-h::after, .hp-v::after { animation: none; }
+}
 
 /* A frase em texto normal fica só para leitores de tela (a de cima é decorativa). */
 .hub-tag {
@@ -83,7 +126,7 @@ body::before {
 .hub-t { font-weight: 800; font-size: 1.75em; line-height: .8; letter-spacing: 0; }
 /* O seletor longo é de propósito: precisa vencer o "margin: 0" de .hub-head p. */
 .hub-head .hub-sub {
-  margin: calc(var(--u) * 1.5) 0 0; text-align: left;
+  margin: calc(var(--u) * 1.5) 0 0 20px; text-align: left;
   font-size: calc(var(--u) * 2.7); font-weight: 300; letter-spacing: .02em; line-height: 1.4;
   color: var(--muted);
 }
@@ -129,12 +172,14 @@ body::before {
   color: var(--text); font-size: 1.4rem; text-align: center;
 }
 
-/* Chuva de números binários: camada atrás do conteúdo, só aparece com a sinopse aberta. */
+/* Efeito de fundo (chuva de binários no Error, folhas caindo na Espatódea): camada atrás do conteúdo,
+   só aparece enquanto o mouse está sobre o banner. As folhas já têm transparência própria, então ficam mais fortes. */
 .hub-rain {
   position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%;
   pointer-events: none; opacity: 0; transition: opacity .6s ease;
 }
 .hub-rain.is-on { opacity: .55; }
+.hub-rain.is-leaves.is-on { opacity: .9; }
 
 /* Sinopse: painel embaixo da tela, com a cor (--accent) da obra ativa. No computador abre com o mouse (sem botões);
    no celular (sem hover) abre com o toque e mostra o botão de confirmar a leitura. */
