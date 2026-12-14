@@ -2744,11 +2744,8 @@
 
   function buildCelHome() {
     var wrap = el("div", { "class": "cel-home" });
-    wrap.appendChild(el("a", { href: "#/", "class": "pc-sair", "aria-label": "Sair do celular" }, "×"));
-
-    var status = el("div", { "class": "cel-status" });
-    status.appendChild(el("span", { "class": "cel-status-hora" }, pcClock()));
-    wrap.appendChild(status);
+    wrap.appendChild(el("a", { href: "#/", "class": "cel-sair", "aria-label": "Sair do celular" }, "×"));
+    wrap.appendChild(el("span", { "class": "cel-hora" }, pcClock()));
 
     var grid = el("div", { "class": "cel-icons" });
     CEL_APPS.forEach(function (app) {
