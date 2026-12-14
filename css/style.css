@@ -2063,16 +2063,23 @@ body.ig-modal-open { overflow: hidden; }
 .cel-bezel {
   position: relative; width: 100%;
   padding: 8px; border-radius: 38px;
-  background: linear-gradient(160deg, #7a1f2b, #4a0f18 60%, #3a0b12);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, .45);
+  /* mesmas cores de sempre; só troquei o gradiente liso por um fosco (grão por cima,
+     misturado via background-blend-mode já que ::before/::after aqui são os botões) */
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    linear-gradient(160deg, #7a1f2b, #4a0f18 60%, #3a0b12);
+  background-blend-mode: overlay;
+  /* sem sombra pra fora (isso é o que faz flutuar); só um anel reto marcando a borda,
+     igual fizemos no computador da Lorena */
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), inset 0 0 14px rgba(0, 0, 0, .6);
 }
 /* botões de volume (esquerda, dois juntos via sombra) e de ligar (direita) */
 .cel-bezel::before {
-  content: ""; position: absolute; left: -3px; top: 90px; width: 3px; height: 26px;
-  background: #2a0810; border-radius: 2px 0 0 2px; box-shadow: 0 44px 0 0 #2a0810;
+  content: ""; position: absolute; left: -4px; top: 90px; width: 4px; height: 30px;
+  background: #2a0810; border-radius: 2px 0 0 2px; box-shadow: 0 50px 0 0 #2a0810;
 }
 .cel-bezel::after {
-  content: ""; position: absolute; right: -3px; top: 110px; width: 3px; height: 38px;
+  content: ""; position: absolute; right: -4px; top: 110px; width: 4px; height: 44px;
   background: #2a0810; border-radius: 0 2px 2px 0;
 }
 .cel-tela {

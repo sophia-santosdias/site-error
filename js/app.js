@@ -2815,6 +2815,7 @@
     { id: "telefone", nome: "Telefone", glifo: "☎" },
     { id: "camera", nome: "Câmera", glifo: "◉" },
     { id: "galeria", nome: "Galeria", glifo: "▦" },
+    { id: "instagram", nome: "Instagram", glifo: "◈" },
     { id: "navegador", nome: "Navegador", glifo: "◎" },
     { id: "config", nome: "Configurações", glifo: "⚙" }
   ];
