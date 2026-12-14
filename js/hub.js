@@ -167,6 +167,7 @@
   }
 
   function drawLeaves() {
+    ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (var i = 0; i < leaves.length; i++) {
       var l = leaves[i];
@@ -205,14 +206,21 @@
   }
 
   function loop(t) {
-    if (mode === "leaves") stepLeaves(t);
-    else if (t - last >= STEP_MS) { last = t; step(); }
+    if (mode === "leaves") {
+      stepLeaves(t);
+    } else if (mode === "rain") {
+      if (t - last >= STEP_MS) { last = t; step(); }
+    } else {
+      return;
+    }
     raf = requestAnimationFrame(loop);
   }
 
   function startFx(kind) {
     clearTimeout(stopTimer);
     mode = kind;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     resize();
     canvas.classList.toggle("is-leaves", kind === "leaves");
     canvas.classList.add("is-on");
@@ -232,9 +240,10 @@
     clearTimeout(stopTimer);
     stopTimer = setTimeout(function () {
       cancelAnimationFrame(raf);
+      mode = "";
+      ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       canvas.classList.remove("is-leaves");
-      mode = "";
     }, FADE_MS);
   }
 
