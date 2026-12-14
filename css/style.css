@@ -1900,8 +1900,16 @@ body.ig-modal-open { overflow: hidden; }
 }
 
 /* ---------- Celular da Duda (Android simulado) ---------- */
+.cel-wrap { position: relative; width: min(100%, 300px); margin: 1.4em auto; }
+.cel-sair-fora {
+  position: absolute; top: -14px; right: -10px; z-index: 20;
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); text-decoration: none; font-size: .95rem;
+}
+.cel-sair-fora:hover { color: var(--accent); border-color: var(--accent); }
 .cel-bezel {
-  position: relative; width: min(100%, 300px); margin: 1.4em auto;
+  position: relative; width: 100%;
   padding: 8px; border-radius: 38px;
   background: linear-gradient(160deg, #7a1f2b, #4a0f18 60%, #3a0b12);
   box-shadow: 0 16px 32px rgba(0, 0, 0, .45);
@@ -1934,12 +1942,6 @@ body.ig-modal-open { overflow: hidden; }
   position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column;
   background-image: url("../error/img/instagram/ig01.webp"); background-size: cover; background-position: center;
 }
-.cel-sair {
-  position: absolute; top: 8px; left: calc(50% - 56px); z-index: 12;
-  width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; background: rgba(0, 0, 0, .35); color: #fff; text-decoration: none; font-size: .85rem;
-}
-.cel-sair:hover { background: rgba(0, 0, 0, .6); }
 .cel-hora {
   position: absolute; top: 9px; right: 12px; z-index: 12;
   font-family: var(--mono); font-size: .68rem; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6);

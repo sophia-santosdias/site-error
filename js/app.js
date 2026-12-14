@@ -2744,7 +2744,6 @@
 
   function buildCelHome() {
     var wrap = el("div", { "class": "cel-home" });
-    wrap.appendChild(el("a", { href: "#/", "class": "cel-sair", "aria-label": "Sair do celular" }, "×"));
     wrap.appendChild(el("span", { "class": "cel-hora" }, pcClock()));
 
     var grid = el("div", { "class": "cel-icons" });
@@ -2781,11 +2780,14 @@
   function celularPage(appId) {
     var app = CEL_APPS.filter(function (a) { return a.id === appId; })[0];
     document.title = (appId ? (app ? app.nome : "Celular") : "Celular") + " · " + cfg.title;
+    var wrap = el("div", { "class": "cel-wrap" });
+    wrap.appendChild(el("a", { href: "#/", "class": "cel-sair-fora", "aria-label": "Sair do celular" }, "×"));
     var bezel = el("div", { "class": "cel-bezel" });
     var tela = el("div", { "class": "cel-tela" });
     tela.appendChild(appId ? buildCelApp(appId) : buildCelHome());
     bezel.appendChild(tela);
-    view.replaceChildren(bezel);
+    wrap.appendChild(bezel);
+    view.replaceChildren(wrap);
     window.scrollTo(0, 0);
   }
 
