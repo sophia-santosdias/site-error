@@ -1901,15 +1901,29 @@ body.ig-modal-open { overflow: hidden; }
 
 /* ---------- Celular da Duda (Android simulado) ---------- */
 .cel-bezel {
-  width: min(100%, 320px); margin: 1.4em auto;
-  padding: 14px 10px; border-radius: 34px;
-  background: linear-gradient(160deg, #3a3f3c, #1a1d1b 60%, #0f1110);
-  box-shadow: inset 0 0 14px rgba(0, 0, 0, .9), 0 16px 32px rgba(0, 0, 0, .4);
+  position: relative; width: min(100%, 300px); margin: 1.4em auto;
+  padding: 8px; border-radius: 38px;
+  background: #111;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .45);
+}
+/* botões de volume (esquerda, dois juntos via sombra) e de ligar (direita) */
+.cel-bezel::before {
+  content: ""; position: absolute; left: -3px; top: 90px; width: 3px; height: 26px;
+  background: #050505; border-radius: 2px 0 0 2px; box-shadow: 0 44px 0 0 #050505;
+}
+.cel-bezel::after {
+  content: ""; position: absolute; right: -3px; top: 110px; width: 3px; height: 38px;
+  background: #050505; border-radius: 0 2px 2px 0;
 }
 .cel-tela {
   position: relative; width: 100%; aspect-ratio: 9 / 19.5; max-height: 78vh;
-  border-radius: 22px; overflow: hidden; background: var(--strip);
-  display: flex; flex-direction: column;
+  border-radius: 32px; overflow: hidden; background: var(--strip);
+  display: flex; flex-direction: column; border: 2px solid #000;
+}
+/* entalhe (notch) da câmera frontal, no topo centralizado */
+.cel-tela::before {
+  content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+  width: 10px; height: 10px; border-radius: 50%; background: #050505; z-index: 10;
 }
 .cel-status {
   flex-shrink: 0; display: flex; align-items: center; justify-content: center;
