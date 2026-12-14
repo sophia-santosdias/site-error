@@ -2135,7 +2135,9 @@
     wrap.appendChild(icons);
 
     var bar = el("div", { "class": "pc-bar" });
-    bar.appendChild(el("a", { href: "#/", "class": "pc-desligar", "aria-label": "Sair do computador" }, "⏻"));
+    var btnDesligar = el("a", { href: "#/", "class": "pc-desligar", "aria-label": "Sair do computador" });
+    btnDesligar.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>';
+    bar.appendChild(btnDesligar);
     bar.appendChild(el("span", { "class": "pc-bar-user" }, "lorena@archlinux"));
     bar.appendChild(el("div", { "class": "pc-bar-janelas" }));
     bar.appendChild(el("span", { "class": "pc-bar-clock" }, pcClock()));
