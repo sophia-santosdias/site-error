@@ -1932,7 +1932,7 @@ body.ig-modal-open { overflow: hidden; }
 }
 .cel-home {
   position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column;
-  background-image: url("img/instagram/ig01.webp"); background-size: cover; background-position: center;
+  background-image: url("../error/img/instagram/ig01.webp"); background-size: cover; background-position: center;
 }
 .cel-sair {
   position: absolute; top: 8px; left: calc(50% - 56px); z-index: 12;
