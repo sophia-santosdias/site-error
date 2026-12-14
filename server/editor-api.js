@@ -119,7 +119,13 @@ function serveStatic(req, res, pathname) {
   fs.readFile(full, function (err, data) {
     if (err) { res.writeHead(404); res.end("nao encontrado"); return; }
     const ext = path.extname(full).toLowerCase();
-    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+    // css/js/html mudam o tempo todo aqui; sem isso o navegador guarda cópia antiga
+    // por conta própria e não busca a nova mesmo depois de "limpar cache".
+    const semCache = ext === ".css" || ext === ".js" || ext === ".html";
+    res.writeHead(200, {
+      "Content-Type": MIME[ext] || "application/octet-stream",
+      "Cache-Control": semCache ? "no-cache" : "public, max-age=3600"
+    });
     res.end(data);
   });
 }
