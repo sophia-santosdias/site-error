@@ -44,65 +44,65 @@ E agora tinha o bônus da voz. Daquela maldita voz.
 
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 22:30 · 02 ago. 25
-:foto img/personagens/apresentacao/eduarda-fragoso.png
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
 Talvez algumas pessoas apareçam na nossa vida só para nos ensinar que nem toda curiosidade deveria ser alimentada!
 + 683 Visualizações · 10 Retweets · 150 Curtidas
 
 :resposta Paulinho Fragoso | @littlepaulo | 02 ago. 25 | @dudafragoso
-:foto img/personagens/apresentacao/paulinho.png
+:foto img/personagens/apresentacao/paulinho.webp
 Boa noite?
 
 :resposta Maggye Damatta | @arrobamaggye | 02 ago. 25 | @dudafragoso
-:foto img/personagens/apresentacao/maggye-damatta.jpeg
+:foto img/personagens/apresentacao/maggye-damatta.webp
 Você curiosa e caçando problema, Eduarda? Que novidade é essa?
 
 :resposta Luce | @cheiadegraca | 02 ago. 25 | @dudafragoso
-:foto img/personagens/apresentacao/gerluce-das-gracas.jpeg
+:foto img/personagens/apresentacao/gerluce-das-gracas.webp
 Sendo que é o que ela mais faz na vida dela
 
 :resposta Maggye Damatta | @arrobamaggye | 02 ago. 25 | @cheiadegraca
-:foto img/personagens/apresentacao/maggye-damatta.jpeg
+:foto img/personagens/apresentacao/maggye-damatta.webp
 Por isso contém ironia
 
 :resposta Alice Fragoso | @bestfragoso | 02 ago. 25 | @dudafragoso
-:foto img/personagens/apresentacao/alice-fragoso.jpeg
+:foto img/personagens/apresentacao/alice-fragoso.webp
 Eu nem falo mais nada pq quero desvincular minha imagem dessa garota
 
 :resposta Eduarda Fragoso | @dudafragoso | 02 ago. 25 | @dudafragoso
-:foto img/personagens/eduarda-fragoso.png
+:foto img/personagens/eduarda-fragoso.webp
 ME ERREM
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 22:52 · 02 ago. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 Eu me passo muito
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 22:57 · 02 ago. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 Eu quando vejo as situações mais improváveis e que vou me foder muito
-:img img/tweets/deixaeupegar.png
+:img img/tweets/deixaeupegar.webp
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:03 · 02 ago. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 PIOR QUE EU NEM TÔ ENTENDENDO PQ CARALHOS EU TÔ ASSIM, TIPO??? EU NEM CONHEÇO ESSA MENINA
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 22:57 · 02 ago. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 Mas a voz dela...
-:img img/tweets/bebelambendo.png
+:img img/tweets/bebelambendo.webp
 :::
 
 
 ::: grupo cade-a-lorena
 :nome Intervenção da Juquinha
-:foto img/personagens/intervencao.png
+:foto img/personagens/intervencao.webp
 :fundo fragoso
 :eu eduarda
 <Mano> Qual o drama da vez que tu já tá choramingando lá no Twitter? | 23:10
@@ -118,7 +118,7 @@ Mas a voz dela...
 <Mag> O que tu fez agora? | 23:18
 > O que vcs pensam de mim? | 23:19
 <Lice> Prefere por ordem alfabética ou cronológica, more? | 23:20
-> [sticker img/stickers/existeeincomoda.png] | 23:21
+> [sticker img/stickers/existeeincomoda.webp] | 23:21
 <Cunha> Mas sério, Dudinha, vc tá quieta, levou fora de um novo casinho? | 23:23
 > Não é casinho | 23:24
 <Mag> Então tu tá choramingando pq? | 23:25
@@ -154,9 +154,9 @@ Mas a voz dela...
 <Mag> Pera | 23:50
 <Mag> Vc NUNCA viu essa menina? | 23:51
 > ******* | 23:52
-<Lice> [sticker img/stickers/periquito-terapia.png] | 23:53
-<Cunha> [sticker img/stickers/poohquepariu.png] | 23:54
-<Mag> [sticker img/stickers/useocerebro.png] | 23:54
+<Lice> [sticker img/stickers/periquito-terapia.webp] | 23:53
+<Cunha> [sticker img/stickers/poohquepariu.webp] | 23:54
+<Mag> [sticker img/stickers/useocerebro.webp] | 23:54
 <Mano> Eu não tenho figurinha 😔 | 23:55
 > EU SEI QUE É INUSITADO OK EU TBM NÃO SEI EXPLICAR O QUE TÁ ACONTECENDO MAS ME DEU UNS COISO | 23:58
 <Mag> Amiga, mas falando sério, vc só tá curiosa, vc viu a irmã dela, se elas forem parecidas, vc já tem uma ideia e a garota te tirou de duas merdas e não quis papo, vc tá de ego ferido, só isso | 23:59
@@ -177,14 +177,14 @@ Mas a voz dela...
 > Sonha | 00:07
 <Mag> Eu amo que o foco mudou pro outro irmão | 00:07
 <Cunha> Podemos fazer um trisal 😊 | 00:08
-> [sticker img/stickers/sticker-boca.png] | 00:08
-<Lice> [sticker img/stickers/pica-pau.png] | 00:08   
+> [sticker img/stickers/sticker-boca.webp] | 00:08
+<Lice> [sticker img/stickers/pica-pau.webp] | 00:08   
 <Mag> Meu Deus incesto na minha timeline, apaga 🫣 | 00:09
 <Mag> Vcs não prestam kkkkkk | 00:10
 <Cunha> Infelizmente ele acordou, resmungou pra fazer conchinha e eu vou precisar me retirar | 00:11
 <Cunha> Boa noite, meninas! Duda, esquece isso, ou tenta falar com ela de novo, como vc disse, o foco foram nas coisas que vc precisava resolver, chama ela sem ter nada desse tipo | 00:12
 > GÊNIA | 00:12
-> [sticker img/stickers/emoji-pes.png] | 00:12
+> [sticker img/stickers/emoji-pes.webp] | 00:12
 > Vou tentar mais | 00:13
 > Mas ainda podemos ser amantes, tá? | 00:13
 <Cunha> Kkkkk ok | 00:13
@@ -192,7 +192,7 @@ Mas a voz dela...
 <Mag> Tbm vou indo, meninas, amanhã tenho um braço pra fechar | 00:14
 <Lice> Aguardando a minha (de graça) | 00:15
 <Mag> Podemos negociar formas de pagamento | 00:15
-<Lice> [sticker img/stickers/gaypanic.png] | 00:16
+<Lice> [sticker img/stickers/gaypanic.webp] | 00:16
 > Vcs se passam | 00:16
 <Lice> Só você pode? | 00:16
 > Ai, Alice, tchau | 00:17
@@ -297,16 +297,16 @@ Dois minutos depois, Alice já estava em cima da cama da irmã, com um conjunto 
 :::
 
 ::: whatsapp Lice
-:foto img/personagens/apresentacao/alice-fragoso.png
+:foto img/personagens/apresentacao/alice-fragoso.webp
 :fundo fragoso
 :eu eduarda
-> [foto img/whatsapp/printlorena.png] | 09:30
+> [foto img/whatsapp/printlorena.webp] | 09:30
 > Eu dei uma editada, o que achou? | 09:30
-< [sticker img/stickers/naovouler.png] | 09:37
-> [sticker img/stickers/martelo.png] | 09:37
+< [sticker img/stickers/naovouler.webp] | 09:37
+> [sticker img/stickers/martelo.webp] | 09:37
 < Tá, pera | 09:38
 < Li aqui | 09:40
-< [sticker img/stickers/belaspalavras.png] | 09:41
+< [sticker img/stickers/belaspalavras.webp] | 09:41
 > Que INFERNO, não te falo mais nada também | 09:41
 < Pq minha opinião é tão importante se você já mandou? | 09:41
 > Ela ainda não visualizou, posso apagar | 09:42
@@ -314,9 +314,9 @@ Dois minutos depois, Alice já estava em cima da cama da irmã, com um conjunto 
 > 😍😍😍 | 09:43
 < Eu disse de uma crush, tem que ver isso, né? Você possivelmente não é a crush dela, tu não sabe nem se ela curte mulher, devia tá investigando isso primeiro | 09:44
 < É o básico, Eduarda, tenho que te ensinar tudo | 09:44
-> [sticker img/stickers/oculos.png] | 09:45
-> [sticker img/stickers/shrek.png] | 09:45
-> [sticker img/stickers/cinderela.png] | 09:45
+> [sticker img/stickers/oculos.webp] | 09:45
+> [sticker img/stickers/shrek.webp] | 09:45
+> [sticker img/stickers/cinderela.webp] | 09:45
 < Pra de drama e me fala quando ela te responder (se ela responder) | 09:46
 > Sério, você me odeia | 09:47
 < EU TE AMO, MAS VOCÊ É MINHA IRMÃ MAIS NOVA, PRECISO EXERCER O DIREITO VITALÍCIO DE TE PERTURBAR | 09:48
@@ -356,7 +356,7 @@ Como quando Eduarda lembrou de um vídeo que sempre lhe arrancava um riso sincer
 ::: whatsapp Lorena
 :fundo fragoso
 :eu eduarda
-> [foto img/whatsapp/estilingue.png] | 20:50 | entregue
+> [foto img/whatsapp/estilingue.webp] | 20:50 | entregue
 > Qual das duas você seria? | 20:51 | entregue
 < A que desmaia | 21:54
 :::
@@ -455,87 +455,87 @@ Aquilo pareceu mudar de vez a química do cérebro da ruiva e naquele espaço es
 :::
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 12:15 · 05 set. 25
-:foto img/personagens/apresentacao/eduarda-fragoso.png
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
 MEU DEEEEEEEEEEEEEUS 😭😭😭😭😭
 + 3.588 Visualizações
 
 :resposta Paulinho Fragoso | @littlepaulo | 05 set. 25 | @dudafragoso
-:foto img/personagens/apresentacao/paulinho.png
+:foto img/personagens/apresentacao/paulinho.webp
 Que foi? Duda, tá tudo bem?
 
 :resposta Maggye Damatta | @arrobamaggye | 05 set. 25 | @dudafragoso
-:foto img/personagens/apresentacao/maggye-damatta.jpeg
+:foto img/personagens/apresentacao/maggye-damatta.webp
 Tudo bem, amiga?
 
 :resposta Luce | @cheiadegraca | 05 set. 25 | @dudafragoso
-:foto img/personagens/apresentacao/gerluce-das-gracas.jpeg
+:foto img/personagens/apresentacao/gerluce-das-gracas.webp
 Dudinha, o Paulinho tá desesperado te ligando
 
 :resposta Alice Fragoso | @bestfragoso | 05 set. 25 | @dudafragoso
-:foto img/personagens/apresentacao/alice-fragoso.jpeg
+:foto img/personagens/apresentacao/alice-fragoso.webp
 Eu vou só esperar o próximo post pra me preocupar, pq até parece que vcs não conhecem essa menina
 :::
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 12:35 · 05 set. 25
-:foto img/personagens/apresentacao/eduarda-fragoso.png
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
 Só estou surtando por algo bom que aconteceu, gente! A VIDA NÃO É BELA, ELA É LINDAAAAA
-:img img/tweets/vidabela.png
+:img img/tweets/vidabela.webp
 
 :resposta Maggye Damatta | @arrobamaggye | 05 set. 25 | @dudafragoso
-:foto img/personagens/apresentacao/maggye-damatta.jpeg
+:foto img/personagens/apresentacao/maggye-damatta.webp
 Obrigada pela preocupação 🖕🏿
 
 :resposta Luce | @cheiadegraca | 05 set. 25 | @dudafragoso
-:foto img/personagens/apresentacao/gerluce-das-gracas.jpeg
+:foto img/personagens/apresentacao/gerluce-das-gracas.webp
 Obrigada pela preocupação 🖕🏼🖕🏼
 
 :resposta Paulinho Fragoso | @littlepaulo | 05 set. 25 | @dudafragoso
-:foto img/personagens/apresentacao/paulinho.png
+:foto img/personagens/apresentacao/paulinho.webp
 Obrigada pela preocupação 🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼🖕🏼
 
 :resposta Alice Fragoso | @bestfragoso | 05 set. 25 | @littlepaulo
-:foto img/personagens/apresentacao/alice-fragoso.jpeg
+:foto img/personagens/apresentacao/alice-fragoso.webp
 Levou pro coração 🫤
 + 1 Curtidas
 
 :resposta Alice Fragoso | @bestfragoso | 05 set. 25 | @dudafragoso
-:foto img/personagens/apresentacao/alice-fragoso.jpeg
+:foto img/personagens/apresentacao/alice-fragoso.webp
 E é tão bom dizer: eu avisei! 💅🏼
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 12:52 · 05 set. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 Vou surtar em paz aqui! E tá que ela mudou de repente mas PACIÊNCIA EDUARDA PACIÊNCIA
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 12:58 · 05 set. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 ELA TBM É CAÇULA ISSO É UM SINAL DO UNIVERSO SABE
-:img img/tweets/pitchula.png
+:img img/tweets/pitchula.webp
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 13:08 · 05 set. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Pq tô fazendo isso? Falando sobre a minha vida com uma estranha?
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 13:10 · 05 set. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Não posso fazer isso, mas ela sei lá...
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 13:14 · 05 set. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Não posso decepcionar minha mãe
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 13:17 · 05 set. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Mas e se...
 :::
@@ -557,25 +557,25 @@ Já estavam naquela nova fase há quase um mês e a fotógrafa resolveu arriscar
 :fundo fragoso
 :eu eduarda
 > Oi, Lorena! | 14:14 | entregue
-> [foto img/whatsapp/lolo01.png] | 14:14 | entregue
+> [foto img/whatsapp/lolo01.webp] | 14:14 | entregue
 > Aqui é o Bartolomeu, mas pode me chamar de Lolo! Você se lembra de mim, né? | 14:15 | entregue
 > Desculpa te atrapalhar nesse domingo, mas é um caso meio urgente, você pode me ajudar? | 14:16 | entregue
 > Vou te explicar! | 14:16 | entregue
-> [foto img/whatsapp/lolo02.png] | 14:16 | entregue
+> [foto img/whatsapp/lolo02.webp] | 14:16 | entregue
 > Esse sou eu há alguns minutos, eu tava no melhor soninho do mundo, roncando e tudo, sabe? | 14:17 | entregue
-> [foto img/whatsapp/lolo03.png] | 14:17 | entregue
+> [foto img/whatsapp/lolo03.webp] | 14:17 | entregue
 > Até que a minha humana, a Duda... Então, ela veio me acordar... Foi pra fazer carinho, me beijar e tals, mas eu tava DORMINDO | 14:18 | entregue
-> [foto img/whatsapp/lolo04.png] | 14:18 | entregue
+> [foto img/whatsapp/lolo04.webp] | 14:18 | entregue
 > Essa foi a minha cara de "eu não acredito nisso não, Charlene!", mas ela não me entendeu, na verdade, ela sempre acha fofa essa cara que faço, porque eu sou muito fofo mesmo, né Lorena? Tipo irresistível, ninguém nega nada que eu peço, ninguém, ninguém mesmo! | 14:19 | entregue
-> [foto img/whatsapp/lolo05.png] | 14:19 | entregue
+> [foto img/whatsapp/lolo05.webp] | 14:19 | entregue
 > Esse sou eu tentando fugir, mas não deu muito certo | 14:20 | entregue
 > Ela foi no banheiro agora, mas já tá voltando e sei que vai continuar com essa beijação e a conversa infinita que ela tem com uma voz estranha de neném! Não me entenda mal, eu amo a Duda, muitão, mas eu tô com sono e ela fala muito e eu não posso deixá-la triste porque tá no código dos cachorros, sabe? | 14:21 | entregue
 > Será que você consegue me ajudar? Liga pra ela, Lorena, ou deixa ela ligar pra você, porque aí eu consigo voltar pro meu soninho. | 14:22 | entregue
 > Mas assim, não fala nada pra ela, tá? Promete? A Duda é sensível! Eu vou apagar aqui pra ela não ver que te escrevi, é um segredo nosso, tá bom, Lore? (você pode ser Lolo que nem eu! 😌) | 14:22 | entregue
 > Você pode me ajudar? De Lolo pra Lolo, você aceita falar com a minha humana? | 14:23 | entregue
-> [foto img/whatsapp/lolo06.png] | 14:23 | entregue
+> [foto img/whatsapp/lolo06.webp] | 14:23 | entregue
 < Aceito, Lolo ❤️ | 14:26
 :::
 
-::: imagem img/cenas/finalcap3.png
+::: imagem img/cenas/finalcap3.webp
 :::

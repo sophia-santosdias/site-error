@@ -2,7 +2,7 @@
   "perfil": {
     "usuario": "dudafragoso",
     "nome": "Eduarda Fragoso",
-    "foto": "img/personagens/apresentacao/eduarda-fragoso-2.jpeg",
+    "foto": "img/personagens/apresentacao/eduarda-fragoso-2.webp",
     "bio": "Fotógrafa 📷\nRio de Janeiro",
     "seguidores": "10,1 mil",
     "seguindo": "1.509"
@@ -10,7 +10,7 @@
   "posts": [
     {
       "id": "ig01",
-      "imagens": ["img/instagram/ig01.png"],
+      "imagens": ["img/instagram/ig01.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",
@@ -18,7 +18,7 @@
     },
     {
       "id": "ig02",
-      "imagens": ["img/instagram/ig02.png"],
+      "imagens": ["img/instagram/ig02.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",
@@ -26,7 +26,7 @@
     },
     {
       "id": "ig03",
-      "imagens": ["img/instagram/ig03.png"],
+      "imagens": ["img/instagram/ig03.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",
@@ -34,7 +34,7 @@
     },
     {
       "id": "ig04",
-      "imagens": ["img/instagram/ig04.png"],
+      "imagens": ["img/instagram/ig04.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",
@@ -42,7 +42,7 @@
     },
     {
       "id": "ig05",
-      "imagens": ["img/instagram/ig05.png"],
+      "imagens": ["img/instagram/ig05.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",
@@ -50,7 +50,7 @@
     },
     {
       "id": "ig06",
-      "imagens": ["img/instagram/ig06.png"],
+      "imagens": ["img/instagram/ig06.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",
@@ -58,7 +58,7 @@
     },
     {
       "id": "ig07",
-      "imagens": ["img/instagram/ig07.png"],
+      "imagens": ["img/instagram/ig07.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",
@@ -66,7 +66,7 @@
     },
     {
       "id": "ig08",
-      "imagens": ["img/instagram/ig08.png"],
+      "imagens": ["img/instagram/ig08.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",
@@ -74,7 +74,7 @@
     },
     {
       "id": "ig09",
-      "imagens": ["img/instagram/ig09.png"],
+      "imagens": ["img/instagram/ig09.webp"],
       "legenda": "Sem legenda ainda",
       "data": "Sem data",
       "local": "Rio de Janeiro",

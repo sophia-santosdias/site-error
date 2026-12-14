@@ -4,14 +4,14 @@
     "personagens": [
       {
         "nome": "Lorena Ferette",
-        "foto": "img/personagens/apresentacao/lorena-ferette.png",
+        "foto": "img/personagens/apresentacao/lorena-ferette.webp",
         "twitter": {
           "handle": "@prostradinha",
           "privada": true,
           "bio": "Vou usar meu nome, ninguém nunca vai ver mesmo",
-          "banner": "img/personagens/apresentacao/lorena-banner.png",
+          "banner": "img/personagens/apresentacao/lorena-banner.webp",
           "banner_position": "center 40%",
-          "avatar": "img/personagens/apresentacao/lorena-avatar.png",
+          "avatar": "img/personagens/apresentacao/lorena-avatar.webp",
           "seguindo": "0",
           "seguidores": "0"
         },
@@ -23,15 +23,15 @@
       {
         "nome": "Emília Ferette",
         "apelido": "Mili",
-        "foto": "img/personagens/apresentacao/emilia-ferette.png",
+        "foto": "img/personagens/apresentacao/emilia-ferette.webp",
         "twitter": {
           "handle": "@miliferette",
           "privada": false,
           "bio": "sol 🌟 e sal 🌊 | Catarinense perdida em São Paulo",
           "localizacao": "São Paulo",
-          "banner": "img/personagens/apresentacao/emilia-ferette-2.png",
+          "banner": "img/personagens/apresentacao/emilia-ferette-2.webp",
           "banner_position": "center 60%",
-          "avatar": "img/personagens/apresentacao/emilia-ferette.png",
+          "avatar": "img/personagens/apresentacao/emilia-ferette.webp",
           "seguindo": "2,642",
           "seguidores": "1,645"
         },
@@ -43,7 +43,7 @@
       {
         "nome": "Marília Vaz",
         "apelido": "Mili",
-        "foto": "img/personagens/apresentacao/marilia-vaz.jpeg",
+        "foto": "img/personagens/apresentacao/marilia-vaz.webp",
         "descricao": [
           "Viúva de Emílio Ferette, Marília é uma mulher de 52 anos, restauradora de arte.",
           "Já possuiu uma grande galeria, mas no presente, se dedica à pequenas restaurações, à casa e as duas filhas, principalmente Lorena."
@@ -55,8 +55,8 @@
         "id": "manezinhas",
         "nome": "Manezinhas",
         "membros": "Irmã, Mãe, Você",
-        "foto": "img/personagens/apresentacao/marilia-vaz.jpeg",
-        "fundo": "img/personagens/apresentacao/wallpaper-ferette.jpeg",
+        "foto": "img/personagens/apresentacao/marilia-vaz.webp",
+        "fundo": "img/personagens/apresentacao/wallpaper-ferette.webp",
         "mensagens": [
           {
             "tipo": "out",
@@ -68,7 +68,7 @@
             "tipo": "in",
             "autor": "Mãe",
             "autor_cor": "#b842bd",
-            "foto": "img/personagens/apresentacao/marilia-vaz.jpeg",
+            "foto": "img/personagens/apresentacao/marilia-vaz.webp",
             "texto": "Marília",
             "hora": "18:10"
           },
@@ -76,7 +76,7 @@
             "tipo": "in",
             "autor": "Irmã",
             "autor_cor": "#8fa31e",
-            "foto": "img/personagens/apresentacao/emilia-ferette.png",
+            "foto": "img/personagens/apresentacao/emilia-ferette.webp",
             "texto": "Emília",
             "hora": "18:10"
           }
@@ -90,7 +90,7 @@
       {
         "nome": "Eduarda Fragoso",
         "apelido": "Juquinha",
-        "foto": "img/personagens/apresentacao/eduarda-fragoso.jpg",
+        "foto": "img/personagens/apresentacao/eduarda-fragoso.webp",
         "twitter": [
           {
             "nome_exibicao": "Eduarda Fragoso",
@@ -98,9 +98,9 @@
             "privada": false,
             "bio": "Fotógrafa 📷",
             "localizacao": "Rio de Janeiro",
-            "banner": "img/personagens/apresentacao/eduarda-fragoso-banner.jpg",
+            "banner": "img/personagens/apresentacao/eduarda-fragoso-banner.webp",
             "banner_position": "center 10%",
-            "avatar": "img/personagens/apresentacao/eduarda-fragoso-2.jpeg",
+            "avatar": "img/personagens/apresentacao/eduarda-fragoso-2.webp",
             "seguindo": "1,509",
             "seguidores": "10,1 mil"
           },
@@ -109,10 +109,10 @@
             "handle": "@lesbicapatetica",
             "privada": true,
             "bio": "Não é a Eduarda",
-            "banner": "img/personagens/apresentacao/eduarda-bannerpriv.jpeg",
+            "banner": "img/personagens/apresentacao/eduarda-bannerpriv.webp",
             "banner_position": "center 50%",
             "banner_fit": "contain",
-            "avatar": "img/personagens/apresentacao/eduarda-iconpriv.png",
+            "avatar": "img/personagens/apresentacao/eduarda-iconpriv.webp",
             "seguindo": "0",
             "seguidores": "0"
           }
@@ -126,15 +126,15 @@
       {
         "nome": "Alice Fragoso",
         "apelidos": ["Lice"],
-        "foto": "img/personagens/apresentacao/alice-fragoso.jpeg",
+        "foto": "img/personagens/apresentacao/alice-fragoso.webp",
         "twitter": {
           "handle": "@bestfragoso",
           "privada": false,
           "bio": "Fazendo publicidade engraçadinha",
           "localizacao": "Rio de Janeiro",
-          "banner": "img/personagens/apresentacao/alice-banner.jpeg",
+          "banner": "img/personagens/apresentacao/alice-banner.webp",
           "banner_fit": "contain",
-          "avatar": "img/personagens/apresentacao/alice-fragoso.jpeg",
+          "avatar": "img/personagens/apresentacao/alice-fragoso.webp",
           "seguindo": "1,689",
           "seguidores": "3,154"
         },
@@ -147,15 +147,15 @@
         "nome": "Paulo Fragoso",
         "apelido": "Paulinho",
         "apelidos": ["Mano"],
-        "foto": "img/personagens/apresentacao/paulo-fragoso.jpeg",
+        "foto": "img/personagens/apresentacao/paulo-fragoso.webp",
         "twitter": {
           "handle": "@littlepaulo",
           "privada": false,
           "bio": "Engenheiro (de pesca) 🐟",
           "localizacao": "Rio de Janeiro",
-          "banner": "img/personagens/apresentacao/paulinho-banner.jpeg",
+          "banner": "img/personagens/apresentacao/paulinho-banner.webp",
           "banner_position": "center 60%",
-          "avatar": "img/personagens/apresentacao/paulo-fragoso.jpeg",
+          "avatar": "img/personagens/apresentacao/paulo-fragoso.webp",
           "seguindo": "1,395",
           "seguidores": "2,047"
         },
@@ -166,15 +166,15 @@
       },
       {
         "nome": "Gerluce das Graças",
-        "foto": "img/personagens/apresentacao/gerluce-das-gracas.jpeg",
+        "foto": "img/personagens/apresentacao/gerluce-das-gracas.webp",
         "twitter": {
           "nome_exibicao": "Luce",
           "handle": "@cheiadegraca",
           "localizacao": "Rio de Janeiro",
           "privada": false,
           "bio": "vet por amor 🩺",
-          "banner": "img/personagens/apresentacao/gerluce-banner.jpeg",
-          "avatar": "img/personagens/apresentacao/gerluce-das-gracas.jpeg",
+          "banner": "img/personagens/apresentacao/gerluce-banner.webp",
+          "avatar": "img/personagens/apresentacao/gerluce-das-gracas.webp",
           "seguindo": "1,276",
           "seguidores": "2,194"
         },
@@ -186,7 +186,7 @@
       {
         "nome": "Maggye Damatta",
         "apelidos": ["Mag"],
-        "foto": "img/personagens/apresentacao/maggye-damatta.jpeg",
+        "foto": "img/personagens/apresentacao/maggye-damatta.webp",
         "twitter": {
           "handle": "@arrobamaggye",
           "privada": false,
@@ -194,9 +194,9 @@
           "localizacao": "Rio de Janeiro",
           "link": "https://www.maggyemetatua.com",
           "link_label": "maggyemetatua.com",
-          "banner": "img/personagens/apresentacao/maggye-banner.jpeg",
+          "banner": "img/personagens/apresentacao/maggye-banner.webp",
           "banner_fit": "contain",
-          "avatar": "img/personagens/apresentacao/maggye-damatta.jpeg",
+          "avatar": "img/personagens/apresentacao/maggye-damatta.webp",
           "seguindo": "2,634",
           "seguidores": "15,6 mil"
         },
@@ -207,7 +207,7 @@
       },
       {
         "nome": "Catarina Fragoso",
-        "foto": "img/personagens/apresentacao/catarina-fragoso.jpeg",
+        "foto": "img/personagens/apresentacao/catarina-fragoso.webp",
         "descricao": [
           "Casada com Eduardo, Catarina é uma mulher de 56 anos, Arquiteta e a famosa mãe coruja.",
           "Apelidada carinhosamente de Juca porque apenas o nome 'José' havia sido escolhido até descobrirem ser uma menina, Catarina é uma mulher engraçada e de referência na área que atua."
@@ -216,7 +216,7 @@
       },
       {
         "nome": "Eduardo Fragoso",
-        "foto": "img/personagens/apresentacao/eduardo-fragoso.jpeg",
+        "foto": "img/personagens/apresentacao/eduardo-fragoso.webp",
         "descricao": [
           "Engenheiro Civil, 57 anos, conheceu Catarina em meio às confusões entre Engenheiro/Arquiteta durante uma obra e nunca mais se largaram.",
           "Assim como a mulher, é um verdadeiro pai coruja, que tá sempre se atualizando com as suas meninas o jeito correto de se referir às coisas, pricipalemente as do meio LGBTQIAPN+."
@@ -228,8 +228,8 @@
         "id": "cade-a-lorena",
         "nome": "Cadê a Lorena?",
         "membros": "Mano, Lice, Cunha, Mag, Você",
-        "foto": "img/personagens/apresentacao/cade-a-lorena.png",
-        "fundo": "img/personagens/apresentacao/wallpaper-fragoso.png",
+        "foto": "img/personagens/apresentacao/cade-a-lorena.webp",
+        "fundo": "img/personagens/apresentacao/wallpaper-fragoso.webp",
         "mensagens": [
           {
             "tipo": "out",
@@ -241,7 +241,7 @@
             "tipo": "in",
             "autor": "Mano",
             "autor_cor": "#b842bd",
-            "foto": "img/personagens/apresentacao/paulo-fragoso.jpeg",
+            "foto": "img/personagens/apresentacao/paulo-fragoso.webp",
             "texto": "Paulinho",
             "hora": "18:10"
           },
@@ -249,7 +249,7 @@
             "tipo": "in",
             "autor": "Lice",
             "autor_cor": "#2196f3",
-            "foto": "img/personagens/apresentacao/alice-fragoso.jpeg",
+            "foto": "img/personagens/apresentacao/alice-fragoso.webp",
             "texto": "Alice",
             "hora": "18:10"
           },
@@ -257,7 +257,7 @@
             "tipo": "in",
             "autor": "Cunha",
             "autor_cor": "#8fa31e",
-            "foto": "img/personagens/apresentacao/gerluce-das-gracas.jpeg",
+            "foto": "img/personagens/apresentacao/gerluce-das-gracas.webp",
             "texto": "Gerluce",
             "hora": "18:11"
           },
@@ -265,7 +265,7 @@
             "tipo": "in",
             "autor": "Mag",
             "autor_cor": "#e67e22",
-            "foto": "img/personagens/apresentacao/maggye-damatta.jpeg",
+            "foto": "img/personagens/apresentacao/maggye-damatta.webp",
             "texto": "Maggye",
             "hora": "18:11"
           }
@@ -275,8 +275,8 @@
         "id": "benca-seu-agenor",
         "nome": "Bença, Seu Agenor",
         "membros": "Papaizinho, Juca, Mano, Lice, Você",
-        "foto": "img/personagens/apresentacao/catarina-fragoso.jpeg",
-        "fundo": "img/personagens/apresentacao/wallpaper-fragoso.png",
+        "foto": "img/personagens/apresentacao/catarina-fragoso.webp",
+        "fundo": "img/personagens/apresentacao/wallpaper-fragoso.webp",
         "mensagens": [
           {
             "tipo": "out",
@@ -288,7 +288,7 @@
             "tipo": "in",
             "autor": "Papaizinho",
             "autor_cor": "#b842bd",
-            "foto": "img/personagens/apresentacao/eduarda-fragoso.jpg",
+            "foto": "img/personagens/apresentacao/eduarda-fragoso.webp",
             "texto": "Eduardo",
             "hora": "18:10"
           },
@@ -296,7 +296,7 @@
             "tipo": "in",
             "autor": "Juca",
             "autor_cor": "#8fa31e",
-            "foto": "img/personagens/apresentacao/catarina-fragoso.jpeg",
+            "foto": "img/personagens/apresentacao/catarina-fragoso.webp",
             "texto": "Catarina",
             "hora": "18:11"
           },
@@ -304,7 +304,7 @@
             "tipo": "in",
             "autor": "Lice",
             "autor_cor": "#2196f3",
-            "foto": "img/personagens/apresentacao/alice-fragoso.jpeg",
+            "foto": "img/personagens/apresentacao/alice-fragoso.webp",
             "texto": "Alice",
             "hora": "18:10"
           },
@@ -312,7 +312,7 @@
             "tipo": "in",
             "autor": "Mano",
             "autor_cor": "#e67e22",
-            "foto": "img/personagens/apresentacao/paulo-fragoso.jpeg",
+            "foto": "img/personagens/apresentacao/paulo-fragoso.webp",
             "texto": "Paulinho",
             "hora": "18:11"
           }

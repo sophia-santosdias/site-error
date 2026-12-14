@@ -1,16 +1,16 @@
 ::: whatsapp Meu bem
-:foto img/personagens/apresentacao/lorena-whats.png
+:foto img/personagens/apresentacao/lorena-whats.webp
 :fundo fragoso
 :eu eduarda
-< [foto img/whatsapp/lauradutra.png] | 22:09 | entregue
+< [foto img/whatsapp/lauradutra.webp] | 22:09 | entregue
 > Nada demais? | 22:09 | entregue
 > NADA DEMAIS? | 22:09 | entregue
-> [sticker img/stickers/olhoscoracao.png] | 22:10 | entregue
-> [sticker img/stickers/lagartadeiphone.png] | 22:10 | entregue
-> [sticker img/stickers/ursoamoroso.png] | 22:10 | entregue
-> [sticker img/stickers/tomemocionado.png] | 22:10 | entregue
-> [sticker img/stickers/bichobobesponjacoracoes.png] | 22:10 | entregue
-> [sticker img/stickers/bichoverdecoracoes.png] | 22:10 | entregue
+> [sticker img/stickers/olhoscoracao.webp] | 22:10 | entregue
+> [sticker img/stickers/lagartadeiphone.webp] | 22:10 | entregue
+> [sticker img/stickers/ursoamoroso.webp] | 22:10 | entregue
+> [sticker img/stickers/tomemocionado.webp] | 22:10 | entregue
+> [sticker img/stickers/bichobobesponjacoracoes.webp] | 22:10 | entregue
+> [sticker img/stickers/bichoverdecoracoes.webp] | 22:10 | entregue
 < Eduardaaa | 22:11 | entregue
 < Meu Deus, é só uma foto | 22:11 | entregue
 > GAROTA? | 22:11 | entregue
@@ -25,7 +25,7 @@
 > Tranquilo, fiz umas fotos mais cedo lá na Urca pra uma agência de turismo | 22:14 | entregue
 < Posso ver alguma? | 22:14 | entregue
 > Ainda estão no cartão, linda, mas fiz uma no celular, pera | 22:14 | entregue
-> [foto img/tweets/pordosol.png] | 22:15 | entregue
+> [foto img/tweets/pordosol.webp] | 22:15 | entregue
 < WOW | 22:15 | entregue
 < Eu nunca me acostumo com o pôr do sol do Rio, aqui é tão cinza... | 22:16 | entregue
 < Mas obviamente a fotógrafa faz tudo ficar ainda mais lindo! Essas cores combinam com você! | 22:16 | entregue
@@ -70,66 +70,66 @@
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:02 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 ODEIO MULHERES
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:02 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 Mentira eu amo e amo uma bem específica infelizmente
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:04 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 PQ ESSA DESGRAÇA NÃO PODE SER MAIS SIMPLES? QUEM É A MALUCA QUE QUER TER UM RELACIONAMENTO A DISTÂNCIAAAAA
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:04 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 Ata sou EU
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 23:05 · 01 jun. 26
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 Eu sou a pior pessoa do mundo
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 23:06 · 01 jun. 26
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 A Duda não merece isso mas o que eu faço agora?
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 23:08 · 01 jun. 26
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 PQ EU COMECEI A FALAR COM ELA??? EU TAVA QUIETA NO MEU CANTO TAVA TUDO BEM
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 23:09 · 01 jun. 26
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 Sua vida bem Lorena? Você é patética!
-:img img/tweets/seenforcando.png
+:img img/tweets/seenforcando.webp
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:06 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 Se vc gosta de alguém e diz que ama, vc quer tá perto né? Vc quer dar beijo, abraço, denguinho e ser boiola, né, né, né né?????
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:06 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 NÉ, LORENAAAAA?
 
 A LORENA NÃO CONCORDA A LORENA NÃO QUER A LORENA NÃO GOSTA DE MIM A LORENA VAI ME ENLOUQUECEEEER
-:img img/tweets/disgraca.png
+:img img/tweets/disgraca.webp
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:09 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 Se eu fosse uma pessoa equilibrada eu não estaria discutindo com a mesma mulher há meses pelo DIREITO DE OLHAR PRA CARA DELA
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 23:09 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 PATÉTICA
 VOCÊ
 É
@@ -211,21 +211,21 @@ Mas antes que pudesse chegar em sua mesa de trabalho, a ruiva ouviu três batida
 
 
 ::: whatsapp Lice
-:foto img/personagens/apresentacao/alice-fragoso.png
+:foto img/personagens/apresentacao/alice-fragoso.webp
 :fundo fragoso
 :eu eduarda
 > Tá acordada? | 23:30
 < Tô | 23:32
 > Obrigada❤️ | 23:33
 < Ué, não fiz nada! | 23:33
-< [sticker img/stickers/cachorrosonso.png] | 23:33
+< [sticker img/stickers/cachorrosonso.webp] | 23:33
 > A mamãe não é boa guardadora de segredo, sabe? | 23:34
-< [sticker img/stickers/bicudo.png] | 23:35
+< [sticker img/stickers/bicudo.webp] | 23:35
 > Tudo bem, não tô brava, precisava mesmo do papo psicóloga dela | 23:35
 < Quer vir aqui? Podemos dormir de conchinha | 23:36
 > A proposta é tentadora, mas preciso trabalhar | 23:37
 > Amanhã eu posso? | 23:37
-< [sticker img/stickers/vouvereaviso.png] | 23:38
+< [sticker img/stickers/vouvereaviso.webp] | 23:38
 > Você tá convivendo muito comigo com esses memes | 23:38
 < Alguma coisa legal tinha que ter, né | 23:39
 > VSF | 23:39
@@ -309,12 +309,12 @@ Um mês depois e já de volta ao Rio, a ruiva estava fotografando o casamento do
 
 Eduarda era uma profissional que amava capturar instantes, não gostava de nada posado, pra ela, as melhores imagens sempre eram as espontâneas, e aquilo a deixou com medo, não só de não conseguir imprimir sua identidade, como de não cumprir com as expectativas, porque casamentos precisavam de um mínimo de roteiro, mas o resultado mostrado rapidamente na tela da câmera agradou, não somente a ela, mas todos os presentes e sua missão tinha dado certo, pro alívio também do irmão, pela responsabilidade que o momento exigia, quer dizer, ainda faltava toda parte de edição e finalização antes de enviar o material pra gráfica responsável pelo álbum, porque a ruiva ainda não fazia aquilo, mas era o de menos, o nervosismo maior de não agradar já tinha passado, por isso, assim que chegou em casa na manhã seguinte, sentou diante do computador, como estava exatamente naquele momento, e conectou o cartão para descarregar todos os mais de 2.700 disparos brutos que havia feito, incluindo bastidores, arrumação dos noivos, cerimônia, festa e depoimentos dos convidados, que fez questão de gravar, eis que:
 
-::: imagem img/cenas/corrompido.png
+::: imagem img/cenas/corrompido.webp
 :::
 
 Eduarda gelou e não era forma de falar, ela sentiu o sangue parar de circular pelo corpo por dois segundos. Como assim? Ninguém tinha mexido naquela câmera, ela não tinha caído, nem molhado, nem nada, qual o problema então? Fechou a mensagem, tirou o cartão, assoprou, passou em sua blusa, respirou, rezou, encaixou de novo e:
 
-::: imagem img/cenas/corrompido.png
+::: imagem img/cenas/corrompido.webp
 :::
 
 Meu Deus. 
@@ -322,7 +322,7 @@ Meu Deus.
 Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria nos noivos e diria que o registro do dia mais importante da vida deles até ali iria existir somente na lembrança? As lágrimas de desespero já tomavam seu rosto e ele só aumentava, porque a ruiva simplesmente não sabia o que fazer depois de repetir o mesmo processo mais umas cinco vezes. Quem deveria procurar? Um hacker? Um pai de santo? Uma benzedeira? E pra quem ela poderia contar sobre aquele pequeno problema?
 
 ::: whatsapp Mano
-:foto img/personagens/apresentacao/paulinho.png
+:foto img/personagens/apresentacao/paulinho.webp
 :fundo fragoso
 :eu eduarda
 < Mana! Chegou bem em casa? | 10:23
@@ -340,7 +340,7 @@ Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria 
 < Espera | 10:38
 < Eu tentei descarregar as fotos que fiz do casamento e acho que | 10:39
 < Eduarda, eu acho que não quero terminar | 10:40
-> [sticker img/stickers/macaquinho.png] | 10:41
+> [sticker img/stickers/macaquinho.webp] | 10:41
 < COMO VC CONSEGUIU FAZER ISSO MEU DEUS??? | 10:41
 > Isso o quê? | 10:41
 < Duda, eu já decifrei, você tá me zoando, né? Tá querendo me deixar nervoso pra se vingar de todas as vezes que te chamei de Ernestina? Confessa! | 10:43
@@ -351,7 +351,7 @@ Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria 
 > NÃO SEI O QUE FAZER | 10:46
 > Você não tem nenhum amigo nerd? | 10:47
 < Nenhum que saiba fazer isso | 10:47
-> [sticker img/stickers/mulherchorosa.png] | 10:48
+> [sticker img/stickers/mulherchorosa.webp] | 10:48
 > E agora Paulinhoooo? | 10:48
 < Eu não sei | 10:48
 < Pq tipo tu ganha dinheiro tirando fotos e conseguiu perder as fotos | 10:49
@@ -379,7 +379,7 @@ Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria 
 :::
 
 ::: whatsapp Mili Ferette
-:foto img/personagens/apresentacao/emilia-ferette.png
+:foto img/personagens/apresentacao/emilia-ferette.webp
 :fundo fragoso
 :eu eduarda
 < Eduarda, oi, tudo certo? | 11:15
@@ -405,8 +405,8 @@ Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria 
 :::
 
 ::: whatsapp Mana
-:foto img/personagens/apresentacao/lorena-ferette.png
-:fundo img/personagens/apresentacao/emilia-wallpaper.png
+:foto img/personagens/apresentacao/lorena-ferette.webp
+:fundo img/personagens/apresentacao/emilia-wallpaper.webp
 :eu emilia
 > Mana | 11:53 | entregue
 < Fala | 11:58
@@ -425,12 +425,12 @@ Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria 
 < Mili, não | 12:06
 > Tá, tá, calma | 12:06 | entregue
 > Pera aí | 12:06 | entregue
-> [foto img/whatsapp/printEduarda.png] | 12:08 | entregue
+> [foto img/whatsapp/printEduarda.webp] | 12:08 | entregue
 < O arquivo corrompeu, é meio chato de resolver, mas tem como, fala pra ela procurar alguém de TI, vão saber ajudá-la | 12:10
 > Mas, Lo, VOCÊ é de TI, ela tá aqui online, ajuda | 12:10 | entregue
 < Emília, a menos que ela saiba mexer minimamente e você passando todas as indicações (eu já vi que não), eu teria que entrar remoto, como você fazer isso sem falar com ela? | 12:12
 > Não precisa falar, eu peço o link e te mando por aqui | 12:13 | entregue
-< [sticker img/stickers/homememburrado.png] | 12:13
+< [sticker img/stickers/homememburrado.webp] | 12:13
 > Meu Deus, Lorena, são as fotos do casamento todo, você não tem piedade? | 12:14 | entregue
 > Imagina se fosse o seu? | 12:14 | entregue
 < Isso jamais aconteceria, não vou casar | 12:15
@@ -441,8 +441,8 @@ Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria 
 :::
 
 ::: whatsapp Ruivinha
-:foto img/personagens/apresentacao/eduarda-fragoso.png
-:fundo img/personagens/apresentacao/emilia-wallpaper-prof.png
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
+:fundo img/personagens/apresentacao/emilia-wallpaper-prof.webp
 :eu emilia
 > Achei uma pessoa, ela vai ter que entrar remoto no teu PC, pode ser? | 12:17
 < Não que eu esteja em condições de exigir muito, mas quem? | 12:18
@@ -451,16 +451,16 @@ Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria 
 < [resp Achei uma pessoa] Lógico! Ela pode entrar na minha vida e fazer o que quiser comigo | 12:20
 > Garota? Kkkk | 12:21
 > Manda o link | 12:22
-< [foto img/whatsapp/helpdesk.png] | 12:24
+< [foto img/whatsapp/helpdesk.webp] | 12:24
 > Não mexe em nada | 12:25
 < 🫡 | 12:26
 ::: 
 
 ::: whatsapp Mana
-:foto img/personagens/apresentacao/lorena-ferette.png
-:fundo img/personagens/apresentacao/emilia-wallpaper.png
+:foto img/personagens/apresentacao/lorena-ferette.webp
+:fundo img/personagens/apresentacao/emilia-wallpaper.webp
 :eu emilia
-> [foto img/whatsapp/helpdesk.png] | 12:26 | entregue
+> [foto img/whatsapp/helpdesk.webp] | 12:26 | entregue
 > Faz tua mágica | 12:26 | entregue
 < Preciso da senha, Emília | 12:27
 > Meu Deus, que perturbação | 12:28 | entregue
@@ -488,7 +488,7 @@ Foram as duas palavras que repetiu em looping, porque como exatamente  chegaria 
 > Certo | 12:58 | entregue
 < Eduarda, as fotos já estão na pasta que criei... Fiz uma cópia tbm | 13:33
 > MEU DEUS VOCÊ CONSEGUIU | 13:34 | entregue
-> [sticker img/stickers/reginageorge.png] | 13:34 | entregue
+> [sticker img/stickers/reginageorge.webp] | 13:34 | entregue
 > Sério, você não tem noção, você acabou de salvar minha vida, minha reputação, a amizade do meu irmão, TUDO | 13:35 | entregue
 > Desculpa a empolgação é que eu tava muito nervosa | 13:35 | entregue
 < Ok | 13:37
@@ -530,7 +530,7 @@ Até que veio um novo evento, não profissional, mas seu notebook travando e faz
 
 Lorena parou de responder e, se a ruiva fosse ser sincera, ela também faria isso, porque naqueles últimos minutos parecia que simplesmente tinha desaprendido a ser funcional e falar, mas o que aconteceu em seguida fez seu coração disparar, porque durante semanas ela tinha tentado arrancar qualquer coisa daquela mulher, um emoji, uma frase, um áudio, um sinal de fumaça, até um xingamento daquele contato que não tinha rosto e de repente:
 
-::: imagem img/cenas/ligacaoLore.png
+::: imagem img/cenas/ligacaoLore.webp
 :::
 
 Com as mãos trêmulas, como nunca antes em toda sua vida, ela deslizou a seta verde pra direita e por dois segundos não ouviu nada, só uma respiração baixa do outro lado e então:
@@ -539,5 +539,5 @@ Com as mãos trêmulas, como nunca antes em toda sua vida, ela deslizou a seta v
 
 Mas depois de ouvir aquele timbre, ela soube que estava completamente fodida.
 
-::: imagem img/cenas/finalcap2.png
+::: imagem img/cenas/finalcap2.webp
 :::

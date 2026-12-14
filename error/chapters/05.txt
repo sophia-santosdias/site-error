@@ -37,7 +37,7 @@ A confusão de pensamentos foi interrompida quando a porta do quarto rangeu de l
 As tentativas não haviam começado ali, elas foram feitas desde a hora que havia recebido aquela frase, porque realmente não queria deixar Eduarda no escuro, mas não conseguia, Lorena oscilava entre o egoísmo de querer reter aquela luz que a ruiva trazia pros seus dias, mesmo que isso nunca tivesse ficado explícito pra outra garota, e a lucidez dolorosa de deixá-la ir, sabendo que aquilo seria o único ato de proteção possível, talvez pras duas. No final e com uma sensação incômoda de estar caminhando sobre um espelho que ameaçava trincar a qualquer momento, enviou apenas o suficiente para ganhar tempo.
 
 ::: whatsapp Eduarda
-:foto img/personagens/apresentacao/eduarda-fragoso.png
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
 :fundo lorena
 :eu lorena
 < Eu tô completamente apaixonada por você, Lorena. | 01:24
@@ -45,26 +45,26 @@ As tentativas não haviam começado ali, elas foram feitas desde a hora que havi
 :::
 
 ::: whatsapp Lice
-:foto img/personagens/apresentacao/alice-fragoso.png
+:foto img/personagens/apresentacao/alice-fragoso.webp
 :fundo fragoso
 :eu eduarda
 > Ela me mandou agora | 08:30
 < Eduarda, a gente chegou em casa tem umas três horas e você já tá fazendo meu celular vibrar? PQP, sabe.. | 08:35
-< [sticker img/stickers/pqmeperturbas.png] | 08:36
+< [sticker img/stickers/pqmeperturbas.webp] | 08:36
 > Desculpa, eu tô nervosa, não sei o que pensar | 08:37
 > Me ajuda, irmã | 08:37
 < A função de ser sua irmã mais velha é muito cansativa, eu não pedi isso não | 08:38
 > Alice, é sério | 08:38
 < Eu tbm tô falando sério, era pra eu tá numa cama desconhecida essa hora depois de uma noite tórrida, mas não, vim pra casa porque a neném tava quase chorando no bar | 08:39
 > Eu tô chorando agora | 08:39
-< [sticker img/stickers/shrek2.png] | 08:40
+< [sticker img/stickers/shrek2.webp] | 08:40
 < Eu vou aí | 08:40
 > Não | 08:41
 > Não quero | 08:41
 < Pq? | 08:41
 > Senão vou chorar mais, não quero ter uma crise | 08:41
 < E eu faço o quê, Eduarda??? Me ajuda a te ajudar!!! | 08:41
-> [foto img/whatsapp/printapaixonada.png] | 08:42
+> [foto img/whatsapp/printapaixonada.webp] | 08:42
 > O que você acha dessa resposta dela? | 08:42
 < Ela não ter nenhuma foto nesse contato chama mais minha atenção do que isso | 08:43
 < Ela não te dispensou, Duda, você aparentemente só a pegou de surpresa e ela te pediu um tempo, dá isso pra ela | 08:43
@@ -104,30 +104,30 @@ Bem não era exatamente a palavra que podia descrever a fotógrafa naquele insta
 — Maria Alice — mudando um pouco de foco, a arquiteta deu um estalo de dedos na frente do rosto e na direção da outra garota — Se você não tirar a cara desse telefone agora, eu vou jogar ele na Baía de Guanabara já, já — essa seria a hora que Eduarda riria dela se ferrando um pouco, porque com trinta anos na cara, ela ainda ouvia aquele tipo de sermão e porque praquela família tudo virava piada, mas o aperto dentro do peito era contínuo, quem tava ferrada era ela, porque tinha baixado toda sua guarda, pulado do penhasco sem nem olhar se tinha água lá embaixo e a total ausência de sinal do outro lado lhe fazia repensar cada milímetro daquela sua impulsividade de sempre.
 
 ::: tweet Juquinha | @lesbicapatetica | 13:28 · 13 out. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 Acho que meu pai esqueceu as variações entre a personalidade dele e a minha quando me aconselhou
-:img img/tweets/dwight-canto.png
+:img img/tweets/dwight-canto.webp
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 13:53 · 13 out. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 Estamos indo pro quarto dia nessa, sabe, Lorena? Jesus ressuscitou em três! Nem ele demorou tanto pra voltar!
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 13:55 · 13 out. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 In nesse
-:img img/tweets/periquito-quase-algo.png
+:img img/tweets/periquito-quase-algo.webp
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 20:33 · 13 out. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 Tô poucas ideias agora sem exceção
-:img img/tweets/gato-gago.png
+:img img/tweets/gato-gago.webp
 :::
 
 
@@ -140,10 +140,10 @@ Tô poucas ideias agora sem exceção
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 20:33 · 13 out. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 Oi vida
-:img img/tweets/buscar-balde.png
+:img img/tweets/buscar-balde.webp
 :::
 
 ::: whatsapp Lorena
@@ -170,14 +170,14 @@ Oi vida
 > Garota? | 21:27 | entregue
 > Eu tava morrendo achando que você iria sumir pra sempre e você escreve tudo isso? Como você quer que eu reaja? Honestamente eu pensei em tantas possibilidades, de você não ser feita pras mulheres (o que seria péssimo) ou ser mas não ser feita pra mim (o que seria ainda pior) e aí você some e volta falando que tbm me quer.... | 21:28 | entregue
 > Pq é isso, né? Não é uma nova ilusão minha, né? Você também me quer, não é? Eu posso surtar um pouco? Por favor, deixa! Eu vou surtar de qualquer jeito e antes de vc responder, pq EU JÁ TÔ SURTADA | 21:28 | entregue
-> [sticker img/stickers/gato-rosa-coracoes.png] | 21:32 | entregue
-> [sticker img/stickers/cerebro-coracoes.png] | 21:32 | entregue
-> [sticker img/stickers/figura-coracoes.png] | 21:32 | entregue
-> [sticker img/stickers/kermit-maos-coracoes.png] | 21:33 | entregue
-> [sticker img/stickers/kermit-mascara-coracoes.png] | 21:33 | entregue
-> [sticker img/stickers/gato-laranja-coracoes.png] | 21:33 | entregue
-> [sticker img/stickers/gato-branco-chorando.png] | 21:33 | entregue
-> [sticker img/stickers/gato-branco-deitado.png] | 21:33 | entregue
+> [sticker img/stickers/gato-rosa-coracoes.webp] | 21:32 | entregue
+> [sticker img/stickers/cerebro-coracoes.webp] | 21:32 | entregue
+> [sticker img/stickers/figura-coracoes.webp] | 21:32 | entregue
+> [sticker img/stickers/kermit-maos-coracoes.webp] | 21:33 | entregue
+> [sticker img/stickers/kermit-mascara-coracoes.webp] | 21:33 | entregue
+> [sticker img/stickers/gato-laranja-coracoes.webp] | 21:33 | entregue
+> [sticker img/stickers/gato-branco-chorando.webp] | 21:33 | entregue
+> [sticker img/stickers/gato-branco-deitado.webp] | 21:33 | entregue
 < Eduarda meu Deus kkk | 21:34
 > AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA | 21:35 | entregue
 > Pronto | 21:35 | entregue
@@ -188,10 +188,10 @@ Oi vida
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 01:18 · 14 out. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 MEU DEUS MEU DEUS MEU DEUS MEU DEUS MEU DEUS MEUENSKSNDMLSKEJDSVSBSJSMSNSNSN MSMSMZMSMSKSJSMSMSDHDUENDMSNDXNDJD MSMSMEMNDNDMSMDJNDMDS
-:img img/tweets/colapso-emocional.png
+:img img/tweets/colapso-emocional.webp
 :::
 
 Nem era preciso dizer o quanto a ruiva tava fora de si e daquela vez não haveria o mínimo esforço pra tentar conter o que sentia, porque era muita coisa pra administrar em pouco tempo, Lorena havia voltado, melhor do que isso, voltado não pra se despedir, mas pra dizer que Eduarda tinha sua reciprocidade, do jeitinho dela, mas a fotógrafa já a conhecia minimamente pra saber que aquilo era muita coisa. “Eu só me dei conta que, quando meu celular vibrava nesses dias, eu queria que fosse seu número e o fato de não ser, me incomodou mais do que deveria”, a carioca alimentou tanto a possibilidade daquelas palavras que agora tê-las na realidade parecia mais loucura que o ato de teorizar sem ter certeza de nada. “Mas a ideia de não ter você aqui me assusta mais do que a ideia de te deixar entrar”, ainda parecia delírio, dos grandes, mas Lorena tinha mesmo enviado aquelas palavras e permitido que ela atravessasse aquela porta rumo ao seu próprio universo, um espaço desconhecido e difícil de entender, mas que Eduarda faria questão de torná-lo o seu próprio. A sua garota ainda misteriosa também gostava de mulheres, ou melhor, a programadora também gostava dela, dela, dela, dela, somente dela e a ruiva sentia que não tinha o direito de pedir mais nada pro resto da sua existência, porque talvez aquilo fosse o significado real de ter muita sorte na vida e ela quase tinha certeza que seria capaz de voar de tão leve que sentia naquele momento. 
@@ -201,77 +201,77 @@ A ligação entrou pela madrugada, não somente naquele fatídico treze de outub
 ::: whatsapp Lorena
 :fundo fragoso
 :eu eduarda
-> [sticker img/stickers/anya-espiando.png] | 19:03
+> [sticker img/stickers/anya-espiando.webp] | 19:03
 > Oi | 19:03
-< [sticker img/stickers/anya-cara-torta.png] | 19:03
+< [sticker img/stickers/anya-cara-torta.webp] | 19:03
 < Oi | 19:03
-< [sticker img/stickers/anya-em-pe.png] | 19:04
+< [sticker img/stickers/anya-em-pe.webp] | 19:04
 < Como vc tá? | 19:04
-> [sticker img/stickers/anya-chico.png] | 19:04
+> [sticker img/stickers/anya-chico.webp] | 19:04
 > Exatamente assim com o Chico | 19:04
-< [sticker img/stickers/anya-maos-no-rosto.png] | 19:06
-> [sticker img/stickers/anya-cha.png] | 19:06
+< [sticker img/stickers/anya-maos-no-rosto.webp] | 19:06
+> [sticker img/stickers/anya-cha.webp] | 19:06
 > E vc, gatinha? | 19:07
-< [sticker img/stickers/anya-estudando.png] | 19:07
+< [sticker img/stickers/anya-estudando.webp] | 19:07
 < Exatamente assim | 19:07
-< [sticker img/stickers/anya-codigos.png] | 19:08
+< [sticker img/stickers/anya-codigos.webp] | 19:08
 < Se eu ver mais códigos na minha frente hoje eu nem sei | 19:08
-> [sticker img/stickers/anya-chorando.png] | 19:08
+> [sticker img/stickers/anya-chorando.webp] | 19:08
 > Poxa, não quero você assim | 19:08
-> [sticker img/stickers/anya-incendio-sorrindo.png] | 19:09
+> [sticker img/stickers/anya-incendio-sorrindo.webp] | 19:09
 > E se destruirmos sua empresa | 19:09
-< [sticker img/stickers/anya-incendio-cara.png] | 19:09
+< [sticker img/stickers/anya-incendio-cara.webp] | 19:09
 < Vamos | 19:10
-> [sticker img/stickers/anya-chocada.png] | 19:10
+> [sticker img/stickers/anya-chocada.webp] | 19:10
 > Não me segura, eu tô falando sério | 19:10
-< [sticker img/stickers/anya-oculos-mlg.png] | 19:12
+< [sticker img/stickers/anya-oculos-mlg.webp] | 19:12
 < Para, não vamos usar nosso réu primário com isso | 19:12
 < Temos uma coisa melhor pra fazer | 19:12
-> [sticker img/stickers/anya-animada.png] | 19:13
+> [sticker img/stickers/anya-animada.webp] | 19:13
 > Fala que é o que tô pensando | 19:13
-< [sticker img/stickers/anya-oculos-de-pe.png] | 19:13
+< [sticker img/stickers/anya-oculos-de-pe.webp] | 19:13
 < Assistir Spy? Óbvio! | 19:13
 < Vamos? | 19:14
-> [sticker img/stickers/anya-oculos-sorrindo.png] | 19:14
+> [sticker img/stickers/anya-oculos-sorrindo.webp] | 19:14
 > Agoraaaa | 19:14
 :::
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 23:16 · 24 out. 25
-:foto img/personagens/apresentacao/eduarda-fragoso.png
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
 VCS TBM TEM UM PARZINHO PRA ASSISTIR ANYA COM VCS? NÃO? QUE PENA! EU TENHOOOOOO
 :::
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 23:17 · 24 out. 25
-:foto img/personagens/apresentacao/eduarda-fragoso.png
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
 É tão bonitinho ver ela falando das coisinhas de nerdzinha dela, ela fica toda fofinha se empolgando
-:img img/tweets/querido-diario-boiolei.png
+:img img/tweets/querido-diario-boiolei.webp
 :::
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 23:20 · 24 out. 25
-:foto img/personagens/apresentacao/eduarda-fragoso.png
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
 Tweetei na conta errada de novo, gente, desculpa! Tô com a agenda livre na quinta, aproveitem que tô inspirada 😊
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 23:22 · 24 out. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Nunca me senti dessa forma. É... muito bom
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 23:23 · 24 out. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Ainda tenho medo, ainda é estranho, ainda é tudo confuso e eu não consigo conversar sobre isso com a Mili e a minha mãe, mas tô me sentindo bem eu acho
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 23:23 · 24 out. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 A Duda é tão única, sei lá, ela tem um jeito que me faz querer confiar
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 23:24 · 24 out. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Mas sempre tem essa maldita voz que traz tudo de volta e fala que não devo
 :::
@@ -304,8 +304,8 @@ Mas sempre tem essa maldita voz que traz tudo de volta e fala que não devo
 <Mano> Achamos a Lorena? | 23:41
 > Eu tô de muito bom humor pra me irritar com isso | 23:41
 > ELA TBM GOSTA DE MIM | 23:42
-<Cunha> [sticker img/stickers/finalmente-os-refrescos.png] | 23:43
-<Mag> [sticker img/stickers/pabllo-chocada.png] | 23:43
+<Cunha> [sticker img/stickers/finalmente-os-refrescos.webp] | 23:43
+<Mag> [sticker img/stickers/pabllo-chocada.webp] | 23:43
 <Mano> Passado, chocado | 23:43
 <Mag> Eu amo que o Paulinho nunca tem uma figurinha | 23:44
 <Lice> Esse menino é uma chacota | 23:44
@@ -353,7 +353,7 @@ Não era o certo, nem algo que se orgulharia em contar pra alguém no futuro, ma
 ::: whatsapp Lorena
 :fundo fragoso
 :eu eduarda
-< [foto img/whatsapp/lauradutra-2.jpg] | 00:23
+< [foto img/whatsapp/lauradutra-2.webp] | 00:23
 < Sou eu, Eduarda. Desculpa a demora pra isso. Eu realmente morro de vergonha de foto, tenho muitos complexos, mas não quero perder o que temos.\n\nSei que não é exatamente o que você espera e que precisa de mais, mas tô dando esse passo hoje. | 00:23
 :::
 
@@ -366,7 +366,7 @@ Pegou novamente o celular com a conversa ainda aberta e pôde admirar Lorena de 
 ::: whatsapp Lorena
 :fundo fragoso
 :eu eduarda
-< [foto img/whatsapp/lauradutra-2.jpg] | 00:23
+< [foto img/whatsapp/lauradutra-2.webp] | 00:23
 < Sou eu, Eduarda. Desculpa a demora pra isso. Eu realmente morro de vergonha de foto, tenho muitos complexos, mas não quero perder o que temos.\n\nSei que não é exatamente o que você espera e que precisa de mais, mas tô dando esse passo hoje. | 00:23
 > Lorena? | 02:35 | entregue
 > Eu não vou ter meus eventuais surtos usando memes pq eu tô meio chocada | 02:36 | entregue
@@ -387,7 +387,7 @@ Eduarda não teve resposta, mas não insistiu, pelo tempo que a mensagem havia c
 ::: grupo cade-a-lorena
 :eu eduarda
 :fundo fragoso
-> [foto img/whatsapp/lauradutra-2.jpg] | 02:45 | entregue
+> [foto img/whatsapp/lauradutra-2.webp] | 02:45 | entregue
 > PAGUEM COM A LÍNGUA!!!!! A LENDA TEM ROSTO E É UMA DEUSA, A MINHA DEUSA | 02:45 | entregue
 > REZEM POR MIM QUE EU TÔ PASSANDO MAAAAAAAAL | 02:46 | entregue
 <Lice> TÁ EXPLICADO O GRITO QUE ESSA GAROTA DEU, ELA ACORDOU O PRÉDIO INTEIROOOO, QUIÇÁ O BAIRRO | 02:47
@@ -413,26 +413,26 @@ Eduarda não teve resposta, mas não insistiu, pelo tempo que a mensagem havia c
 ::: grupo benca-seu-agenor
 :eu eduarda
 :fundo fragoso
-> [foto img/whatsapp/lauradutra-2.jpg] | 09:55
+> [foto img/whatsapp/lauradutra-2.webp] | 09:55
 > A NORA DE VOCÊS, FAMÍLIA | 09:55
 > FUTURA LORENA FRAGOSO | 09:56
 > LORENA FERETTE FRAGOSO, COMBINA, NÉ? | 09:56
 > EDUARDA FERETTE FRAGOSO TBM | 09:56
 > HEIN, HEIN HEIN | 09:56
 <Juca> O grito foi por isso então | 10:57
-<Papaizinho> [foto img/whatsapp/o-grito-munch.png] | 10:57
+<Papaizinho> [foto img/whatsapp/o-grito-munch.webp] | 10:57
 <Papaizinho> O grito saiu dessa tela e se materializou nessa casa hoje | 10:58
 > DESCULPAAAAAA | 10:58
 > EU REALMENTE FUI PEGA DE SURPRESA | 10:58
 <Lice> E ainda tá gritando | 10:59
 <Mano> Quem mudou o nome desse grupo? | 10:59
-> [sticker img/stickers/juquinha-lixando.png] | 11:02
+> [sticker img/stickers/juquinha-lixando.webp] | 11:02
 > Não sei de nada | 11:02
-<Lice> [sticker img/stickers/bart-oculos-sofa.png] | 11:02
+<Lice> [sticker img/stickers/bart-oculos-sofa.webp] | 11:02
 <Lice> Nem eu | 11:02
-<Juca> [sticker img/stickers/patrick-cilios-labios.png] | 11:03
+<Juca> [sticker img/stickers/patrick-cilios-labios.webp] | 11:03
 <Juca> Eu tbm não | 11:03
-<Papaizinho> [sticker img/stickers/peter-griffin-batom-telefone.png] | 11:03
+<Papaizinho> [sticker img/stickers/peter-griffin-batom-telefone.webp] | 11:03
 <Papaizinho> Muito menos eu | 11:03
 > Kkkkklkkkkkk | 11:03
 > PAI | 11:03
@@ -448,8 +448,8 @@ Eduarda não teve resposta, mas não insistiu, pelo tempo que a mensagem havia c
 <Lice> E eu vou sair pra arrumar outra nora pra vcs | 11:06
 <Papaizinho> Uma hora dessa? Mas vai lá, filha, nada de meninos | 11:07
 <Papaizinho> Orgulho de vcs pertecerem a comunidade ljbqt | 11:07
-> [sticker img/stickers/mulher-rindo-maos-rosto.png] | 11:10
-<Lice> [sticker img/stickers/tres-mulheres-rindo.png] | 11:10
+> [sticker img/stickers/mulher-rindo-maos-rosto.webp] | 11:10
+<Lice> [sticker img/stickers/tres-mulheres-rindo.webp] | 11:10
 <Juca> Lgbtqiapn+, amor | 11:11
 <Papaizinho> Muita letra, confundi kkkk | 11:11
 <Lice> Ai, pai, te amo, nunca mude! E eu tô indo agora, porque ela quer me conhecer a luz do dia, então vou levá-la pra almoçar e pode deixar que não está nos meus planos arrumar um genro pra vc | 11:12
@@ -481,19 +481,19 @@ Apesar da barreira da imagem ter sido devidamente derrubada, Lorena ainda pareci
 
 Ela ficou parada olhando a tela por um bom tempo.
 
-::: imagem img/cenas/spotify-1.jpg
+::: imagem img/cenas/spotify-1.webp
 :::
 
-::: imagem img/cenas/spotify-2.jpg
+::: imagem img/cenas/spotify-2.webp
 :::
 
 Apesar dessas cismas ainda rodarem a mente da carioca, elas seguiram construindo uma rotina que era só delas, uma que ficava suspensa no espaço entre o Rio e São Paulo, com Eduarda limpando as patas de Bartolomeu depois do passeio enquanto Lorena lhe contava alguma atualização do trabalho em TI, ela cozinhando enquanto a ruiva ouvia o barulho das panelas e a  sua respiração  pelo fone de ouvido, enquanto permanecia estirada  em sua cama... passaram a assistir mais filmes e séries “juntas”, assim como o anime preferido de ambas, dando o play exatamente no mesmo segundo e comentando por áudio ou ligação. Dividiam os dias bons e os caóticos, principalmente por parte da fotógrafa, o que rolava nos jantares de família e os cansaços da rotina, às vezes Eduarda ouvia as vozes de Emília e de Marília e tinha vontade de puxar algum papo, conhecer melhor as duas mulheres, principalmente Emília, que havia passado de um possível interesse amoroso pra sua futura cunhada, mas Lorena não dava aquela opção e ela preferia ficar na dela, ainda temendo que qualquer passo em falso afastasse sua garota ao invés de aproximá-la. Não era o ideal, mas era o que tinha naquele instante e a carioca ainda queria lidar com tudo, falava mais da família e no quanto estavam ansiosos pra conhecer a programadora, o que não era uma inverdade, porque a realidade era que se dependesse somente da ruiva, aquele relacionamento já tinha atingido a quadratura perfeita e seria 100% real, mas ela já tinha alguma coisa, mesmo que ainda encontrasse uma justificativa sutil, uma entrega de projeto importante, uma indisposição da mãe ou qualquer outra barreira que mantivesse a distância de quatrocentos quilômetros intocada, Eduarda já tinha o principal, que era Lorena ali e tê-la em seus ouvidos e no seu coração, sabendo que ocupava os mesmos lugares nela, já era maior do que qualquer coisa dos relacionamentos passados e aquilo ainda parecia muito surreal. 
 
 ::: tweet Juquinha | @lesbicapatetica | 19:25 · 26 dez. 25
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 :privada
 EU QUERO ELA CADA DIA MAIS SABE
-:img img/tweets/laranja-direto-ao-ponto.png
+:img img/tweets/laranja-direto-ao-ponto.webp
 :::
 
 Era uma sexta-feira à noite, um dia depois do Natal, em que a ruiva havia ficado menos no telefone do que gostaria, mas a família lhe mataria se fosse diferente, ao mesmo tempo que Lorena também não pareceu tão disponível, pelo mesmo motivo. O Rio de Janeiro estava cobrando seu preço no calor que aquela época do ano trazia e ela estava com o ar no mínimo, deitada de pijama laranja do pateta, com Bartolomeu estirado do seu lado, roncando alto. A ruiva havia trabalhado mais que o habitual em uma campanha específica e suas pernas também cobravam por isso, não queria ter trabalhado, havia planejado um descanso, mas como PJ e ainda mais naquela data do ano em que os fotógrafos eram mais do que requisitados pros eventos públicos e familiares, Eduarda não podia se dar aquele luxo, ou talvez sim, mas gostava de manter sua independência, apesar de ainda morar com os pais e depois de chegar em casa e descarregar tudo, tomar um belo banho, jantar ao lado da minha família o que ainda restava da ceia e fofocar um pouco com minha irmã, enquanto brincavam com os bichos, finalmente dava toda atenção pra sua loira. Elas já estavam em ligação de voz há pouco mais de uma hora, com assuntos aleatórios, até desaguar numa daquelas quietudes confortáveis, onde dava para ouvir o ar passando pelo fone de ouvido e foi naquele instante que a mesma coragem que surgiu no envio daquele “Eu tô completamente apaixonada por você” voltou repentina, numa urgência de dar nome para o que dividiam há meses. 
@@ -505,13 +505,13 @@ Era uma sexta-feira à noite, um dia depois do Natal, em que a ruiva havia ficad
 — Tô pensando aqui... a gente já divide tanta coisa, né? As fofocas, os dias ruins, os mil áudios que trocamos — ia numerando — Você já sabe o efeito que tem em mim, por que a gente não oficializa isso de vez? — o silêncio do outro lado mudou de textura na mesma hora, da tranquilidade de antes, passando pro pesado e a ruiva quase conseguia ouvir as engrenagens da cabeça dela travando, num recuo que ela já conhecia, mas antes que Lorena pudesse soltar um daqueles “não sei” ou tentar mudar de assunto, a fotógrafa se apressou em continuar, deixando seu sotaque sair mais fluido, e tentando ser o chão firme que a loira precisava naquele momento — Não precisa assustar, não, mulher — riu fraco e ouviu o suspiro da programadora — Só tô falando em voz alta o que a gente já faz todo dia, meu bem, a gente passa horas conversando, troca músicas, assiste filmes juntas, trocamos confidências, já sabemos tanto uma da outra, eu já conto as coisas para você antes mesmo de contar para qualquer pessoa, assim como procuro sua voz quando tô feliz e também quando tô triste — respirou mais fundo — Eu já sinto a sua falta a todo tempo, já tenho ciúmes quando imagino a gente não dando certo e tudo que eu tenho de você sendo dado à outra pessoa, já faço planos... — Lorena permanecia quieta absorvendo tudo — Eventualmente, a gente vai se encontrar e sinto que isso precisa de uma camada de confiança, será que ela não viria com um título? Eu não saio com mais ninguém desde que te conheci, assim como também não tenho interesse em mais nenhuma mulher, acho que você também não, o nosso comportamento já é de namoro, um namoro monogâmico, Lo — a fotógrafa fez questão de frisar aquele ponto — Só falta a gente aceitar e, olha, não precisa me responder agora, toma seu tempo e pensa com carinho, mas depois entra lá no nosso relicário que eu te deixei uma mensagem — indicou, depois do que havia feito com a ajuda da irmã mais cedo. Não havia ficado exatamente como gostaria, mas tava ansiosa demais e não queria perder mais tempo pesquisando, aquilo já dava pro gasto antes de fazer algo mais elaborado. Lorena concordou e elas desligaram à pedido da mais nova, que havia ficado com o coração na boca e precisando do tempo oferecido pela ruiva. 
 
 ::: tweet Lorena Ferette | @prostradinha | 20:59 · 26 dez. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Todo dia a Eduarda me surpreende de um jeito diferente e eu me sinto cada vez mais sufocada
 :::
 
 ::: tweet Lorena Ferette | @prostradinha | 21:00 · 26 dez. 25
-:foto img/personagens/apresentacao/lorena-avatar.png
+:foto img/personagens/apresentacao/lorena-avatar.webp
 :privada
 Não de um jeito ruim, ela é incrível, me sinto sufocada por tudo que preciso fazer
 :::
@@ -522,7 +522,7 @@ O bipe do encerramento da chamada ecoou no quarto de São Paulo, devolvendo a Lo
 
 Com as mãos levemente trêmulas, abriu o aplicativo do Spotify seguindo a instrução que a carioca havia dado e acessando a playlist que compartilhavam. O topo da lista tinha sido modificado minutos atrás, não havia mensagens de texto, apenas uma sequência exata de nove títulos enfileirados que se comunicavam por Eduarda em forma de melodia:
 
-::: imagem img/cenas/spotify-3.jpg
+::: imagem img/cenas/spotify-3.webp
 :::
 
 Lorena releu os nomes das faixas em ordem, uma, duas, três vezes, depois ouviu música por música, onde além dos títulos, que formavam o pedido feito pela fotógrafa, traziam letras que continham dizeres muito específicos... “Você tem sido meu lar, já é tanta coisa que nem sei...”, “E eu ainda te espero chegar...”, “Quero apostar tudo em você e eu...”, “Deixa eu te mostrar um sonho real...”, “Quero cantar em você, quero tocar em você...”, “Me lanço com gosto no teu mar, fica perto e não me deixa nenhum segundo sem você...”, “Both of us thinking how good it can be...”, “Se você quiser ser ‘minha namoradinha’ e me der o seu carinho sem ter fim, pra você eu digo sim”, “Olhar nos olhos de alguém e conseguir dizer estou feliz... Fica comigo, namora comigo, casa comigo, viva comigo até o fim”, cada trecho daquele trazia tudo que Eduarda sentia e queria lhe oferecer e era um impacto emocional que a programadora nunca tinha vivido antes, como estar numa correnteza e decidir se tentava remar contra ou apenas se deixava levar, mesmo sem certeza alguma de onde aquela água lhe carregaria. Queria dizer sim, a parte dela que vinha sendo alimentada pela constância solar de Eduarda implorava para se render àquela segurança virtual, mas a culpa pelo segredo da foto, somada à lucidez de que estava aceitando algo com uma contagem regressiva invisível, apertava sua garganta. 
@@ -531,7 +531,7 @@ Ainda assim, a perspectiva de perder aquela voz, de ver a carioca se cansar de s
 
 Sem abrir o chat e sem digitar uma única palavra de texto, a catarinense buscou a faixa que traduzia o exato nó que operava em seu peito desde que aquela garota havia entrado em sua vida, apertou o botão, adicionou a música logo após o pedido, deixando que a canção de Roberta Sá desse a sua resposta, sinalizando à ruiva daquele movimento e do outro lado, no Rio de Janeiro, Eduarda viu a tela do aplicativo atualizar e os versos começarem a rodar em seu fone de ouvido, preenchendo tudo:
 
-::: imagem img/cenas/letra.jpg
+::: imagem img/cenas/letra.webp
 :::
 
 Elas não tinham combinado, mas ouviam a música ao mesmo tempo, talvez com alguns segundos de diferença, mas estavam absortas naquele mesmo sentimento, Lorena fechou os olhos, se deixando guiar pela melodia que corria no escuro do quarto, ela continuava ali, trancada em seu canto, mas agora a porta havia sido aberta mais um pouco, não a do quarto em si, de outro espaço, o seu, aquele infinito mais do que particular. Sua resposta não era a clichê, não era assim que ela funcionava e Eduarda já sabia disso e a canção escolhida era uma confissão de que talvez não fosse pra ruiva estar ali, mas que aquela brecha tinha ganhado alguns centímetros e a sentença veio na última frase. 

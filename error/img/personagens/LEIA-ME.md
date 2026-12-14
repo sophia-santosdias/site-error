@@ -18,7 +18,7 @@ Use o nome do personagem em minúsculas, sem acentos e sem espaços:
 
 ```
 ::: tweet Eduarda Fragoso | @dudafragoso | 08:42 PM · 01 jun. 26
-:foto img/personagens/eduarda-fragoso.jpg
+:foto img/personagens/eduarda-fragoso.webp
 Texto do tweet aqui.
 :::
 ```

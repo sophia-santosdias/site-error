@@ -5,47 +5,47 @@ Notas muito boas da autora nessa parte babado
 ---
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 08:42 · 01 jun. 26
-:foto img/personagens/eduarda-fragoso.png
+:foto img/personagens/eduarda-fragoso.webp
 Tô sentindo um cheirinho, quem mais?
-:img img/tweets/dejacu.png
+:img img/tweets/dejacu.webp
 + 2,648 Visualizações · 2,949 Retweets · 949 Curtidas 
 
 :resposta Alice Fragoso | @bestfragoso | 08:50 · 01 jun. 26
-:foto img/personagens/apresentacao/alice-fragoso.jpeg
+:foto img/personagens/apresentacao/alice-fragoso.webp
 E ela apronta de novo, menina burra mds
 :::
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 08:43 · 01 jun. 26
-:foto img/personagens/eduarda-fragoso.png
+:foto img/personagens/eduarda-fragoso.webp
 Que saco, pq ela não pode simplesmente abrir a porra da câmera e me deixar ver a carinha linda dela?
 + 1,008 Visualizações · 10 Retweets · 509 Curtidas
 
 :resposta Alice Fragoso | @bestfragoso | 08:50 · 01 jun. 26
-:foto img/personagens/apresentacao/alice-fragoso.jpeg
+:foto img/personagens/apresentacao/alice-fragoso.webp
 Para de se expor aqui Eduardaaaaa
 :::
 
 ::: tweet Eduarda Fragoso | @dudafragoso | 08:48 · 01 jun. 26
-:foto img/personagens/eduarda-fragoso.png
+:foto img/personagens/eduarda-fragoso.webp
 Pôr do sol Espatódico
 📷
-:img img/tweets/pordosol.png
+:img img/tweets/pordosol.webp
 + 5,329 Visualizações · 634 Retweets · 3,178 Curtidas
 
 :resposta Paulinho Fragoso | @littlepaulo | 08:57 · 01 jun. 26
-:foto img/personagens/apresentacao/paulo-fragoso.jpeg
+:foto img/personagens/apresentacao/paulo-fragoso.webp
 Ala a sonsa se fazendo kkkkkk
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 08:55 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 Postei na conta errada de novo nas foda-se eu
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 08:55 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 Eu só queria poder dar uns cheirinhos, sabe? Ser a patética que eu sou pessoalmente mas ela não colabora
-:img img/tweets/primeiradecepcao.png
+:img img/tweets/primeiradecepcao.webp
 :::
 
 == Ponto de Vista: Narrador ==
@@ -78,7 +78,7 @@ Eram muitas perguntas e, no fundo, Eduarda já parecia saber as respostas de tod
 :eu eduarda
 <Lice> Eduarda, tu não cansa? | 21:26
 <Mano> Postando foto bonita de pôr do sol como se os seguidores dela não tivessem visto ela sendo gada pela 34632 só essa semana | 21:26
-> [sticker img/stickers/brancadeneveviado.png] | 21:29
+> [sticker img/stickers/brancadeneveviado.webp] | 21:29
 > Me deixem em paz, tô boa não | 21:29
 <Mano> 🖕🏼🖕🏼🖕🏼 | 21:30
 <Lice> E quando você tá? | 21:30
@@ -88,7 +88,7 @@ Eram muitas perguntas e, no fundo, Eduarda já parecia saber as respostas de tod
 > Ai, vão se foder vocês dois, tá tudo bem | 21:33
 <Cunha> Que movimento é esse aqui essa hora da noite? | 21:34
 <Mano> Adivinha, amor... | 21:34
-> [sticker img/stickers/lavem.png] | 21:35
+> [sticker img/stickers/lavem.webp] | 21:35
 <Mag> Eu nem preciso voltar a conversa pra saber que tá rolando outra intervenção | 21:35
 > Chegou quem faltava | 21:35
 <Mag> O que foi dessa vez, ruiva? | 21:36
@@ -96,15 +96,15 @@ Eram muitas perguntas e, no fundo, Eduarda já parecia saber as respostas de tod
 > Pq vocês não viver os relacionamentos perfeitos de vocês e me deixam na fossa em paz? Ah, esqueci, vcs não tem | 21:37
 <Mano> Sendo que... | 21:37
 <Cunha> Sendo que... | 21:37
-> [sticker img/stickers/brancadenevetiraohetero.png] | 21:38
+> [sticker img/stickers/brancadenevetiraohetero.webp] | 21:38
 <Lice> Eduarda, sai da defensiva, a gente só quer te ajudar... | 21:38
 > Ok, mas: | 21:39
-> [sticker img/stickers/gatoreclamao.png] | 21:39
+> [sticker img/stickers/gatoreclamao.webp] | 21:39
 <Cunha> Eu acho fascinante que a Duda tem uma figurinha pra cada ocasião | 21:40
 <Mano> E ela sempre acha em tempo recorde, antes do próximo digitar | 21:40
 <Mag> E eu roubo todas | 21:41
 <Lice> FOCO ELA VAI FALAR | 21:41
-<Lice> [sticker img/stickers/chatavaifalar.png] | 21:42
+<Lice> [sticker img/stickers/chatavaifalar.webp] | 21:42
 > 👌💥 | 21:42
 <Mag> O amor de irmãos é realmente lindo ❤️🩷🧡💜 | 21:44
 > GENTE | 21:44
@@ -130,7 +130,7 @@ Eram muitas perguntas e, no fundo, Eduarda já parecia saber as respostas de tod
 <Mano> Tenso | 21:54
 <Lice> Esse é o teu melhor, Paulo? | 21:54
 <Mano> É que você já disse tudo, se aquele programa da MTV ainda existisse, dava pra inscrever a Juquinha nele, pq certeza que é um | 21:55
-> [sticker img/stickers/queriachorar.png] | 21:55
+> [sticker img/stickers/queriachorar.webp] | 21:55
 <Cunha> Eu sei que você tá apaixonada e ficamos meio burros nessa fase, mas o que VOCÊ acha dessa história? | 21:56
 <Mag> Sendo sincera, amiga | 21:56
 > É estranho, eu sei, eu também não consigo entender todas essas negativas dela, mas vocês não entendem... | 21:57
@@ -140,9 +140,9 @@ Eram muitas perguntas e, no fundo, Eduarda já parecia saber as respostas de tod
 > Mas é sério, ela é diferente, não sei explicar | 21:58
 > E vcs não entenderiam pq não a conhecem | 21:59
 <Lice> Nem você | 22:00
-> [sticker img/stickers/ignoradaxuxa.png] | 22:00
+> [sticker img/stickers/ignoradaxuxa.webp] | 22:00
 > Enfim, temos uma conexão, eu sinto, mas tbm taria mentindo se dissesse que tô 10% feliz | 22:01
-<Mag> [sticker img/stickers/expectativasbaixas.png] | 22:01
+<Mag> [sticker img/stickers/expectativasbaixas.webp] | 22:01
 > Foi o corretor, não tô 10000% feliz | 22:02
 <Mano> Até ele sabe | 22:02
 <Mano> A pergunta é: o que você vai fazer com isso agora que admitiu? | 22:02
@@ -150,14 +150,14 @@ Eram muitas perguntas e, no fundo, Eduarda já parecia saber as respostas de tod
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 22:05 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 Tudo que me falaram agora entrou por um ouvido e vai sair pelo meu cu pq ELA ME CHAMOU e nada mais importa
 :::
 
 ::: tweet Juquinha | @lesbicapatetica | 22:05 · 01 jun. 26
-:foto img/personagens/apresentacao/eduarda-iconpriv.png
+:foto img/personagens/apresentacao/eduarda-iconpriv.webp
 NÃO TEM COMO IGNORAR ESSA MULHER NÃO TEM!!!!! TÔ INDO MEU BEEEEEEEEEEEEEEM 
-:img img/tweets/abelhahomem.png
+:img img/tweets/abelhahomem.webp
 :::
 
 Eduarda sabia que seus irmãos e as amigas tinham razão, já era junho de 2026, aquela relação não avançava e eles queriam seu bem, assim como os pais, que também tinham conhecimento do seu relacionamento e não pareciam muito satisfeitos, não por ser uma garota, porque isso nunca tinha sido um problema, Eduardo, pai da ruiva, até já havia agido como cúmplice em algumas roubadas que a filha se meteu tentando conquistar alguém no passado, a insatisfação era por ver a garota agir como se tudo pudesse ter uma explicação, se apagando aos poucos em prol de uma relação que parecia cada vez mais sem futuro e talvez aquele pensamento também fizesse sentido na mente da fotógrafa, por mais que ela ainda defendesse a namorada. 
@@ -175,7 +175,7 @@ E simplesmente porque era ela, mas também porque aquela ferramenta era usada ra
 Né?
 
 ::: whatsapp Meu bem
-:foto img/personagens/apresentacao/lorena-whats.png
+:foto img/personagens/apresentacao/lorena-whats.webp
 :fundo fragoso
 :eu eduarda
 < Duda? | 22:02
@@ -187,5 +187,5 @@ Né?
 < Mas antes eu queria te mandar uma coisa | 22:08
 > O quê? | 22:09
 < Nada demais, mas é pra agradecer pela paciência que sempre tem comigo, fazendo o que sempre me pede: | 22:08
-< [foto img/whatsapp/lauradutra.png] | 22:09
+< [foto img/whatsapp/lauradutra.webp] | 22:09
 :::

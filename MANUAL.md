@@ -19,24 +19,24 @@ Permite criar posts individuais ou threads encadeadas com múltiplos tweets e re
 #### Exemplo de Thread com Múltiplos Tweets:
 ```text
 ::: tweet Eduarda Fragoso | @dudafragoso | 07:30 · 12 mar
-:foto img/personagens/eduarda-fragoso.png
+:foto img/personagens/eduarda-fragoso.webp
 Tô sentindo um cheirinho, quem mais?
 + 2,648 Visualizações · 2,949 Retweets
 
 :resposta Lorena Ferette | @lorenaferette | 07:31 · 12 mar
-:foto img/personagens/lorena-ferette.png
+:foto img/personagens/lorena-ferette.webp
 E ela apronta de novo, menina burra mds
 + 312 Visualizações
 
 :resposta Lorena Ferette | @lorenaferette | 07:32 · 12 mar
-:foto img/personagens/lorena-ferette.png
+:foto img/personagens/lorena-ferette.webp
 Depois reclama quando leva exposed
 + 325 Visualizações
 
 :resposta Alice Fragoso | @bestfragoso | 07:35 · 12 mar
-:foto img/personagens/apresentacao/alice-fragoso.jpeg
+:foto img/personagens/apresentacao/alice-fragoso.webp
 Cheguei pro exposed 👀
-:img img/personagens/apresentacao/alice-banner.jpeg
+:img img/personagens/apresentacao/alice-banner.webp
 + 1,420 Visualizações · 150 Curtidas
 :::
 ```
@@ -55,7 +55,7 @@ Cheguei pro exposed 👀
 #### Exemplo de Tweet Interativo Aberto para Respostas de Leitores:
 ```text
 ::: tweet Eduarda Fragoso | @dudafragoso | 07:30 · 12 mar
-:foto img/personagens/eduarda-fragoso.png
+:foto img/personagens/eduarda-fragoso.webp
 :respostas
 Tô sentindo um cheirinho, quem mais?
 + 2,648 Visualizações · 2,949 Retweets
@@ -85,7 +85,7 @@ O sistema **busca automaticamente** a foto e a cor temática do remetente cadast
 Se o grupo mudou de nome ou de foto naquele momento da história, você pode passar as alterações no cabeçalho ou em diretivas:
 
 ```text
-::: grupo manezinhas | As Três Manezinhas | img/personagens/apresentacao/marilia-vaz.jpeg
+::: grupo manezinhas | As Três Manezinhas | img/personagens/apresentacao/marilia-vaz.webp
 :membros Mãe, Mili, Lorena
 = Sexta-feira
 <Mãe> Mudei o nome do grupo kkkk | 19:00
@@ -97,9 +97,9 @@ Se o grupo mudou de nome ou de foto naquele momento da história, você pode pas
 #### 1.2.3. Criando um Grupo Novo Direto no Capítulo:
 ```text
 ::: grupo Amigos da Faculdade
-:foto img/personagens/apresentacao/eduarda-fragoso.jpg
+:foto img/personagens/apresentacao/eduarda-fragoso.webp
 :membros Duda, Paulinho, Maggye, Você
-:fundo img/personagens/apresentacao/wallpaper-fragoso.png
+:fundo img/personagens/apresentacao/wallpaper-fragoso.webp
 <Paulinho> Bora pro barzinho hoje? | 20:00
 <Maggye> Partiu! | 20:01
 > Chego em 10 minutos | 20:02
@@ -196,15 +196,15 @@ Simula chats diretos com o **mesmo visual dos grupos**: cabeçalho com foto e no
 
 ```text
 ::: whatsapp Eduarda Fragoso
-:foto img/personagens/eduarda-fragoso.png
+:foto img/personagens/eduarda-fragoso.webp
 :fundo duda
 :eu lorena
 = Hoje
 < Ei, tá ocupada agora? | 14:32
 > Depende de quem tá perguntando | 14:33
 < Grossa | 14:33
-< [sticker img/stickers/gatoreclamao.png] | 14:34
-> [foto img/whatsapp/lauradutra.png] Olha isso | 14:35
+< [sticker img/stickers/gatoreclamao.webp] | 14:34
+> [foto img/whatsapp/lauradutra.webp] Olha isso | 14:35
 :::
 ```
 
@@ -233,7 +233,7 @@ Os posts ficam no arquivo [`instagram.json`](instagram.json) e aparecem na aba *
   "posts": [
     {
       "id": "ig01",
-      "imagens": ["img/instagram/ig01.jpg", "img/instagram/ig01-b.jpg"],
+      "imagens": ["img/instagram/ig01.webp", "img/instagram/ig01-b.jpg"],
       "legenda": "Texto com #hashtag e @mencao",
       "data": "12 de março",
       "local": "Rio de Janeiro",
@@ -357,14 +357,14 @@ O arquivo `personagens.json` contém os núcleos, os personagens e os grupos de 
     "personagens": [
       {
         "nome": "Lorena Ferette",
-        "foto": "img/personagens/apresentacao/lorena-ferette.png",
+        "foto": "img/personagens/apresentacao/lorena-ferette.webp",
         "twitter": {
           "handle": "@prostradinha",
           "privada": true,
           "bio": "Vou usar meu nome, ninguém nunca vai ver mesmo",
-          "banner": "img/personagens/apresentacao/lorena-banner.png",
+          "banner": "img/personagens/apresentacao/lorena-banner.webp",
           "banner_position": "center 40%",
-          "avatar": "img/personagens/apresentacao/lorena-avatar.png",
+          "avatar": "img/personagens/apresentacao/lorena-avatar.webp",
           "seguindo": "0",
           "seguidores": "0"
         },
@@ -379,8 +379,8 @@ O arquivo `personagens.json` contém os núcleos, os personagens e os grupos de 
         "id": "manezinhas",
         "nome": "Manezinhas",
         "membros": "Irmã, Mãe, Você",
-        "foto": "img/personagens/apresentacao/marilia-vaz.jpeg",
-        "fundo": "img/personagens/apresentacao/wallpaper-ferette.jpeg",
+        "foto": "img/personagens/apresentacao/marilia-vaz.webp",
+        "fundo": "img/personagens/apresentacao/wallpaper-ferette.webp",
         "mensagens": [
           {
             "tipo": "out",
@@ -392,7 +392,7 @@ O arquivo `personagens.json` contém os núcleos, os personagens e os grupos de 
             "tipo": "in",
             "autor": "Mãe",
             "autor_cor": "#b842bd",
-            "foto": "img/personagens/apresentacao/marilia-vaz.jpeg",
+            "foto": "img/personagens/apresentacao/marilia-vaz.webp",
             "texto": "Marília",
             "hora": "18:10"
           },
@@ -400,7 +400,7 @@ O arquivo `personagens.json` contém os núcleos, os personagens e os grupos de 
             "tipo": "in",
             "autor": "Irmã",
             "autor_cor": "#8fa31e",
-            "foto": "img/personagens/apresentacao/emilia-ferette.png",
+            "foto": "img/personagens/apresentacao/emilia-ferette.webp",
             "texto": "Emília",
             "hora": "18:10"
           }
@@ -429,7 +429,7 @@ O arquivo `personagens.json` contém os núcleos, os personagens e os grupos de 
 Cada personagem pode ter `"apelido"` (texto) e/ou `"apelidos"` (lista). Todos viram nomes válidos para `<Apelido>` nas mensagens dos grupos e das conversas:
 
 ```json
-{ "nome": "Paulo Fragoso", "apelido": "Paulinho", "apelidos": ["Mano"], "foto": "img/personagens/apresentacao/paulo-fragoso.jpeg" }
+{ "nome": "Paulo Fragoso", "apelido": "Paulinho", "apelidos": ["Mano"], "foto": "img/personagens/apresentacao/paulo-fragoso.webp" }
 ```
 
 ---

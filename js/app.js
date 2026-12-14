@@ -213,11 +213,11 @@
   }
 
   var WA_WALLPAPERS = {
-    "lorena": "img/personagens/apresentacao/wallpaper-ferette.jpeg",
-    "ferette": "img/personagens/apresentacao/wallpaper-ferette.jpeg",
-    "duda": "img/personagens/apresentacao/wallpaper-fragoso.png",
-    "eduarda": "img/personagens/apresentacao/wallpaper-fragoso.png",
-    "fragoso": "img/personagens/apresentacao/wallpaper-fragoso.png"
+    "lorena": "img/personagens/apresentacao/wallpaper-ferette.webp",
+    "ferette": "img/personagens/apresentacao/wallpaper-ferette.webp",
+    "duda": "img/personagens/apresentacao/wallpaper-fragoso.webp",
+    "eduarda": "img/personagens/apresentacao/wallpaper-fragoso.webp",
+    "fragoso": "img/personagens/apresentacao/wallpaper-fragoso.webp"
   };
 
   // Cor do balão de quem está na 1ª pessoa do chat (":eu nome")
