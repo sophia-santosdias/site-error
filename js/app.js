@@ -2084,7 +2084,6 @@
   // pro link normal, em tela cheia, que é mais fácil no toque).
   function buildPcDesktop(onAbrirApp) {
     var wrap = el("div", { "class": "pc-desktop" });
-    wrap.appendChild(el("a", { href: "#/", "class": "pc-sair", "aria-label": "Sair do computador" }, "×"));
     var icons = el("div", { "class": "pc-icons" });
     PC_APPS.forEach(function (app) {
       var icon = el("a", { "class": "pc-icon", href: "#/computador/" + app.id });
@@ -2109,6 +2108,7 @@
     wrap.appendChild(icons);
 
     var bar = el("div", { "class": "pc-bar" });
+    bar.appendChild(el("a", { href: "#/", "class": "pc-desligar", "aria-label": "Sair do computador" }, "⏻"));
     bar.appendChild(el("span", { "class": "pc-bar-user" }, "lorena@archlinux"));
     bar.appendChild(el("div", { "class": "pc-bar-janelas" }));
     bar.appendChild(el("span", { "class": "pc-bar-clock" }, pcClock()));
