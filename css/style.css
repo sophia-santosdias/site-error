@@ -1920,10 +1920,15 @@ body.ig-modal-open { overflow: hidden; }
   border-radius: 32px; overflow: hidden; background: var(--strip);
   display: flex; flex-direction: column; border: 2px solid #2a0810;
 }
-/* entalhe (notch) da câmera frontal, no topo centralizado */
+/* entalhe (notch) tipo "ilha": pílula no topo + lente da câmera com brilho azulado */
 .cel-tela::before {
-  content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
-  width: 10px; height: 10px; border-radius: 50%; background: #2a0810; z-index: 10;
+  content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+  width: 70px; height: 16px; border-radius: 10px; background: #050505; z-index: 10;
+}
+.cel-tela::after {
+  content: ""; position: absolute; top: 10px; left: calc(50% + 16px);
+  width: 7px; height: 7px; border-radius: 50%; z-index: 11;
+  background: radial-gradient(circle at 35% 35%, #5a8fc0, #0a1420 70%);
 }
 .cel-status {
   flex-shrink: 0; display: flex; align-items: center; justify-content: center;
