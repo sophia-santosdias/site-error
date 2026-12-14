@@ -2732,6 +2732,66 @@
     });
   }
 
+  // ---------- Celular da Duda (simulador de Android) ----------
+  var CEL_APPS = [
+    { id: "mensagens", nome: "Mensagens", glifo: "✉" },
+    { id: "telefone", nome: "Telefone", glifo: "☎" },
+    { id: "camera", nome: "Câmera", glifo: "◉" },
+    { id: "galeria", nome: "Galeria", glifo: "▦" },
+    { id: "navegador", nome: "Navegador", glifo: "◎" },
+    { id: "config", nome: "Configurações", glifo: "⚙" }
+  ];
+
+  function buildCelHome() {
+    var wrap = el("div", { "class": "cel-home" });
+    wrap.appendChild(el("a", { href: "#/", "class": "pc-sair", "aria-label": "Sair do celular" }, "×"));
+
+    var status = el("div", { "class": "cel-status" });
+    status.appendChild(el("span", { "class": "cel-status-hora" }, pcClock()));
+    wrap.appendChild(status);
+
+    var grid = el("div", { "class": "cel-icons" });
+    CEL_APPS.forEach(function (app) {
+      var icon = el("a", { "class": "cel-icon", href: "#/celular/" + app.id });
+      var glyphBox = el("span", { "class": "cel-icon-glyph" });
+      var img = el("img", { src: "img/celular/" + app.id + ".svg", alt: "", loading: "lazy" });
+      var fallback = el("span", { "class": "cel-icon-fallback" }, app.glifo);
+      fallback.hidden = true;
+      img.addEventListener("error", function () { img.hidden = true; fallback.hidden = false; });
+      glyphBox.appendChild(img);
+      glyphBox.appendChild(fallback);
+      icon.appendChild(glyphBox);
+      icon.appendChild(el("span", { "class": "cel-icon-label" }, app.nome));
+      grid.appendChild(icon);
+    });
+    wrap.appendChild(grid);
+    return wrap;
+  }
+
+  function buildCelApp(appId) {
+    var app = CEL_APPS.filter(function (a) { return a.id === appId; })[0];
+    var box = el("div", { "class": "cel-app" });
+    var topo = el("div", { "class": "cel-app-topo" });
+    topo.appendChild(el("a", { href: "#/celular", "class": "cel-app-voltar", "aria-label": "Voltar" }, "←"));
+    topo.appendChild(el("span", { "class": "cel-app-titulo" }, app ? app.nome : "Celular"));
+    box.appendChild(topo);
+    var corpo = el("div", { "class": "cel-app-corpo" });
+    corpo.appendChild(el("p", { "class": "cel-app-placeholder" }, "Em construção — logo esse aplicativo funciona de verdade."));
+    box.appendChild(corpo);
+    return box;
+  }
+
+  function celularPage(appId) {
+    var app = CEL_APPS.filter(function (a) { return a.id === appId; })[0];
+    document.title = (appId ? (app ? app.nome : "Celular") : "Celular") + " · " + cfg.title;
+    var bezel = el("div", { "class": "cel-bezel" });
+    var tela = el("div", { "class": "cel-tela" });
+    tela.appendChild(appId ? buildCelApp(appId) : buildCelHome());
+    bezel.appendChild(tela);
+    view.replaceChildren(bezel);
+    window.scrollTo(0, 0);
+  }
+
   // ::: perfil ig01 ig03 ig02   (prévia do perfil com a grade; sem ids mostra todos os posts)
   function renderIgPerfilBlock(title, inner, igData) {
     if (!igData || !igData.posts) return null;
@@ -3031,14 +3091,17 @@
     var mbChars = document.getElementById("mb-chars");
     var mbIg = document.getElementById("mb-ig");
     var mbPc = document.getElementById("mb-pc");
+    var mbCel = document.getElementById("mb-cel");
     if (!mbHome) return;
     var isChars = location.hash === "#/personagens";
     var isIg = location.hash === "#/instagram";
     var isPc = /^#\/computador/.test(location.hash);
-    mbHome.classList.toggle("active", !isChars && !isIg && !isPc);
+    var isCel = /^#\/celular/.test(location.hash);
+    mbHome.classList.toggle("active", !isChars && !isIg && !isPc && !isCel);
     if (mbChars) mbChars.classList.toggle("active", isChars);
     if (mbIg) mbIg.classList.toggle("active", isIg);
     if (mbPc) mbPc.classList.toggle("active", isPc);
+    if (mbCel) mbCel.classList.toggle("active", isCel);
   }
 
   var mbTheme = document.getElementById("mb-theme-toggle");
@@ -3132,6 +3195,8 @@
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
     if (mPc) { computadorPage(mPc[1] || null); return; }
+    var mCel = location.hash.match(/^#\/celular(?:\/([\w-]+))?$/);
+    if (mCel) { celularPage(mCel[1] || null); return; }
     var m = location.hash.match(/^#\/cap\/([\w-]+)$/);
     if (m) chapterPage(m[1]); else home();
   }
