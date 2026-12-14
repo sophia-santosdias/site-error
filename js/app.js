@@ -2140,8 +2140,108 @@
     bar.appendChild(btnDesligar);
     bar.appendChild(el("span", { "class": "pc-bar-user" }, "lorena@archlinux"));
     bar.appendChild(el("div", { "class": "pc-bar-janelas" }));
+    var linkWindows = el("a", { href: "#/computador2", "class": "pc-bar-skin", title: "ver versão Windows" }, "⊞");
+    linkWindows.addEventListener("click", function () { pcSistemaEscolhido = "windows"; });
+    bar.appendChild(linkWindows);
     bar.appendChild(el("span", { "class": "pc-bar-clock" }, pcClock()));
     wrap.appendChild(bar);
+
+    return wrap;
+  }
+
+  // mesmo computador da Lorena, só que com visual Windows 11 em vez de Arch Linux —
+  // mesmos 5 aplicativos, mesmos dados (arquivos/diário vêm do mesmo banco).
+  function buildWinDesktop(onAbrirApp) {
+    var wrap = el("div", { "class": "win-desktop" });
+    var icons = el("div", { "class": "win-icons" });
+    PC_APPS.forEach(function (app) {
+      var icon = el("a", { "class": "win-icon", href: "#/computador2/" + app.id });
+      var glyphBox = el("span", { "class": "win-icon-glyph" });
+      var img = el("img", { src: "img/computador/" + app.id + ".svg", alt: "", loading: "lazy" });
+      var fallback = el("span", { "class": "win-icon-fallback" }, app.glifo);
+      fallback.hidden = true;
+      img.addEventListener("error", function () { img.hidden = true; fallback.hidden = false; });
+      glyphBox.appendChild(img);
+      glyphBox.appendChild(fallback);
+      icon.appendChild(glyphBox);
+      icon.appendChild(el("span", { "class": "win-icon-label" }, app.nome));
+      if (onAbrirApp) {
+        icon.addEventListener("click", function (e) {
+          if (pcEhTelaPequena()) return;
+          e.preventDefault();
+          onAbrirApp(app.id);
+        });
+      }
+      icons.appendChild(icon);
+    });
+    wrap.appendChild(icons);
+    wrap.appendChild(el("div", { "class": "pc-bar-janelas", hidden: "" }));
+
+    var taskbar = el("div", { "class": "win-taskbar" });
+    var startMenu = el("div", { "class": "win-startmenu" });
+    startMenu.hidden = true;
+
+    function abrir(appId) {
+      startMenu.hidden = true;
+      btnStart.classList.remove("ativo");
+      if (onAbrirApp) onAbrirApp(appId);
+    }
+
+    PC_APPS.forEach(function (app) {
+      var item = el("a", { href: "#/computador2/" + app.id });
+      var img = el("img", { src: "img/computador/" + app.id + ".svg", alt: "", loading: "lazy" });
+      var fallback = el("span", {}, app.glifo);
+      fallback.hidden = true;
+      img.addEventListener("error", function () { img.hidden = true; fallback.hidden = false; });
+      item.appendChild(img);
+      item.appendChild(fallback);
+      item.appendChild(el("span", {}, app.nome));
+      if (onAbrirApp) {
+        item.addEventListener("click", function (e) {
+          if (pcEhTelaPequena()) return;
+          e.preventDefault();
+          abrir(app.id);
+        });
+      }
+      startMenu.appendChild(item);
+    });
+
+    var btnStart = el("button", { type: "button", "class": "win-start", "aria-label": "Menu iniciar" });
+    btnStart.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9"/><rect x="2" y="13" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/></svg>';
+    btnStart.addEventListener("click", function () {
+      startMenu.hidden = !startMenu.hidden;
+      btnStart.classList.toggle("ativo", !startMenu.hidden);
+    });
+    taskbar.appendChild(btnStart);
+
+    var btnSair = el("a", { href: "#/", "class": "win-taskbar-icon", "aria-label": "Sair do computador" });
+    btnSair.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>';
+    taskbar.appendChild(btnSair);
+
+    PC_APPS.forEach(function (app) {
+      var chip = el("a", {
+        href: "#/computador2/" + app.id, "class": "win-taskbar-icon",
+        "aria-label": app.nome, title: app.nome
+      });
+      var img = el("img", { src: "img/computador/" + app.id + ".svg", alt: "", loading: "lazy" });
+      img.addEventListener("error", function () { chip.textContent = app.glifo; });
+      chip.appendChild(img);
+      if (onAbrirApp) {
+        chip.addEventListener("click", function (e) {
+          if (pcEhTelaPequena()) return;
+          e.preventDefault();
+          abrir(app.id);
+        });
+      }
+      taskbar.appendChild(chip);
+    });
+
+    var linkLinux = el("a", { href: "#/computador", "class": "win-taskbar-icon", title: "ver versão Arch Linux" }, "🐧");
+    linkLinux.addEventListener("click", function () { pcSistemaEscolhido = "linux"; });
+    taskbar.appendChild(linkLinux);
+    taskbar.appendChild(el("span", { "class": "win-clock" }, pcClock()));
+    taskbar.appendChild(startMenu);
+    wrap.appendChild(taskbar);
 
     return wrap;
   }
@@ -2565,7 +2665,7 @@
   // ---------- gerenciador de janelas do computador (só fora do celular) ----------
   var PC_JANELA_MIN_W = 260, PC_JANELA_MIN_H = 180;
 
-  function criarGerenciadorJanelas(desktopEl, d, fs, diario) {
+  function criarGerenciadorJanelas(desktopEl, d, fs, diario, skin) {
     var janelas = {}; // appId -> estado da janela
     var zTopo = 10;
     var taskbar = desktopEl.querySelector(".pc-bar-janelas");
@@ -2614,7 +2714,7 @@
       var builder = PC_BUILDERS[appId];
 
       var idx = Object.keys(janelas).length;
-      var janela = el("div", { "class": "pc-win" });
+      var janela = el("div", { "class": skin === "windows" ? "pc-win pc-win--win11" : "pc-win" });
       janela.style.left = (24 + idx * 26) + "px";
       janela.style.top = (16 + idx * 22) + "px";
       janela.style.width = "60%";
@@ -2746,6 +2846,61 @@
     return tela;
   }
 
+  // tela de escolha do sistema (dual boot): aparece uma vez por visita, antes de entrar
+  // no Computador; cada ícone leva pra uma versão diferente (Arch Linux ou Windows).
+  var pcSistemaEscolhido = null; // null | "linux" | "windows"
+  function buildPcBootSelector(aoEscolher) {
+    var tela = el("div", { "class": "pc-boot pc-boot-selecao" });
+    tela.appendChild(el("p", { "class": "pc-boot-selecao-titulo" }, "escolha o sistema"));
+    var opcoes = el("div", { "class": "pc-boot-selecao-opcoes" });
+
+    [
+      { id: "linux", nome: "Linux", src: "img/computador/linux.svg", glifo: "🐧" },
+      { id: "windows", nome: "Windows", src: "img/computador/windows.svg", glifo: "⊞" }
+    ].forEach(function (sistema) {
+      var btn = el("button", { type: "button", "class": "pc-boot-selecao-opcao" });
+      var img = el("img", { src: sistema.src, alt: "" });
+      var fallback = el("span", { "class": "pc-boot-selecao-fallback" }, sistema.glifo);
+      fallback.hidden = true;
+      img.addEventListener("error", function () { img.hidden = true; fallback.hidden = false; });
+      btn.appendChild(img);
+      btn.appendChild(fallback);
+      btn.appendChild(el("span", { "class": "pc-boot-selecao-nome" }, sistema.nome));
+      btn.addEventListener("click", function () { aoEscolher(sistema.id); });
+      opcoes.appendChild(btn);
+    });
+
+    tela.appendChild(opcoes);
+    return tela;
+  }
+
+  // ponto de entrada único do Computador: mostra a escolha de sistema na primeira vez
+  // (nesta visita) e depois manda pra versão certa, lembrando a escolha pro resto da visita.
+  function computadorEntradaPage(appId) {
+    if (appId) {
+      if (pcSistemaEscolhido === "windows") computador2Page(appId);
+      else computadorPage(appId);
+      return;
+    }
+    if (pcSistemaEscolhido === "windows") { computador2Page(null); return; }
+    if (pcSistemaEscolhido === "linux") { computadorPage(null); return; }
+
+    document.title = "Computador · " + cfg.title;
+    var pagina = el("div", { "class": "pc-page-wrap" });
+    pagina.appendChild(buildPcRotateAviso());
+    var bezelSel = el("div", { "class": "pc-bezel" });
+    var conteudoSel = el("div", { "class": "pc-bezel-conteudo" });
+    bezelSel.appendChild(conteudoSel);
+    bezelSel.appendChild(buildPcCurativo());
+    conteudoSel.appendChild(buildPcBootSelector(function (escolha) {
+      pcSistemaEscolhido = escolha;
+      if (escolha === "windows") computador2Page(null); else computadorPage(null);
+    }));
+    pagina.appendChild(bezelSel);
+    view.replaceChildren(pagina);
+    window.scrollTo(0, 0);
+  }
+
   function computadorPage(appId) {
     Promise.all([loadComputadorData(), loadPcArquivos(), loadPcDiario()]).then(function (res) {
       var d = res[0], fs = res[1], diario = res[2];
@@ -2796,6 +2951,60 @@
         barra.appendChild(dicaPopup);
       }
       botoes.appendChild(el("a", { href: "#/computador", "class": "pc-janela-botao pc-janela-fechar", "aria-label": "Fechar" }, "×"));
+      barra.appendChild(botoes);
+      wrap.appendChild(barra);
+
+      wrap.appendChild(builder ? builder(d, fs, diario) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
+      var bezelApp = el("div", { "class": "pc-bezel" });
+      bezelApp.appendChild(buildPcCurativo());
+      bezelApp.appendChild(wrap);
+      pagina.appendChild(bezelApp);
+      view.replaceChildren(pagina);
+      window.scrollTo(0, 0);
+    });
+  }
+
+  // mesmo computador da Lorena (mesma moldura, câmera e curativo, mesmos dados), só que
+  // com visual Windows 11 em vez de Arch Linux. Sem a animação de boot por enquanto.
+  function computador2Page(appId) {
+    Promise.all([loadComputadorData(), loadPcArquivos(), loadPcDiario()]).then(function (res) {
+      var d = res[0], fs = res[1], diario = res[2];
+      var pagina = el("div", { "class": "pc-page-wrap" });
+      pagina.appendChild(buildPcRotateAviso());
+
+      if (!appId) {
+        document.title = "Computador · " + cfg.title;
+        var gerenciador = null;
+        var bezelDesktop = el("div", { "class": "pc-bezel" });
+        var conteudoDesktop = el("div", { "class": "pc-bezel-conteudo" });
+        var desktopEl = buildWinDesktop(function (idApp) { if (gerenciador) gerenciador.abrirJanela(idApp); });
+        conteudoDesktop.appendChild(desktopEl);
+        bezelDesktop.appendChild(conteudoDesktop);
+        bezelDesktop.appendChild(buildPcCurativo());
+        pagina.appendChild(bezelDesktop);
+        view.replaceChildren(pagina);
+        window.scrollTo(0, 0);
+        gerenciador = criarGerenciadorJanelas(desktopEl, d, fs, diario, "windows");
+        return;
+      }
+      var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
+      document.title = (app ? app.nome : "Computador") + " · " + cfg.title;
+      var builder = PC_BUILDERS[appId];
+
+      var wrap = el("div", { "class": "pc-screen pc-win--win11" });
+      var barra = el("div", { "class": "pc-janela-barra" });
+      barra.appendChild(el("span", { "class": "pc-janela-titulo" }, app ? app.nome : "Computador"));
+      var botoes = el("div", { "class": "pc-janela-botoes" });
+      botoes.appendChild(el("a", { href: "#/computador2", "class": "pc-janela-botao pc-janela-min", "aria-label": "Minimizar" }, "–"));
+      if (app && app.dica) {
+        var dicaPopup = el("div", { "class": "pc-janela-dica" }, app.dica);
+        dicaPopup.hidden = true;
+        var botaoDica = el("button", { type: "button", "class": "pc-janela-botao pc-janela-ajuda", "aria-label": "Ajuda" }, "?");
+        botaoDica.addEventListener("click", function () { dicaPopup.hidden = !dicaPopup.hidden; });
+        botoes.appendChild(botaoDica);
+        barra.appendChild(dicaPopup);
+      }
+      botoes.appendChild(el("a", { href: "#/computador2", "class": "pc-janela-botao pc-janela-fechar", "aria-label": "Fechar" }, "×"));
       barra.appendChild(botoes);
       wrap.appendChild(barra);
 
@@ -3257,7 +3466,7 @@
   var pcComputadorAberto = false; // pra saber quando está SAINDO do Computador (destravar orientação)
   function route() {
     updateMobileBar();
-    var mPc = location.hash.match(/^#\/computador(?:\/([\w-]+))?$/);
+    var mPc = location.hash.match(/^#\/(computador2?)(?:\/([\w-]+))?$/);
     view.classList.toggle("pc-page", !!mPc);
     document.body.classList.toggle("pc-fullscreen", !!mPc);
     // a tela cheia agora é independente da navegação: só entra sozinha aqui, dentro do
@@ -3271,7 +3480,11 @@
     pcComputadorAberto = !!mPc;
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
-    if (mPc) { computadorPage(mPc[1] || null); return; }
+    if (mPc) {
+      if (mPc[1] === "computador2") computador2Page(mPc[2] || null);
+      else computadorEntradaPage(mPc[2] || null);
+      return;
+    }
     var mCel = location.hash.match(/^#\/celular(?:\/([\w-]+))?$/);
     if (mCel) { celularPage(mCel[1] || null); return; }
     var m = location.hash.match(/^#\/cap\/([\w-]+)$/);

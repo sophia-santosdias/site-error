@@ -1806,12 +1806,41 @@ body.ig-modal-open { overflow: hidden; }
   .pc-boot-linha.pc-boot-cursor::after { animation: none; }
 }
 
+/* tela de escolha de sistema (dual boot): ícone do Windows ou pinguim do Linux */
+.pc-boot-selecao { align-items: center; justify-content: center; gap: 22px; }
+.pc-boot-selecao-titulo {
+  margin: 0; font-size: .74rem; letter-spacing: .04em; text-transform: lowercase; opacity: .75;
+}
+.pc-boot-selecao-opcoes { display: flex; gap: 22px; }
+.pc-boot-selecao-opcao {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: 92px; padding: 16px 10px; border-radius: 6px;
+  background: transparent; border: 1px solid rgba(88, 194, 124, .3);
+  color: inherit; font-family: var(--mono); cursor: pointer;
+}
+.pc-boot-selecao-opcao:hover, .pc-boot-selecao-opcao:focus-visible {
+  border-color: rgba(88, 194, 124, .8); background: rgba(88, 194, 124, .08);
+}
+.pc-boot-selecao-opcao img, .pc-boot-selecao-fallback {
+  width: 34px; height: 34px; object-fit: contain; font-size: 1.6rem;
+  display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 0 4px rgba(88, 194, 124, .4));
+}
+.pc-boot-selecao-fallback[hidden] { display: none; }
+.pc-boot-selecao-nome { font-size: .7rem; }
+
 .pc-desligar {
   flex-shrink: 0; display: flex; align-items: center; justify-content: center;
   width: 18px; height: 18px; margin-right: 8px;
   color: var(--muted); text-decoration: none; font-size: .9rem;
 }
 .pc-desligar:hover { color: var(--accent); }
+.pc-bar-skin {
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; margin-right: 8px;
+  color: var(--muted); text-decoration: none; font-size: .85rem;
+}
+.pc-bar-skin:hover { color: var(--accent); }
 
 .pc-rotate-aviso { display: none; }
 
@@ -2044,6 +2073,76 @@ body.ig-modal-open { overflow: hidden; }
   .pc-vscode { flex-direction: column; }
   .pc-vscode-sidebar { width: auto; border-right: 0; border-bottom: 1px solid var(--border); }
 }
+
+/* ---------- Computador da Lorena, versão Windows (mesmo computador, outro visual) ---------- */
+.win-desktop {
+  position: relative; display: flex; flex-direction: column;
+  width: 100%; aspect-ratio: 16 / 9; max-height: min(78vh, 640px); margin: 0 auto;
+  overflow: hidden; border-radius: 1px;
+  background: linear-gradient(160deg, #1f6feb 0%, #0b3d91 45%, #04142e 100%);
+  font-family: var(--text-font, inherit);
+}
+.win-icons {
+  flex: 1; min-height: 0; overflow: auto; padding: 16px;
+  display: grid; grid-template-columns: repeat(auto-fill, 76px); grid-auto-rows: 84px;
+  gap: 4px; align-content: start;
+}
+.win-icon {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 76px; text-decoration: none; color: #fff; padding: 6px; border-radius: 4px;
+}
+.win-icon:hover, .win-icon:focus-visible { background: rgba(255, 255, 255, .14); }
+.win-icon-glyph {
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6));
+}
+.win-icon-glyph img { width: 32px; height: 32px; object-fit: contain; }
+.win-icon-label { font-size: .64rem; text-align: center; line-height: 1.2; text-shadow: 0 1px 2px rgba(0, 0, 0, .85); }
+
+.win-taskbar {
+  flex-shrink: 0; height: 36px; position: relative;
+  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 8px;
+  background: rgba(22, 22, 26, .88); border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.win-start, .win-taskbar-icon {
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  border-radius: 4px; color: #fff; background: transparent; border: 0; text-decoration: none; cursor: pointer;
+}
+.win-taskbar-icon img { width: 18px; height: 18px; object-fit: contain; }
+.win-start:hover, .win-start.ativo, .win-taskbar-icon:hover { background: rgba(255, 255, 255, .12); }
+.win-clock {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  font-size: .64rem; color: #fff; font-family: var(--mono);
+}
+.win-startmenu {
+  position: absolute; left: 50%; bottom: 42px; transform: translateX(-50%);
+  width: 70%; max-width: 230px; z-index: 30;
+  background: rgba(30, 30, 36, .97); border: 1px solid rgba(255, 255, 255, .1); border-radius: 8px;
+  padding: 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+}
+.win-startmenu[hidden] { display: none; }
+.win-startmenu a {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none;
+  color: #fff; font-size: .58rem; text-align: center; padding: 6px 2px; border-radius: 6px;
+}
+.win-startmenu a:hover { background: rgba(255, 255, 255, .12); }
+.win-startmenu img { width: 24px; height: 24px; object-fit: contain; }
+
+/* janela estilo Windows 11: botões min/max/fechar à direita, fechar fica vermelho no hover */
+.pc-win--win11 .pc-win-barra, .pc-win--win11.pc-screen > .pc-janela-barra {
+  background: #2b2b30; border-bottom: 1px solid rgba(255, 255, 255, .08); padding-left: 10px;
+}
+.pc-win--win11 .pc-win-titulo, .pc-win--win11.pc-screen .pc-janela-titulo { color: #eee; }
+.pc-win--win11 .pc-win-botao, .pc-win--win11.pc-screen .pc-janela-botao {
+  border-radius: 0; width: 42px; color: #ccc;
+}
+.pc-win--win11 .pc-win-botao:hover, .pc-win--win11.pc-screen .pc-janela-botao:hover { background: rgba(255, 255, 255, .08); }
+.pc-win--win11 .pc-win-fechar:hover, .pc-win--win11.pc-screen .pc-janela-fechar:hover { background: #e81123 !important; color: #fff !important; }
+.pc-win--win11 .pc-win-corpo { background: var(--strip); }
+/* sem isso o app único do Windows herdava o brilho verde de CRT da tela do Arch */
+.pc-win--win11.pc-screen { background: var(--strip); color: var(--text); text-shadow: none; }
+.pc-win--win11.pc-screen::before, .pc-win--win11.pc-screen::after { display: none; }
 
 /* ---------- Celular da Duda (Android simulado) ---------- */
 .cel-wrap { position: relative; width: min(100%, 300px); margin: 1.4em auto; }
