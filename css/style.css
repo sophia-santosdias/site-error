@@ -1881,12 +1881,6 @@ body.ig-modal-open { overflow: hidden; }
   font-family: var(--mono); font-size: .72rem; text-align: center;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
 }
-/* desalinho sutil, pra não ficar um grid perfeito demais */
-.pc-icon:nth-child(1) { transform: rotate(-2deg) translate(2px, -4px); }
-.pc-icon:nth-child(2) { transform: rotate(1.4deg) translate(-3px, 3px); }
-.pc-icon:nth-child(3) { transform: translate(3px, 6px); }
-.pc-icon:nth-child(4) { transform: rotate(-1.2deg) translate(-4px, -2px); }
-.pc-icon:nth-child(5) { transform: rotate(1.8deg) translate(2px, -5px); }
 
 .pc-bar {
   flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
