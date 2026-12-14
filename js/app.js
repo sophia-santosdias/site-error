@@ -2080,6 +2080,33 @@
     return window.matchMedia("(max-width: 520px), (max-height: 520px)").matches;
   }
 
+  // curativo colado em cima da câmera da moldura: quase sai do lugar, mas volta. enquanto
+  // ele sobe, a luz azul da câmera (que fica exposta) acende, e apaga quando ele volta.
+  var PC_CURATIVO_DURACAO_MS = 1300;
+  function buildPcCurativo() {
+    var wrap = el("div", { "class": "pc-cam-wrap" });
+    var led = el("span", { "class": "pc-cam-led" });
+    var curativo = el("div", { "class": "pc-curativo", title: "ela não deixa tirar" });
+    var segA = el("div", { "class": "pc-cur-seg pc-cur-seg-a" });
+    var segB = el("div", { "class": "pc-cur-seg pc-cur-seg-b" });
+    var segC = el("div", { "class": "pc-cur-seg pc-cur-seg-c" });
+    segB.appendChild(el("span", { "class": "pc-curativo-pad" }));
+    segB.appendChild(segC);
+    segA.appendChild(segB);
+    curativo.appendChild(segA);
+    curativo.addEventListener("pointerdown", function () {
+      curativo.classList.remove("pc-curativo-mexe");
+      led.classList.remove("pc-cam-led-aceso");
+      void curativo.offsetWidth;
+      curativo.classList.add("pc-curativo-mexe");
+      led.classList.add("pc-cam-led-aceso");
+      setTimeout(function () { led.classList.remove("pc-cam-led-aceso"); }, PC_CURATIVO_DURACAO_MS);
+    });
+    wrap.appendChild(led);
+    wrap.appendChild(curativo);
+    return wrap;
+  }
+
   // onAbrirApp: chamado no clique de um ícone, só fora do celular (no celular continua navegando
   // pro link normal, em tela cheia, que é mais fácil no toque).
   function buildPcDesktop(onAbrirApp) {
@@ -2684,6 +2711,39 @@
     return { abrirJanela: abrirJanela };
   }
 
+  // boot simulado (login do Arch Linux) antes da área de trabalho aparecer;
+  // só roda na primeira vez que ela entra no Computador nesta visita ao site.
+  var pcJaBotou = false;
+  var PC_BOOT_LINHAS = [
+    "[  OK  ] Started Load Kernel Modules.",
+    "[  OK  ] Mounted /boot.",
+    "[  OK  ] Started Network Manager.",
+    "[  OK  ] Started PostgreSQL diario sync.",
+    "[  OK  ] Reached target Multi-User System.",
+    "",
+    "archlinux login: lorena",
+    "Password: ********",
+    "Last login: " + new Date().toLocaleString("pt-BR")
+  ];
+
+  function buildPcBoot(aoTerminar) {
+    var tela = el("div", { "class": "pc-boot" });
+    var corpo = el("div", { "class": "pc-boot-linhas" });
+    tela.appendChild(corpo);
+
+    var i = 0;
+    function proxima() {
+      if (i > 0) corpo.lastChild.classList.remove("pc-boot-cursor");
+      if (i >= PC_BOOT_LINHAS.length) { setTimeout(aoTerminar, 500); return; }
+      var linha = el("div", { "class": "pc-boot-linha pc-boot-cursor" }, PC_BOOT_LINHAS[i] || " ");
+      corpo.appendChild(linha);
+      i++;
+      setTimeout(proxima, 90 + Math.random() * 110);
+    }
+    proxima();
+    return tela;
+  }
+
   function computadorPage(appId) {
     Promise.all([loadComputadorData(), loadPcArquivos(), loadPcDiario()]).then(function (res) {
       var d = res[0], fs = res[1], diario = res[2];
@@ -2693,13 +2753,27 @@
       if (!appId) {
         document.title = "Computador · " + cfg.title;
         var gerenciador = null;
-        var desktopEl = buildPcDesktop(function (idApp) { if (gerenciador) gerenciador.abrirJanela(idApp); });
         var bezelDesktop = el("div", { "class": "pc-bezel" });
-        bezelDesktop.appendChild(desktopEl);
+        var conteudoDesktop = el("div", { "class": "pc-bezel-conteudo" });
+        bezelDesktop.appendChild(conteudoDesktop);
+        bezelDesktop.appendChild(buildPcCurativo());
         pagina.appendChild(bezelDesktop);
         view.replaceChildren(pagina);
         window.scrollTo(0, 0);
-        gerenciador = criarGerenciadorJanelas(desktopEl, d, fs, diario);
+
+        function montarDesktop() {
+          var desktopEl = buildPcDesktop(function (idApp) { if (gerenciador) gerenciador.abrirJanela(idApp); });
+          conteudoDesktop.replaceChildren(desktopEl);
+          gerenciador = criarGerenciadorJanelas(desktopEl, d, fs, diario);
+        }
+
+        var reduzMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (pcJaBotou || reduzMovimento) {
+          montarDesktop();
+        } else {
+          pcJaBotou = true;
+          conteudoDesktop.appendChild(buildPcBoot(montarDesktop));
+        }
         return;
       }
       var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
@@ -2725,6 +2799,7 @@
 
       wrap.appendChild(builder ? builder(d, fs, diario) : el("p", { "class": "notice" }, "Aplicativo não encontrado."));
       var bezelApp = el("div", { "class": "pc-bezel" });
+      bezelApp.appendChild(buildPcCurativo());
       bezelApp.appendChild(wrap);
       pagina.appendChild(bezelApp);
       view.replaceChildren(pagina);

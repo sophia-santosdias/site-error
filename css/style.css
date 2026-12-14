@@ -1644,29 +1644,161 @@ body.ig-modal-open { overflow: hidden; }
 /* ---------- Computador da Lorena (desktop Arch Linux simulado) ---------- */
 #view.pc-page { max-width: 1100px; padding-top: 10px; }
 
-/* moldura (bezel) do monitor */
+/* moldura (bezel) do monitor: faixa de cima mais grossa, com a câmera embutida */
 .pc-bezel {
-  width: 100%; max-width: 100%; margin: .4em auto 1.4em;
-  padding: 8px 10px; border-radius: 5px;
-  background: linear-gradient(160deg, #3a3f3c, #1a1d1b 60%, #0f1110);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, .9), 0 20px 40px rgba(0, 0, 0, .4);
+  position: relative; width: 100%; max-width: 100%; margin: .4em auto 1.4em;
+  padding: 34px 10px 10px; border-radius: 3px; overflow: hidden;
+  /* "textura metálica" real não é risco repetido, é uma faixa de reflexo que atravessa a
+     superfície, como luz batendo de lado num alumínio escovado */
+  background:
+    linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, .16) 47%, transparent 64%),
+    linear-gradient(170deg, #6c6f71 0%, #47494b 35%, #313335 65%, #222426 100%);
+  /* a página já é escura: qualquer brilho/sombra borrada pra fora vira uma "bolha" de luz.
+     nada de sombra pra fora; só um anel reto (sem borrão) marcando a quina do entalhe */
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .55), inset 0 0 14px rgba(0, 0, 0, .9);
+}
+/* textura granulada fosca, pra não ficar um gradiente liso de plástico brilhando */
+.pc-bezel::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .45;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+/* lente: aro metálico fino + vidro escuro glossy com um brilho pequeno e nítido,
+   não um gradiente suave (lente de verdade reflete luz num ponto, não tudo) */
+.pc-bezel::before {
+  content: ""; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+  width: 14px; height: 14px; border-radius: 50%;
+  box-shadow: 0 0 0 1px #2c2f32, 0 0 0 3px #050505, inset 0 0 2px rgba(0, 0, 0, .9);
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 16%),
+    radial-gradient(circle at 38% 34%, #577f94 0%, #112a33 30%, #020608 65%, #000 100%);
+}
+/* luz de "câmera ligada": só acende enquanto o curativo tenta sair do lugar */
+.pc-cam-led {
+  position: absolute; top: 16px; left: calc(50% + 16px); z-index: 5;
+  width: 5px; height: 5px; border-radius: 50%; background: #0c2b33;
+  box-shadow: inset 0 0 1px rgba(0, 0, 0, .8);
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.pc-cam-led.pc-cam-led-aceso {
+  background: #6fe0ff;
+  box-shadow: 0 0 4px 2px rgba(111, 224, 255, .9), 0 0 9px 4px rgba(111, 224, 255, .5);
+}
+
+/* curativo colado em cima da câmera: metade vem "de trás" da moldura (cortada pela
+   borda de cima, que tem overflow:hidden), só a ponta de baixo é que dá pra tentar tirar */
+/* o curativo é feito de 3 pedaços encadeados (um dentro do outro), não uma peça rígida só:
+   a base (presa atrás da moldura) quase não sai do lugar; o meio acompanha um pouco;
+   só a ponta de verdade se solta, dobrando bem mais — porque cada pedaço herda a rotação
+   do pedaço acima dele, o giro vai se somando até a ponta, que é puxada e quase enrola
+   pra trás, nunca a peça inteira virando de uma vez */
+.pc-curativo {
+  position: absolute; top: -76px; left: 51%; z-index: 6;
+  width: 50px; height: 92px; cursor: pointer; touch-action: none;
+  transform: translateX(-40%) rotate(-70deg);
+  transform-origin: 50% 100%;
+  perspective: 260px;
+}
+.pc-cur-seg {
+  position: relative; width: 100%; transform-style: preserve-3d;
+  /* pouco relevo: quase sem gradiente, textura fosca faz o trabalho, não luz/sombra */
+  background: #d6cebb;
+  border-left: 1px solid rgba(90, 80, 60, .15);
+  border-right: 1px solid rgba(90, 80, 60, .15);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .2);
+}
+/* tecido bem fosco, não plástico brilhando */
+.pc-cur-seg::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.pc-cur-seg-a { height: 46px; border-radius: 4px 4px 0 0; border-top: 1px solid rgba(90, 80, 60, .25); transform-origin: 50% 0%; }
+/* escurece onde ele "some" atrás da moldura, pra dar impressão de curva, de abraçar por trás */
+.pc-cur-seg-a::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 16px; z-index: 1;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .4), transparent); pointer-events: none;
+}
+/* seg-b e seg-c ficam encaixados logo abaixo do pedaço anterior (não dentro dele) —
+   por isso position:absolute + top:100%, mesmo sendo filhos no HTML (pra herdar o giro) */
+.pc-cur-seg-b { position: absolute; top: 100%; left: 0; height: 28px; transform-origin: 50% 0%; }
+.pc-cur-seg-c { position: absolute; top: 100%; left: 0; height: 18px; border-radius: 0 0 4px 4px; border-bottom: 1px solid rgba(90, 80, 60, .25); transform-origin: 50% 0%; }
+.pc-curativo-pad {
+  position: absolute; left: 1px; right: 1px; top: 3px; bottom: 3px;
+  background: #c9c0ac;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .15);
+  background-image: radial-gradient(circle, rgba(90, 80, 60, .45) .6px, transparent .6px);
+  background-size: 3.5px 3.5px;
+}
+
+/* enrola devagar (vários estágios em rampa), não pula direto pro máximo */
+.pc-curativo-mexe .pc-cur-seg-a { animation: pc-cur-seg-a-anima 1.3s ease-in-out .2s; }
+.pc-curativo-mexe .pc-cur-seg-b { animation: pc-cur-seg-b-anima 1.3s ease-in-out .1s; }
+.pc-curativo-mexe .pc-cur-seg-c { animation: pc-cur-seg-c-anima 1.3s ease-in-out 0s; }
+@keyframes pc-cur-seg-a-anima {
+  0%, 100% { transform: rotateX(0deg) translateZ(0); }
+  30% { transform: rotateX(2deg) translateZ(0); }
+  55% { transform: rotateX(4deg) translateZ(1px); }
+  75% { transform: rotateX(6deg) translateZ(1px); }
+}
+@keyframes pc-cur-seg-b-anima {
+  0%, 100% { transform: rotateX(0deg) translateZ(0); box-shadow: 0 2px 3px rgba(0, 0, 0, .35); }
+  30% { transform: rotateX(18deg) translateZ(3px); box-shadow: 0 5px 6px rgba(0, 0, 0, .4); }
+  55% { transform: rotateX(35deg) translateZ(6px); box-shadow: 0 8px 9px rgba(0, 0, 0, .45); }
+  75% { transform: rotateX(50deg) translateZ(8px); box-shadow: 0 10px 12px rgba(0, 0, 0, .5); }
+}
+@keyframes pc-cur-seg-c-anima {
+  0%, 100% { transform: rotateX(0deg) translateZ(0); box-shadow: 0 2px 3px rgba(0, 0, 0, .35); }
+  30% { transform: rotateX(35deg) translateZ(1px); box-shadow: 0 7px 8px rgba(0, 0, 0, .42); }
+  55% { transform: rotateX(70deg) translateZ(3px); box-shadow: 0 11px 13px rgba(0, 0, 0, .5); }
+  75% { transform: rotateX(100deg) translateZ(4px); box-shadow: 0 14px 16px rgba(0, 0, 0, .55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-curativo-mexe .pc-cur-seg-a, .pc-curativo-mexe .pc-cur-seg-b, .pc-curativo-mexe .pc-cur-seg-c { animation: none; }
 }
 
 /* vidro (CRT): fundo esverdeado abaulado, linhas de varredura, reflexo */
-.pc-desktop, .pc-screen {
+.pc-desktop, .pc-screen, .pc-boot {
   position: relative; display: flex; flex-direction: column;
   width: 100%; aspect-ratio: 16 / 9; max-height: min(78vh, 640px); margin: 0 auto;
   border-radius: 1px;
-  background: radial-gradient(ellipse at center, #0d2a16 0%, #06140a 75%, #020603 100%);
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, .7);
+  background: radial-gradient(ellipse at center, #0e2817 0%, #081a0d 65%, #030a05 100%);
+  /* vidro afundado dentro da moldura: anel reto na quina + sombra entrando por cima,
+     onde o lábio da moldura cobre um pouco o vidro */
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, .6),
+    inset 0 12px 20px -8px rgba(0, 0, 0, .85),
+    inset 0 0 18px rgba(0, 0, 0, .7),
+    inset 0 0 34px rgba(0, 0, 0, .4);
   overflow: hidden;
-  color: #63ff8a;
-  text-shadow: 0 0 1px rgba(99, 255, 138, .5);
+  color: #58c27c;
+  text-shadow: 0 0 1px rgba(88, 194, 124, .25);
 }
-.pc-screen { font-family: var(--mono); }
-.pc-desktop::before, .pc-screen::before {
+.pc-screen, .pc-boot { font-family: var(--mono); }
+/* granulado da tela: sem isso o vidro fica um gradiente digital liso demais */
+.pc-desktop::after, .pc-screen::after, .pc-boot::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.pc-desktop::before, .pc-screen::before, .pc-boot::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
   background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 3px, rgba(0, 0, 0, .12) 4px);
+}
+
+/* tela de boot (login simulado) antes de a área de trabalho aparecer */
+.pc-boot-linhas {
+  flex: 1; min-height: 0; overflow: hidden; padding: 10px 12px;
+  font-size: .72rem; line-height: 1.5;
+}
+.pc-boot-linha { white-space: pre-wrap; animation: pc-boot-surge .12s ease-out; }
+.pc-boot-linha.pc-boot-cursor::after {
+  content: "▌"; margin-left: 2px; animation: pc-boot-pisca 1s step-end infinite;
+}
+@keyframes pc-boot-surge { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pc-boot-pisca { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pc-boot-linha { animation: none; }
+  .pc-boot-linha.pc-boot-cursor::after { animation: none; }
 }
 
 .pc-desligar {
@@ -1727,14 +1859,23 @@ body.ig-modal-open { overflow: hidden; }
   width: 84px; text-decoration: none; color: var(--text); padding: 6px; border-radius: 6px;
 }
 .pc-icon:hover, .pc-icon:focus-visible { background: rgba(255, 255, 255, .06); }
+/* ícone solto sobre o fundo, sem caixa branca atrás (igual um desktop de verdade, não um grid de app) */
 .pc-icon-glyph {
-  font-family: var(--mono); font-size: 1.3rem; line-height: 1;
+  font-family: var(--mono); font-size: 1.4rem; line-height: 1;
   width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
-  background: #f2f2f2; border-radius: 4px; color: var(--code);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, .4), 0 1px 0 rgba(255, 255, 255, .15) inset;
+  color: var(--code); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55));
 }
-.pc-icon-glyph img { width: 30px; height: 30px; object-fit: contain; }
-.pc-icon-label { font-family: var(--mono); font-size: .72rem; text-align: center; }
+.pc-icon-glyph img { width: 38px; height: 38px; object-fit: contain; filter: saturate(.7) contrast(1.12); }
+.pc-icon-label {
+  font-family: var(--mono); font-size: .72rem; text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+}
+/* desalinho sutil, pra não ficar um grid perfeito demais */
+.pc-icon:nth-child(1) { transform: rotate(-2deg) translate(2px, -4px); }
+.pc-icon:nth-child(2) { transform: rotate(1.4deg) translate(-3px, 3px); }
+.pc-icon:nth-child(3) { transform: translate(3px, 6px); }
+.pc-icon:nth-child(4) { transform: rotate(-1.2deg) translate(-4px, -2px); }
+.pc-icon:nth-child(5) { transform: rotate(1.8deg) translate(2px, -5px); }
 
 .pc-bar {
   flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
@@ -1771,7 +1912,7 @@ body.ig-modal-open { overflow: hidden; }
   position: absolute; display: flex; flex-direction: column;
   min-width: 260px; min-height: 180px;
   background: var(--strip); border: 1px solid var(--border); border-radius: 4px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, .45);
   overflow: hidden;
 }
 .pc-win[hidden] { display: none; }
