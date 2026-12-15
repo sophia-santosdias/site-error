@@ -175,7 +175,7 @@ body::before {
   aspect-ratio: 3 / 4; display: grid; place-items: center;
   border: 1px dashed var(--line); border-radius: 2px;
   transform: rotate(calc(var(--tilt) * var(--tilt-k) * 1deg));
-  color: var(--text); font-size: 1.4rem; text-align: center;
+  color:  #9a9a9a ; font-size: 1.4rem; text-align: center;
 }
 
 /* Efeito de fundo (chuva de binários no Error, folhas caindo na Espatódea): camada atrás do conteúdo,
