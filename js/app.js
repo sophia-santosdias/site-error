@@ -2137,6 +2137,7 @@
     var bar = el("div", { "class": "pc-bar" });
     var btnDesligar = el("a", { href: "#/", "class": "pc-desligar", "aria-label": "Sair do computador" });
     btnDesligar.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>';
+    btnDesligar.addEventListener("click", pcDesligarComputador);
     bar.appendChild(btnDesligar);
     bar.appendChild(el("span", { "class": "pc-bar-user" }, "lorena@archlinux"));
     bar.appendChild(el("div", { "class": "pc-bar-janelas" }));
@@ -2216,6 +2217,7 @@
 
     var btnSair = el("a", { href: "#/", "class": "win-taskbar-icon", "aria-label": "Sair do computador" });
     btnSair.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>';
+    btnSair.addEventListener("click", pcDesligarComputador);
     taskbar.appendChild(btnSair);
 
     PC_APPS.forEach(function (app) {
@@ -2813,6 +2815,14 @@
     return { abrirJanela: abrirJanela };
   }
 
+  // sair do computador (power) zera a escolha de sistema e os dois boots, pra tudo
+  // acontecer de novo (seleção + animação) na próxima vez que ela entrar.
+  function pcDesligarComputador() {
+    pcSistemaEscolhido = null;
+    pcJaBotou = false;
+    pcJaBotouWindows = false;
+  }
+
   // boot simulado (login do Arch Linux) antes da área de trabalho aparecer;
   // só roda na primeira vez que ela entra no Computador nesta visita ao site.
   var pcJaBotou = false;
@@ -2846,8 +2856,24 @@
     return tela;
   }
 
+  // boot do Windows: logo + pontinhos carregando, antes da área de trabalho aparecer.
+  var pcJaBotouWindows = false;
+  function buildWinBoot(aoTerminar) {
+    var tela = el("div", { "class": "win-boot" });
+    var logo = el("div", { "class": "win-boot-logo" });
+    logo.innerHTML = '<svg viewBox="0 0 24 24" width="36" height="36" fill="#00ADEF" aria-hidden="true"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>';
+    tela.appendChild(logo);
+    var pontos = el("div", { "class": "win-boot-pontos" });
+    for (var i = 0; i < 5; i++) pontos.appendChild(el("span", null));
+    tela.appendChild(pontos);
+    var reduzMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(aoTerminar, reduzMovimento ? 200 : 1500);
+    return tela;
+  }
+
   // tela de escolha do sistema (dual boot): aparece uma vez por visita, antes de entrar
   // no Computador; cada ícone leva pra uma versão diferente (Arch Linux ou Windows).
+  // sair do computador (power) zera tudo, pra reaparecer na próxima entrada.
   var pcSistemaEscolhido = null; // null | "linux" | "windows"
   function buildPcBootSelector(aoEscolher) {
     var tela = el("div", { "class": "pc-boot pc-boot-selecao" });
@@ -2977,14 +3003,24 @@
         var gerenciador = null;
         var bezelDesktop = el("div", { "class": "pc-bezel" });
         var conteudoDesktop = el("div", { "class": "pc-bezel-conteudo" });
-        var desktopEl = buildWinDesktop(function (idApp) { if (gerenciador) gerenciador.abrirJanela(idApp); });
-        conteudoDesktop.appendChild(desktopEl);
         bezelDesktop.appendChild(conteudoDesktop);
         bezelDesktop.appendChild(buildPcCurativo());
         pagina.appendChild(bezelDesktop);
         view.replaceChildren(pagina);
         window.scrollTo(0, 0);
-        gerenciador = criarGerenciadorJanelas(desktopEl, d, fs, diario, "windows");
+
+        function montarDesktop() {
+          var desktopEl = buildWinDesktop(function (idApp) { if (gerenciador) gerenciador.abrirJanela(idApp); });
+          conteudoDesktop.replaceChildren(desktopEl);
+          gerenciador = criarGerenciadorJanelas(desktopEl, d, fs, diario, "windows");
+        }
+
+        if (pcJaBotouWindows) {
+          montarDesktop();
+        } else {
+          pcJaBotouWindows = true;
+          conteudoDesktop.appendChild(buildWinBoot(montarDesktop));
+        }
         return;
       }
       var app = PC_APPS.filter(function (a) { return a.id === appId; })[0];
