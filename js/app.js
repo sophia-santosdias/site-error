@@ -2207,6 +2207,14 @@
       startMenu.appendChild(item);
     });
 
+    // botão de desligar: dentro do menu Iniciar, igual no Windows de verdade (não solto na barra)
+    var rodapeMenu = el("div", { "class": "win-startmenu-rodape" });
+    var btnSair = el("a", { href: "#/", "class": "win-startmenu-sair", "aria-label": "Sair do computador" });
+    btnSair.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>';
+    btnSair.addEventListener("click", pcDesligarComputador);
+    rodapeMenu.appendChild(btnSair);
+    startMenu.appendChild(rodapeMenu);
+
     var btnStart = el("button", { type: "button", "class": "win-start", "aria-label": "Menu iniciar" });
     btnStart.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9"/><rect x="2" y="13" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/></svg>';
     btnStart.addEventListener("click", function () {
@@ -2214,11 +2222,6 @@
       btnStart.classList.toggle("ativo", !startMenu.hidden);
     });
     taskbar.appendChild(btnStart);
-
-    var btnSair = el("a", { href: "#/", "class": "win-taskbar-icon", "aria-label": "Sair do computador" });
-    btnSair.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>';
-    btnSair.addEventListener("click", pcDesligarComputador);
-    taskbar.appendChild(btnSair);
 
     PC_APPS.forEach(function (app) {
       var chip = el("a", {
