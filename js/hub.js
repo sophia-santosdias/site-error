@@ -302,7 +302,17 @@
   function hoverOn(w) { if (w.sinopse.length) open(w); else setFx(w); }
   function hoverOff(w) { if (current === w) close(false); else if (fxWork === w) setFx(null); }
 
+  // Celular: as capas ficam empilhadas feito baralho (ver .works no hub.css); tocar
+  // numa capa traz ela pro topo da pilha. Não atrapalha o computador: lá elas não
+  // se sobrepõem, então mudar o z-index não muda nada visualmente.
+  var zTopoBaralho = 10;
+  function trazerParaTopo(w) {
+    zTopoBaralho++;
+    w.item.style.zIndex = zTopoBaralho;
+  }
+
   works.forEach(function (w) {
+    w.item.addEventListener("pointerdown", function () { trazerParaTopo(w); });
     w.item.addEventListener("pointerenter", function (e) {
       if (e.pointerType === "mouse") hoverOn(w);
     });
