@@ -44,7 +44,33 @@
         </a>
       </li>
       <li class="work work--soon">
-        <div class="work-soon">Em breve</div>
+        <div class="work-soon" id="work-soon">
+          <!-- a parede de tijolos é montada pelo hub.js (muitos tijolos pequenos; só a fileira de cima cai ao clicar) -->
+          <svg class="work-soon-caminhao" viewBox="0 0 100 40" aria-hidden="true">
+            <!-- caçamba, à esquerda, com a parede baixa (é o lado que vai na
+                 frente, por isso "vem de ré"); a carga é que fica empilhada alta -->
+            <path d="M2 20h40l8 4v4h-48z"/>
+            <!-- listras diagonais na lateral da caçamba, recortadas no desenho -->
+            <g class="work-soon-caminhao-listras">
+              <path d="M8 28l5-8h5l-5 8z"/>
+              <path d="M19 28l5-8h5l-5 8z"/>
+              <path d="M30 28l5-8h5l-5 8z"/>
+            </g>
+            <!-- cabine, à direita, mais alta que a parede da caçamba -->
+            <path d="M50 10h22a4 4 0 0 1 4 4v14h-26z"/>
+            <rect class="work-soon-caminhao-janela" x="56" y="14" width="10" height="7" rx="1"/>
+            <!-- rodas -->
+            <circle cx="18" cy="34" r="5"/>
+            <circle cx="36" cy="34" r="5"/>
+            <circle cx="68" cy="34" r="5"/>
+            <circle class="work-soon-caminhao-miolo" cx="18" cy="34" r="2"/>
+            <circle class="work-soon-caminhao-miolo" cx="36" cy="34" r="2"/>
+            <circle class="work-soon-caminhao-miolo" cx="68" cy="34" r="2"/>
+            <!-- o tijolo que vai ser entregue, empilhado por cima da parede baixa da caçamba -->
+            <rect class="work-soon-caminhao-carga" x="9" y="9" width="30" height="11" rx="1"/>
+          </svg>
+          <span class="work-soon-legenda">Em breve</span>
+        </div>
       </li>
     </ul>
   </main>

@@ -169,13 +169,80 @@ body::before {
   box-shadow: 0 14px 30px rgba(0, 0, 0, .75), 0 0 34px var(--glow);
 }
 
-/* "Em breve": discreto, tracejado sobre o preto. Sem link, então o giro (--tilt) tem
-   que ficar aqui mesmo, já que não existe um .work-link pra carregar ele. */
+/* "Em breve": parede em obras. Todos os tijolos começam escondidos; caem um a um,
+   de baixo pra cima (hub.js troca a classe), quando toca/clica na capa. */
 .work-soon {
   aspect-ratio: 3 / 4; display: grid; place-items: center;
   border: 1px dashed var(--line); border-radius: 2px;
   transform: rotate(calc(var(--tilt) * var(--tilt-k) * 1deg));
-  color:  #9a9a9a ; font-size: 1.4rem; text-align: center;
+  color: #9a9a9a; font-size: 1.4rem; text-align: center;
+  position: relative; overflow: hidden; background: #0a0a0a; cursor: pointer;
+  touch-action: manipulation; /* sem isso, o celular às vezes trata o 2º toque como
+                                  zoom de clique duplo e o clique nem chega a disparar */
+}
+.work-soon-legenda {
+  position: relative; z-index: 2; padding: 4px 10px; border-radius: 3px;
+  background: rgba(0, 0, 0, .55);
+}
+/* tijolo: tamanho/posição vêm do hub.js (gera a parede por código).
+   .work-soon-tijolo--cai é o único tijolo que falta — desliza da carroceria pro
+   buraco quando o caminhão chega lá (atraso de .85s pra bater com a parada dele). */
+.work-soon-tijolo {
+  position: absolute; z-index: 1;
+  border: 1.5px solid rgba(255, 255, 255, .3); border-radius: 15%;
+  background: rgba(255, 255, 255, .05);
+}
+.work-soon-tijolo--cai {
+  opacity: 0; transform: translateX(-55%);
+  transition: transform .3s ease-out, opacity .15s ease;
+  transition-delay: .85s;
+}
+.work-soon.em-construcao .work-soon-tijolo--cai { opacity: 1; transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .work-soon-tijolo--cai { transition: opacity .15s ease; transition-delay: 0s; }
+}
+
+/* caminhãozinho: tudo espelhado (vem da esquerda agora) — por isso o scaleX(-1), que
+   joga a caçamba (desenhada do lado esquerdo) pro lado direito do ícone. Assim, andar
+   da esquerda pra direita ainda lê como "de ré" (a caçamba vai na frente).
+   Anda na altura da última fileira (--pc-fileira) e para bem em cima do buraco
+   (--pc-entrega). O tijolo (.work-soon-caminhao-carga) vai visível na carroceria e
+   some bem na hora que o tijolo de verdade (.work-soon-tijolo--cai) aparece na parede,
+   dando a impressão de que escorregou de um pro outro. */
+.work-soon-caminhao {
+  position: absolute; bottom: var(--pc-fileira, 3%); left: -45%; width: 42%; height: auto; z-index: 4;
+  fill: rgba(255, 255, 255, .55); opacity: 0; transform: scaleX(-1);
+}
+.work-soon-caminhao-carga {
+  fill: rgba(255, 255, 255, .22); stroke: rgba(255, 255, 255, .4); stroke-width: 1;
+  transition: opacity .15s ease; transition-delay: .85s;
+}
+/* "vazados" (listras, janela, miolo da roda): pintados na cor de fundo da capa,
+   pra parecer um recorte dentro do desenho sólido do caminhão, igual na referência */
+.work-soon-caminhao-listras, .work-soon-caminhao-janela, .work-soon-caminhao-miolo {
+  fill: #0a0a0a;
+}
+/* ida e volta pelo mesmo lado (direita): vem de ré (a caçamba, que fica do lado
+   esquerdo do desenho, vai na frente — por isso não precisa espelhar nada pra parecer
+   de ré). Depois de entregar, volta pra frente (a cabine, do lado direito, é que
+   passa a ir na frente) e sai de novo pela direita — não atravessa a capa inteira.
+   Posição e opacidade em animações separadas, pra uma nunca bagunçar o trajeto da outra. */
+.work-soon.em-construcao .work-soon-caminhao {
+  animation: work-soon-caminhao-anda 1.8s ease-in-out, work-soon-caminhao-opacidade 1.8s linear;
+}
+.work-soon.em-construcao .work-soon-caminhao-carga { opacity: 0; }
+@keyframes work-soon-caminhao-anda {
+  0% { left: -45%; }
+  45%, 60% { left: calc(var(--pc-entrega, 50%) - 21%); }
+  100% { left: -45%; }
+}
+@keyframes work-soon-caminhao-opacidade {
+  0%, 100% { opacity: 0; }
+  12%, 88% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-soon.em-construcao .work-soon-caminhao { animation: none; opacity: 0; }
+  .work-soon.em-construcao .work-soon-caminhao-carga { transition-delay: 0s; }
 }
 
 /* Efeito de fundo (chuva de binários no Error, folhas caindo na Espatódea): camada atrás do conteúdo,
