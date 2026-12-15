@@ -139,8 +139,6 @@ body::before {
 .work {
   --tilt: 0; --tilt-k: 1; --glow: rgba(255, 255, 255, .3);
   width: var(--pw);
-  transform: rotate(calc(var(--tilt) * var(--tilt-k) * 1deg));
-  transition: transform .25s ease;
 }
 .work:nth-child(1) { --tilt: -2.5; }
 .work:nth-child(2) { --tilt: 2; }
@@ -148,7 +146,12 @@ body::before {
 .work--error { --glow: rgba(61, 220, 132, .55); --accent: rgb(61, 220, 132); }
 .work--espatodea { --glow: rgba(255, 138, 60, .55); --accent: rgb(255, 138, 60); }
 
-.work-link { display: block; }
+/* o tilt/hover ficam só na capa agora; o título é solto, não se move junto */
+.work-link {
+  display: block;
+  transform: rotate(calc(var(--tilt) * var(--tilt-k) * 1deg));
+  transition: transform .25s ease;
+}
 .work-cover {
   display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
   border: 1px solid rgba(255, 255, 255, .22); border-radius: 2px;
@@ -159,16 +162,18 @@ body::before {
 @media (hover: hover) {
   .work-cover { filter: brightness(.72); }
 }
-.work:hover, .work:focus-within { transform: rotate(0) translateY(-4px); }
-.work:hover .work-cover, .work:focus-within .work-cover {
+.work-link:hover, .work-link:focus-visible { transform: rotate(0) translateY(-4px); }
+.work-link:hover .work-cover, .work-link:focus-visible .work-cover {
   filter: brightness(1);
   box-shadow: 0 14px 30px rgba(0, 0, 0, .75), 0 0 34px var(--glow);
 }
 
-/* "Em breve": discreto, tracejado sobre o preto. */
+/* "Em breve": discreto, tracejado sobre o preto. Sem link, então o giro (--tilt) tem
+   que ficar aqui mesmo, já que não existe um .work-link pra carregar ele. */
 .work-soon {
   aspect-ratio: 3 / 4; display: grid; place-items: center;
   border: 1px dashed var(--line); border-radius: 2px;
+  transform: rotate(calc(var(--tilt) * var(--tilt-k) * 1deg));
   color: var(--text); font-size: 1.4rem; text-align: center;
 }
 

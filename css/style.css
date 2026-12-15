@@ -1337,7 +1337,7 @@ details[open] .author-note-chevron { transform: rotate(180deg); }
 .wa-quote-author { font-size: 12px; font-weight: 600; line-height: 1.25; }
 .wa-quote-text {
   font-size: 12.5px; line-height: 1.3; color: rgba(233, 237, 239, .78);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden; overflow-wrap: anywhere;
 }
 .wa-group-photo .wa-quote { margin: 2px 3px 4px; }
