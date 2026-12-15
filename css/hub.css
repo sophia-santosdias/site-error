@@ -121,7 +121,7 @@ body::before {
 
 .hub-title {
   font-family: var(--display); font-weight: 300; line-height: 1; letter-spacing: -.01em;
-  font-size: calc(var(--u) * 8.2);
+  font-size: calc(var(--u) * 6.7);
 }
 .hub-t { font-weight: 800; font-size: 1.75em; line-height: .8; letter-spacing: 0; }
 /* O seletor longo é de propósito: precisa vencer o "margin: 0" de .hub-head p. */
