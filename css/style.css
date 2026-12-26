@@ -1616,6 +1616,7 @@ body.ig-modal-open { overflow: hidden; }
   .btn[href="#/instagram"] { display: none; }
   .btn[href="#/computador"] { display: none; }
   .btn[href="#/celular"] { display: none; }
+  .btn[href="#/jogo"] { display: none; }
 }
 
 /* ---------- foto normal nas mensagens: [foto caminho] legenda ---------- */
