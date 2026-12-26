@@ -5,7 +5,7 @@ import { criarMundo, atualizar } from './mundo.js';
 import { FASES } from './fases.js';
 import { carregarAssets } from './assets.js';
 import { criarEntrada } from './input.js';
-import { criarDesenho, LARG, ALT, ALT_PAD, BOTAO_REINICIAR, BOTAO_SAIR, BOTAO_PULAR_TUTORIAL, BOTOES_PAD } from './desenho.js';
+import { criarDesenho, regioes as regioesDeToque, LARG, ALT } from './desenho.js';
 
 const PASSO = 1000 / 60; // a lógica roda sempre a 60 passos por segundo
 const ESPERA_MORTE = 50; // passos até recomeçar depois de cair na água
@@ -49,58 +49,41 @@ export function abrir(container) {
     cvJogo.className = 'jogo-tela';
     cvJogo.setAttribute('role', 'img');
     cvJogo.setAttribute('aria-label', 'Jogo de puzzle: empurre e carregue caixas até a saída.');
-    const cvPad = document.createElement('canvas');
-    cvPad.width = LARG;
-    cvPad.height = ALT_PAD;
-    cvPad.className = 'jogo-tela jogo-pad';
-    cvPad.setAttribute('aria-label', 'Botões de toque');
     const gJogo = cvJogo.getContext('2d', { alpha: false });
-    const gPad = cvPad.getContext('2d', { alpha: false });
     gJogo.imageSmoothingEnabled = false;
-    gPad.imageSmoothingEnabled = false;
 
-    let toque = window.matchMedia('(pointer: coarse)').matches;
-    const regioes = () => {
-      const r = [BOTAO_REINICIAR, BOTAO_SAIR];
-      if (mundo.fase.tutorial) r.push(BOTAO_PULAR_TUTORIAL);
-      return toque ? [...r, ...BOTOES_PAD] : r;
-    };
-    const entrada = criarEntrada({ jogo: cvJogo, pad: cvPad }, regioes, () => {
-      if (!toque) {
-        toque = true;
-        aplicarModo();
-        redimensionar();
-      }
+    // em aparelho de toque os botões aparecem desenhados em cima do jogo (na faixa de chão,
+    // embaixo), e o toque vale na tela toda
+    let toque = window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
+    let larg = LARG;
+    const entrada = criarEntrada(cvJogo, wrap, () => regioesDeToque(larg, { toque, tutorial: !!mundo.fase.tutorial }), () => {
+      toque = true;
     });
-    const desenho = criarDesenho(A, gJogo, gPad);
+    const desenho = criarDesenho(A, gJogo);
 
     ajuda.textContent = 'Setas ou A e D andam. Espaço pula. E pega e solta a caixa. R reinicia a fase. Enter pula o tutorial.';
-    wrap.replaceChildren(cvJogo, cvPad, ajuda);
+    wrap.replaceChildren(cvJogo, ajuda);
 
-    function aplicarModo() {
-      cvPad.hidden = !toque;
-      ajuda.hidden = toque;
-    }
-
-    // escala sempre inteira, contada em pixels do aparelho (não do CSS): assim cada pixel
-    // do jogo vira um quadrado de N x N pixels reais, em qualquer tamanho de tela
+    // escala sempre inteira, contada em pixels do aparelho (não do CSS): cada pixel do jogo vira
+    // um quadrado de N x N pixels reais. No celular (página fixa, tela cheia) o jogo ganha
+    // largura extra pra preencher a tela toda, em vez de sobrar faixa preta nas laterais.
     function redimensionar() {
       const dpr = window.devicePixelRatio || 1;
-      // em tela cheia (celular) a página é fixa e o jogo fica centralizado: a altura útil é a tela toda
       const fixa = getComputedStyle(wrap.closest('#view') || document.body).position === 'fixed';
-      const topo = fixa ? 0 : wrap.getBoundingClientRect().top;
-      const disponivelL = wrap.clientWidth * dpr;
-      const reservaAjuda = toque ? 0 : 56;
-      const disponivelA = (window.innerHeight - Math.max(topo, 0) - reservaAjuda - 8) * dpr;
-      const altTotal = ALT + (toque ? ALT_PAD : 0);
-      const s = Math.max(1, Math.floor(Math.min(disponivelL / LARG, disponivelA / altTotal)));
-      const css = (v) => (v * s) / dpr + 'px';
-      for (const [cv, h] of [[cvJogo, ALT], [cvPad, ALT_PAD]]) {
-        cv.style.width = css(LARG);
-        cv.style.height = css(h);
+      ajuda.hidden = toque || fixa;
+      const topo = fixa ? 0 : Math.max(wrap.getBoundingClientRect().top, 0);
+      const dispL = (fixa ? window.innerWidth : wrap.clientWidth) * dpr;
+      const dispA = (fixa ? window.innerHeight : window.innerHeight - topo - (ajuda.hidden ? 0 : 56) - 8) * dpr;
+      const s = Math.max(1, Math.floor(Math.min(dispL / LARG, dispA / ALT)));
+      larg = fixa ? Math.max(LARG, Math.min(480, Math.floor(dispL / s))) : LARG;
+      if (cvJogo.width !== larg) {
+        cvJogo.width = larg; // mudar o tamanho limpa o canvas e zera a opção de suavização
+        gJogo.imageSmoothingEnabled = false;
+        desenho.definirLargura(larg);
       }
+      cvJogo.style.width = (larg * s) / dpr + 'px';
+      cvJogo.style.height = (ALT * s) / dpr + 'px';
     }
-    aplicarModo();
     redimensionar();
     window.addEventListener('resize', redimensionar);
     window.addEventListener('orientationchange', redimensionar);
@@ -126,8 +109,8 @@ export function abrir(container) {
     const ultima = () => indice === FASES.length - 1;
     function alvoCamera() {
       const j = mundo.jogador;
-      const alvo = j.x + j.w / 2 - LARG / 2;
-      return Math.max(0, Math.min(mundo.cols * 16 - LARG, alvo));
+      const alvo = j.x + j.w / 2 - larg / 2;
+      return Math.max(0, Math.min(mundo.cols * 16 - larg, alvo));
     }
     cam = alvoCamera();
 
@@ -151,13 +134,10 @@ export function abrir(container) {
         acumulado -= PASSO;
       }
       desenho.jogo(mundo, Math.round(cam), tick, {
-        reiniciarApertado: entrada.segurando('reiniciar'),
-        sairApertado: entrada.segurando('sair'),
-        pularTutorialApertado: entrada.segurando('pulartutorial'),
+        segurando: entrada.segurando,
         toque,
         ultima: ultima(),
       });
-      if (toque) desenho.pad(entrada);
     }
     rafId = requestAnimationFrame(quadro);
 

@@ -2,7 +2,7 @@
 // "direita" e apertar "pular" ao mesmo tempo (multitoque).
 //
 // Os botões de toque são retângulos em coordenadas do jogo (320 largura). Cada região diz
-// em qual canvas está ("jogo" ou "pad") e qual ação dispara.
+// qual ação dispara (veja regioes() em desenho.js).
 
 const TECLAS = {
   ArrowLeft: 'esq', KeyA: 'esq',
@@ -14,7 +14,7 @@ const TECLAS = {
   Escape: 'pulartutorial',
 };
 
-export function criarEntrada(canvases, regioes, aoTocar) {
+export function criarEntrada(canvas, alvo, regioes, aoTocar) {
   const teclas = new Set(); // ações seguradas pelo teclado
   const dedos = new Map(); // pointerId -> ação
   const apertou = { pular: false, pegar: false, reiniciar: false, pulartutorial: false, sair: false };
@@ -50,50 +50,45 @@ export function criarEntrada(canvases, regioes, aoTocar) {
     dedos.clear();
   }
 
-  function achar(nome, e) {
-    const cv = canvases[nome];
-    const r = cv.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * cv.width;
-    const y = ((e.clientY - r.top) / r.height) * cv.height;
-    const MARGEM = 4; // a área de toque é um pouco maior que o desenho
+  // as coordenadas são do canvas (pixels do jogo), mas o toque vale em qualquer ponto de "alvo"
+  // (a tela toda); por isso x e y podem cair fora de 0..largura.
+  function achar(e) {
+    const r = canvas.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * canvas.width;
+    const y = ((e.clientY - r.top) / r.height) * canvas.height;
     for (const g of regioes()) {
-      if (g.canvas !== nome) continue;
-      if (x >= g.x - MARGEM && x < g.x + g.w + MARGEM && y >= g.y - MARGEM && y < g.y + g.h + MARGEM) return g.acao;
+      const h = g.hit;
+      if (x >= h.x0 && x < h.x1 && y >= h.y0 && y < h.y1) return g.acao;
     }
     return null;
   }
 
-  const ouvintes = [];
-  for (const nome of Object.keys(canvases)) {
-    const cv = canvases[nome];
-    const aoApertar = (e) => {
-      if (e.pointerType !== 'mouse') aoTocar();
-      const acao = achar(nome, e);
-      if (!acao) return;
-      e.preventDefault();
-      try { cv.setPointerCapture(e.pointerId); } catch (_) { /* sem captura, tudo bem */ }
+  const aoApertar = (e) => {
+    if (e.pointerType !== 'mouse') aoTocar();
+    const acao = achar(e);
+    if (!acao) return;
+    e.preventDefault();
+    try { alvo.setPointerCapture(e.pointerId); } catch (_) { /* sem captura, tudo bem */ }
+    dedos.set(e.pointerId, acao);
+    marcarApertou(acao);
+  };
+  const aoMover = (e) => {
+    if (!dedos.has(e.pointerId)) return;
+    // dedo que desliza de um botão pra outro troca de ação
+    const acao = achar(e);
+    const antes = dedos.get(e.pointerId);
+    if (acao && acao !== antes) {
       dedos.set(e.pointerId, acao);
       marcarApertou(acao);
-    };
-    const aoMover = (e) => {
-      if (!dedos.has(e.pointerId)) return;
-      // dedo que desliza de um botão pra outro troca de ação
-      const acao = achar(nome, e);
-      const antes = dedos.get(e.pointerId);
-      if (acao && acao !== antes) {
-        dedos.set(e.pointerId, acao);
-        marcarApertou(acao);
-      } else if (!acao) dedos.delete(e.pointerId);
-    };
-    const aoSoltar = (e) => dedos.delete(e.pointerId);
-    cv.addEventListener('pointerdown', aoApertar);
-    cv.addEventListener('pointermove', aoMover);
-    cv.addEventListener('pointerup', aoSoltar);
-    cv.addEventListener('pointercancel', aoSoltar);
-    cv.addEventListener('lostpointercapture', aoSoltar);
-    cv.addEventListener('contextmenu', (e) => e.preventDefault());
-    ouvintes.push([cv, 'pointerdown', aoApertar], [cv, 'pointermove', aoMover], [cv, 'pointerup', aoSoltar], [cv, 'pointercancel', aoSoltar], [cv, 'lostpointercapture', aoSoltar]);
-  }
+    } else if (!acao) dedos.delete(e.pointerId);
+  };
+  const aoSoltar = (e) => dedos.delete(e.pointerId);
+  const semMenu = (e) => e.preventDefault();
+  const ouvintes = [
+    [alvo, 'pointerdown', aoApertar], [alvo, 'pointermove', aoMover], [alvo, 'pointerup', aoSoltar],
+    [alvo, 'pointercancel', aoSoltar], [alvo, 'lostpointercapture', aoSoltar], [alvo, 'contextmenu', semMenu],
+  ];
+  for (const [el, tipo, fn] of ouvintes) el.addEventListener(tipo, fn);
 
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);

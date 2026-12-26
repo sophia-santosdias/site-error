@@ -5,20 +5,34 @@ import { T, botaoPressionado } from './mundo.js';
 
 export const LARG = 320;
 export const ALT = 180;
-export const ALT_PAD = 40;
 const DESLOC_Y = ALT - 11 * T; // o mapa tem 11 linhas (176 px); sobram 4 px em cima
 const HORIZONTE = 118;
 
-// regiões de toque (em pixels do jogo)
-export const BOTAO_REINICIAR = { canvas: 'jogo', acao: 'reiniciar', x: 256, y: 4, w: 60, h: 14 };
-export const BOTAO_SAIR = { canvas: 'jogo', acao: 'sair', x: 222, y: 4, w: 28, h: 14 };
-export const BOTAO_PULAR_TUTORIAL = { canvas: 'jogo', acao: 'pulartutorial', x: 5, y: 19, w: 92, h: 14 };
-export const BOTOES_PAD = [
-  { canvas: 'pad', acao: 'esq', x: 10, y: 8, w: 28, h: 24, img: 'botao_28', seta: 'seta_esq' },
-  { canvas: 'pad', acao: 'dir', x: 46, y: 8, w: 28, h: 24, img: 'botao_28', seta: 'seta_dir' },
-  { canvas: 'pad', acao: 'pegar', x: 226, y: 8, w: 36, h: 24, img: 'botao_36', rotulo: 'PEGAR' },
-  { canvas: 'pad', acao: 'pular', x: 270, y: 8, w: 36, h: 24, img: 'botao_36', rotulo: 'PULAR' },
-];
+// Botões. Posições em pixels do jogo; os da direita dependem da largura da tela (larg),
+// porque em celular deitado o jogo ganha largura extra pra preencher a tela toda.
+// "hit" é a área que reage ao toque (bem maior que o desenho, pra não errar com o dedo).
+const BORDA = 4;
+const ZONA_BAIXO = 100; // toques abaixo dessa linha valem pros botões de andar/pular/pegar
+
+export function regioes(larg, { toque, tutorial }) {
+  const r = [
+    { acao: 'sair', x: 3, y: 3, w: 28, h: 14, img: 'botao_sair', rotulo: 'SAIR' },
+    { acao: 'reiniciar', x: larg - 64, y: 4, w: 60, h: 14, img: 'botao_reiniciar', rotulo: 'REINICIAR' },
+  ];
+  if (tutorial) r.push({ acao: 'pulartutorial', x: 3, y: 19, w: 92, h: 14, img: 'botao_pular_tutorial', rotulo: 'PULAR TUTORIAL' });
+  for (const g of r) g.hit = { x0: g.x - BORDA, x1: g.x + g.w + BORDA, y0: g.y - BORDA, y1: g.y + g.h + BORDA };
+  if (toque) {
+    const y = ALT - 27;
+    const baixo = [
+      { acao: 'esq', x: 4, y, w: 28, h: 24, img: 'botao_28', seta: 'seta_esq', hit: { x0: -1e4, x1: 36, y0: ZONA_BAIXO, y1: 1e4 } },
+      { acao: 'dir', x: 36, y, w: 28, h: 24, img: 'botao_28', seta: 'seta_dir', hit: { x0: 36, x1: 80, y0: ZONA_BAIXO, y1: 1e4 } },
+      { acao: 'pegar', x: larg - 80, y, w: 36, h: 24, img: 'botao_36', rotulo: 'PEGAR', hit: { x0: larg - 84, x1: larg - 42, y0: ZONA_BAIXO, y1: 1e4 } },
+      { acao: 'pular', x: larg - 40, y, w: 36, h: 24, img: 'botao_36', rotulo: 'PULAR', hit: { x0: larg - 42, x1: 1e4, y0: ZONA_BAIXO, y1: 1e4 } },
+    ];
+    r.push(...baixo);
+  }
+  return r;
+}
 
 // "aleatório" que sempre dá o mesmo resultado pra mesma célula: o chão não muda de um
 // quadro pro outro, mas também não repete num ritmo mecânico
@@ -28,7 +42,8 @@ function sorteio(c, r, n) {
   return Math.abs(h ^ (h >>> 16)) % n;
 }
 
-export function criarDesenho(A, jogoCtx, padCtx) {
+export function criarDesenho(A, jogoCtx) {
+  let larg = LARG; // largura atual da tela do jogo, em pixels do jogo
   const { imgs, cores, texto, largura } = A;
   const img = (g, nome, x, y) => g.drawImage(imgs[nome], Math.round(x), Math.round(y));
   const imgEsp = (g, nome, x, y) => {
@@ -47,17 +62,17 @@ export function criarDesenho(A, jogoCtx, padCtx) {
 
   function fundo(g, m, cam, tick) {
     const f = m.fase.fundo;
-    ret(g, 'S', 0, 0, LARG, ALT);
+    ret(g, 'S', 0, 0, larg, ALT);
     for (const n of f.nuvens) {
       const x = n.x - cam * 0.12;
-      if (x > -50 && x < LARG) img(g, 'fundo_nuvem_' + n.v, x, n.y);
+      if (x > -50 && x < larg) img(g, 'fundo_nuvem_' + n.v, x, n.y);
     }
     for (const p of f.pao) {
       const x = p.x - cam * 0.2;
-      if (x > -100 && x < LARG) img(g, 'fundo_pao_acucar', x, HORIZONTE - 44 + 4);
+      if (x > -100 && x < larg) img(g, 'fundo_pao_acucar', x, HORIZONTE - 44 + 4);
     }
     // mar
-    ret(g, 'T', 0, HORIZONTE, LARG, ALT - HORIZONTE);
+    ret(g, 'T', 0, HORIZONTE, larg, ALT - HORIZONTE);
     for (let i = 0; i < 26; i++) {
       const bx = (i * 47 + sorteio(i, 3, 23) * 3) % 360;
       const by = HORIZONTE + 4 + ((i * 11 + sorteio(i, 9, 7)) % 24);
@@ -66,7 +81,7 @@ export function criarDesenho(A, jogoCtx, padCtx) {
     }
     f.arcos.forEach((ax, i) => {
       const x = ax - cam * 0.4;
-      if (x < -140 || x > LARG) return;
+      if (x < -140 || x > larg) return;
       img(g, 'fundo_arcos_lapa', x, 148 - 44);
       if (i === 1) {
         // o bondinho vai e volta em cima dos arcos, bem devagar
@@ -81,13 +96,13 @@ export function criarDesenho(A, jogoCtx, padCtx) {
     for (const p of f.palmeiras) {
       const x = p.x - cam;
       const i = imgs['fundo_palmeira_' + p.v];
-      if (x > -30 && x < LARG) img(g, 'fundo_palmeira_' + p.v, x, 4 + 9 * T - i.height);
+      if (x > -30 && x < larg) img(g, 'fundo_palmeira_' + p.v, x, 4 + 9 * T - i.height);
     }
   }
 
   function celulas(g, m, cam, tick) {
     const c0 = Math.max(0, Math.floor(cam / T));
-    const c1 = Math.min(m.cols - 1, Math.floor((cam + LARG - 1) / T));
+    const c1 = Math.min(m.cols - 1, Math.floor((cam + larg - 1) / T));
     for (let r = 0; r < m.rows; r++) {
       for (let c = c0; c <= c1; c++) {
         const ch = m.grade[r][c];
@@ -141,7 +156,7 @@ export function criarDesenho(A, jogoCtx, padCtx) {
   function painel(g, linhas, topo) {
     const w = Math.max(...linhas.map(largura)) + 16;
     const h = linhas.length * 13 + 10;
-    const x = Math.floor((LARG - w) / 2);
+    const x = Math.floor((larg - w) / 2);
     const y = topo !== undefined ? topo : Math.floor((ALT - h) / 2) - 10;
     ret(g, 'K', x, y, w, h);
     ret(g, 'W', x + 1, y + 1, w - 2, h - 2);
@@ -157,37 +172,33 @@ export function criarDesenho(A, jogoCtx, padCtx) {
   }
 
   return {
+    definirLargura(w) {
+      larg = w;
+    },
     jogo(m, cam, tick, estado) {
-      // estado: { reiniciarApertado, pularTutorialApertado, toque, ultima, esperaFim }
+      // estado: { segurando(acao), toque, ultima }
       const g = jogoCtx;
       fundo(g, m, cam, tick);
       celulas(g, m, cam, tick);
       for (const b of m.caixas) img(g, 'caixa_' + 'abc'[b.variante], b.x - cam, b.y + DESLOC_Y);
       personagem(g, m, cam);
 
-      texto(g, m.fase.nome.toUpperCase(), 5, 5, 'K');
-      botaoDesenhado(g, { ...BOTAO_REINICIAR, img: 'botao_reiniciar' }, estado.reiniciarApertado, 'REINICIAR');
-      botaoDesenhado(g, { ...BOTAO_SAIR, img: 'botao_sair' }, estado.sairApertado, 'SAIR');
-      if (m.fase.tutorial) {
-        botaoDesenhado(g, { ...BOTAO_PULAR_TUTORIAL, img: 'botao_pular_tutorial' }, estado.pularTutorialApertado, 'PULAR TUTORIAL');
-        dica(g, m, estado.toque);
+      texto(g, m.fase.nome.toUpperCase(), 36, 5, 'K');
+      if (m.fase.tutorial) dica(g, m, estado.toque);
+      for (const b of regioes(larg, { toque: estado.toque, tutorial: m.fase.tutorial })) {
+        botaoDesenhado(g, b, estado.segurando(b.acao), b.rotulo, b.seta);
       }
 
       if (m.aviso.ticks > 0) {
         const w = largura(m.aviso.texto) + 8;
-        ret(g, 'K', Math.floor((LARG - w) / 2), 26, w, 15);
-        texto(g, m.aviso.texto, Math.floor((LARG - w) / 2) + 4, 28, 'W');
+        ret(g, 'K', Math.floor((larg - w) / 2), 26, w, 15);
+        texto(g, m.aviso.texto, Math.floor((larg - w) / 2) + 4, 28, 'W');
       }
       if (m.morreu) painel(g, ['CAIU NA ÁGUA', 'VOLTANDO AO INÍCIO']);
       if (m.venceu) {
         if (estado.ultima) painel(g, ['SAÍDA!', 'FIM DO JOGO', 'R JOGA ESTA FASE DE NOVO']);
         else painel(g, ['SAÍDA!', 'PRÓXIMA FASE...']);
       }
-    },
-    pad(estado) {
-      const g = padCtx;
-      ret(g, 'K', 0, 0, LARG, ALT_PAD);
-      for (const b of BOTOES_PAD) botaoDesenhado(g, b, estado.segurando(b.acao), b.rotulo, b.seta);
     },
   };
 }

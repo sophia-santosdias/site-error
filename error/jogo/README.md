@@ -14,7 +14,7 @@ Puzzle de plataforma em pixel art, feito pra rodar no navegador do celular e do 
 
 O tutorial mostra uma dica de cada vez, conforme a personagem anda, e termina numa saída como as outras fases. Depois de cada saída o jogo vai sozinho pra próxima fase; no fim da Fase 2 aparece "FIM DO JOGO".
 
-Dá pra segurar uma seta e apertar PULAR ao mesmo tempo (cada dedo é seguido separadamente). Os botões de toque aparecem sozinhos em aparelhos de toque, ou assim que alguém toca na tela.
+Dá pra segurar uma seta e apertar PULAR ao mesmo tempo (cada dedo é seguido separadamente). Em aparelho de toque os botões ficam desenhados **em cima do jogo**, na faixa de chão embaixo (setas à esquerda, PEGAR e PULAR à direita), e a área de toque é bem maior que o desenho: dá pra tocar em qualquer ponto da parte de baixo da tela. O botão SAIR fica pequeno no canto de cima à esquerda. No celular a página vira tela cheia, igual ao Computador da Lorena: o jogo trava na horizontal e, se o aparelho estiver em pé, mostra o aviso para virar a tela.
 
 ## Como rodar
 
@@ -43,7 +43,7 @@ error/jogo/
   mundo.js       as regras do jogo (física, caixas, botão, porta, água). Não mexe na tela
   desenho.js     tudo que é desenhado: fundo, chão, caixas, personagem, botões, textos
   assets.js      carrega os PNGs e a fonte
-  input.js       teclado e toque
+  input.js       teclado e toque (o toque vale na tela toda; os botões são só o desenho)
   main.js        junta tudo e roda o jogo (60 passos por segundo)
   jogo.css       estilo da aba (só impede suavização e rolagem da página)
 
@@ -71,7 +71,7 @@ Precisa só do Node (sem `npm install`). Os PNGs já estão no repositório, ent
 
 ## Como o pixel fica nítido
 
-- O jogo desenha em um canvas de 320 x 180; cada tile tem 16 px.
+- O jogo desenha em um canvas de 180 px de altura e 320 de largura; cada tile tem 16 px. No celular deitado a largura cresce (até 480) para o jogo preencher a tela toda, sempre sem esticar pixel.
 - O tamanho na tela é sempre um **múltiplo inteiro**, contado em pixels do aparelho (leva em conta o `devicePixelRatio`). Em tela pequena a escala cai pra 1x ou 2x em vez de quebrar o pixel.
 - O CSS usa `image-rendering: pixelated` e o canvas desliga `imageSmoothingEnabled`.
 - Os textos usam uma fonte de bitmap própria (`sprites/fonte.png`), então não têm suavização.
