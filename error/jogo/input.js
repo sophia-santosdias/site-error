@@ -10,12 +10,14 @@ const TECLAS = {
   ArrowUp: 'pular', KeyW: 'pular', Space: 'pular',
   KeyE: 'pegar',
   KeyR: 'reiniciar',
+  Enter: 'pulartutorial',
+  Escape: 'pulartutorial',
 };
 
 export function criarEntrada(canvases, regioes, aoTocar) {
   const teclas = new Set(); // ações seguradas pelo teclado
   const dedos = new Map(); // pointerId -> ação
-  const apertou = { pular: false, pegar: false, reiniciar: false };
+  const apertou = { pular: false, pegar: false, reiniciar: false, pulartutorial: false, sair: false };
 
   function ativa(acao) {
     if (teclas.has(acao)) return true;
@@ -30,6 +32,8 @@ export function criarEntrada(canvases, regioes, aoTocar) {
   function onKeyDown(e) {
     if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // Enter em link ou botão focado continua funcionando como sempre
+    if (e.code === 'Enter' && e.target && e.target.closest && e.target.closest('a, button')) return;
     const acao = TECLAS[e.code];
     if (!acao) return;
     e.preventDefault();
@@ -112,6 +116,16 @@ export function criarEntrada(canvases, regioes, aoTocar) {
     pegarReiniciar() {
       const r = apertou.reiniciar;
       apertou.reiniciar = false;
+      return r;
+    },
+    pegarSair() {
+      const r = apertou.sair;
+      apertou.sair = false;
+      return r;
+    },
+    pegarPularTutorial() {
+      const r = apertou.pulartutorial;
+      apertou.pulartutorial = false;
       return r;
     },
     segurando: ativa,

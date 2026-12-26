@@ -40,6 +40,10 @@
   "botao_36_apertado",
   "botao_reiniciar",
   "botao_reiniciar_apertado",
+  "botao_sair",
+  "botao_sair_apertado",
+  "botao_pular_tutorial",
+  "botao_pular_tutorial_apertado",
   "seta_esq",
   "seta_dir",
   "fonte"

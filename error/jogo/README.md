@@ -1,6 +1,6 @@
 # Jogo (aba "Jogo" do site)
 
-Puzzle de plataforma em pixel art, feito pra rodar no navegador do celular e do computador. Fica dentro do site, em `error/#/jogo`. Só existe a **Fase 1**: uma personagem ruiva, duas caixas que dá pra empurrar, pular em cima e carregar, um botão que abre uma porta e água que reinicia a fase.
+Puzzle de plataforma em pixel art, feito pra rodar no navegador do celular e do computador. Fica dentro do site, em `error/#/jogo`. São três partes, em ordem: um **Tutorial** (que pode ser pulado), a **Fase 1** e a **Fase 2**, mais longa. A personagem é ruiva; há caixas que dá pra empurrar, pular em cima e carregar, botões que abrem portas e água que reinicia a fase.
 
 ## Como jogar
 
@@ -10,6 +10,9 @@ Puzzle de plataforma em pixel art, feito pra rodar no navegador do celular e do 
 | Pular | espaço, seta pra cima ou W | PULAR |
 | Pegar e soltar caixa | E | PEGAR |
 | Reiniciar a fase | R | REINICIAR (canto de cima) |
+| Pular o tutorial | Enter ou Esc | PULAR TUTORIAL (embaixo do nome da fase) |
+
+O tutorial mostra uma dica de cada vez, conforme a personagem anda, e termina numa saída como as outras fases. Depois de cada saída o jogo vai sozinho pra próxima fase; no fim da Fase 2 aparece "FIM DO JOGO".
 
 Dá pra segurar uma seta e apertar PULAR ao mesmo tempo (cada dedo é seguido separadamente). Os botões de toque aparecem sozinhos em aparelhos de toque, ou assim que alguém toca na tela.
 
@@ -33,7 +36,10 @@ error/jogo/
   CREDITS.md     origem e licença de tudo que foi usado
   palette.json   a paleta única: 29 cores, cada uma com uma letra
   sprites/       os PNGs (gerados, ver abaixo) + fonte.json + manifest.json
-  fase1.js       o mapa da fase, escrito como texto
+  fases.js       a ordem das fases (tutorial, fase 1, fase 2)
+  tutorial.js    o mapa do tutorial e as dicas de cada trecho
+  fase1.js       o mapa da fase 1, escrito como texto (a legenda das letras está aqui)
+  fase2.js       o mapa da fase 2
   mundo.js       as regras do jogo (física, caixas, botão, porta, água). Não mexe na tela
   desenho.js     tudo que é desenhado: fundo, chão, caixas, personagem, botões, textos
   assets.js      carrega os PNGs e a fonte
@@ -45,6 +51,7 @@ tools/jogo/
   make-sprites.mjs     lê os desenhos e grava os PNGs em error/jogo/sprites/
   prancha.mjs          gera uma imagem ampliada dos sprites pra conferir à vista
   teste-fase1.mjs      joga a fase 1 sozinho, só com as regras, e confere se dá pra vencer
+  teste-fases.mjs      o mesmo para o tutorial e a fase 2
   sprites/*.mjs        os desenhos (personagem, cenário, fundo, interface, fonte)
 ```
 
@@ -56,7 +63,8 @@ Cada sprite é desenhado **pixel a pixel como texto** em `tools/jogo/sprites/`: 
 node tools/jogo/make-sprites.mjs            # valida e grava os PNGs
 node tools/jogo/make-sprites.mjs --so-validar
 node tools/jogo/prancha.mjs prancha.png --x6   # imagem ampliada pra olhar
-node tools/jogo/teste-fase1.mjs             # teste das regras da fase
+node tools/jogo/teste-fase1.mjs             # teste das regras da fase 1
+node tools/jogo/teste-fases.mjs             # tutorial e fase 2
 ```
 
 Precisa só do Node (sem `npm install`). Os PNGs já estão no repositório, então o script só é necessário se você mudar um desenho.
@@ -87,6 +95,6 @@ Abri as páginas abaixo (todas responderam, e a de `image-rendering` lista o val
 
 ## O que foi testado e o que não foi
 
-- Testado: as regras (pulo, muro, caixa de degrau, botão, porta, água, pegar e soltar) por `teste-fase1.mjs`; o jogo carrega e desenha no Firefox (headless) sem erro na página, com pixels nítidos, e os botões de toque aparecem.
+- Testado: as regras (pulo, muro, caixa de degrau, botão, porta, água, pegar e soltar) por `teste-fase1.mjs`, e a possibilidade de vencer o tutorial e a fase 2 por `teste-fases.mjs`; o jogo carrega e desenha no Firefox (headless) sem erro na página, com pixels nítidos, e os botões de toque aparecem.
 - **Não testado:** Chrome (do computador e do celular), toque real e multitoque em aparelho de verdade, tela deitada. O código usa Pointer Events padrão, mas isso precisa de conferência num celular.
-- Sem som. Só uma fase.
+- Sem som. O progresso não é salvo: ao abrir a aba, o jogo começa de novo no tutorial.

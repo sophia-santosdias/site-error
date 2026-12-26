@@ -2,13 +2,14 @@
 // O site chama abrir(elemento) ao entrar em #/jogo e fechar() ao sair.
 
 import { criarMundo, atualizar } from './mundo.js';
-import { fase1 } from './fase1.js';
+import { FASES } from './fases.js';
 import { carregarAssets } from './assets.js';
 import { criarEntrada } from './input.js';
-import { criarDesenho, LARG, ALT, ALT_PAD, BOTAO_REINICIAR, BOTOES_PAD } from './desenho.js';
+import { criarDesenho, LARG, ALT, ALT_PAD, BOTAO_REINICIAR, BOTAO_SAIR, BOTAO_PULAR_TUTORIAL, BOTOES_PAD } from './desenho.js';
 
 const PASSO = 1000 / 60; // a lógica roda sempre a 60 passos por segundo
 const ESPERA_MORTE = 50; // passos até recomeçar depois de cair na água
+const ESPERA_FIM = 110; // passos mostrando "saída" antes de ir pra próxima fase
 
 export function abrir(container) {
   let fechado = false;
@@ -59,7 +60,11 @@ export function abrir(container) {
     gPad.imageSmoothingEnabled = false;
 
     let toque = window.matchMedia('(pointer: coarse)').matches;
-    const regioes = () => (toque ? [BOTAO_REINICIAR, ...BOTOES_PAD] : [BOTAO_REINICIAR]);
+    const regioes = () => {
+      const r = [BOTAO_REINICIAR, BOTAO_SAIR];
+      if (mundo.fase.tutorial) r.push(BOTAO_PULAR_TUTORIAL);
+      return toque ? [...r, ...BOTOES_PAD] : r;
+    };
     const entrada = criarEntrada({ jogo: cvJogo, pad: cvPad }, regioes, () => {
       if (!toque) {
         toque = true;
@@ -69,7 +74,7 @@ export function abrir(container) {
     });
     const desenho = criarDesenho(A, gJogo, gPad);
 
-    ajuda.textContent = 'Setas ou A e D andam. Espaço pula. E pega e solta a caixa. R reinicia a fase.';
+    ajuda.textContent = 'Setas ou A e D andam. Espaço pula. E pega e solta a caixa. R reinicia a fase. Enter pula o tutorial.';
     wrap.replaceChildren(cvJogo, cvPad, ajuda);
 
     function aplicarModo() {
@@ -81,7 +86,9 @@ export function abrir(container) {
     // do jogo vira um quadrado de N x N pixels reais, em qualquer tamanho de tela
     function redimensionar() {
       const dpr = window.devicePixelRatio || 1;
-      const topo = wrap.getBoundingClientRect().top;
+      // em tela cheia (celular) a página é fixa e o jogo fica centralizado: a altura útil é a tela toda
+      const fixa = getComputedStyle(wrap.closest('#view') || document.body).position === 'fixed';
+      const topo = fixa ? 0 : wrap.getBoundingClientRect().top;
       const disponivelL = wrap.clientWidth * dpr;
       const reservaAjuda = toque ? 0 : 56;
       const disponivelA = (window.innerHeight - Math.max(topo, 0) - reservaAjuda - 8) * dpr;
@@ -98,18 +105,25 @@ export function abrir(container) {
     window.addEventListener('resize', redimensionar);
     window.addEventListener('orientationchange', redimensionar);
 
-    let mundo = criarMundo(fase1);
+    // `mundo` é usado por regioes() acima só depois do primeiro quadro, então pode ser declarado aqui
+    let indice = 0; // 0 = tutorial
+    let mundo = criarMundo(FASES[indice]);
     let cam = 0;
     let tick = 0;
     let esperaMorte = 0;
     let acumulado = 0;
     let ultimo = performance.now();
 
-    function reiniciar() {
-      mundo = criarMundo(fase1);
+    let esperaFim = 0;
+    function irParaFase(i) {
+      indice = i;
+      mundo = criarMundo(FASES[indice]);
       esperaMorte = 0;
+      esperaFim = 0;
       cam = alvoCamera();
     }
+    const reiniciar = () => irParaFase(indice);
+    const ultima = () => indice === FASES.length - 1;
     function alvoCamera() {
       const j = mundo.jogador;
       const alvo = j.x + j.w / 2 - LARG / 2;
@@ -119,10 +133,13 @@ export function abrir(container) {
 
     function passo() {
       tick++;
+      if (entrada.pegarSair()) location.hash = '#/';
       if (entrada.pegarReiniciar()) reiniciar();
+      if (entrada.pegarPularTutorial() && mundo.fase.tutorial) irParaFase(indice + 1);
       atualizar(mundo, entrada.ler());
       cam += (alvoCamera() - cam) * 0.15;
       if (mundo.morreu && ++esperaMorte > ESPERA_MORTE) reiniciar();
+      if (mundo.venceu && !ultima() && ++esperaFim > ESPERA_FIM) irParaFase(indice + 1);
     }
 
     function quadro(agora) {
@@ -133,7 +150,13 @@ export function abrir(container) {
         passo();
         acumulado -= PASSO;
       }
-      desenho.jogo(mundo, Math.round(cam), tick, { reiniciarApertado: entrada.segurando('reiniciar') });
+      desenho.jogo(mundo, Math.round(cam), tick, {
+        reiniciarApertado: entrada.segurando('reiniciar'),
+        sairApertado: entrada.segurando('sair'),
+        pularTutorialApertado: entrada.segurando('pulartutorial'),
+        toque,
+        ultima: ultima(),
+      });
       if (toque) desenho.pad(entrada);
     }
     rafId = requestAnimationFrame(quadro);

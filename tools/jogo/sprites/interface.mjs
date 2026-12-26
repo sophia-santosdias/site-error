@@ -23,6 +23,10 @@ export const sprites = {
   botao_36_apertado: face(36, 24, true),
   botao_reiniciar: face(60, 14, false),
   botao_reiniciar_apertado: face(60, 14, true),
+  botao_sair: face(28, 14, false),
+  botao_sair_apertado: face(28, 14, true),
+  botao_pular_tutorial: face(92, 14, false),
+  botao_pular_tutorial_apertado: face(92, 14, true),
 
   seta_esq: [
     '......K.......',

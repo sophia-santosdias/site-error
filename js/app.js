@@ -3510,13 +3510,18 @@
   var jogoAtivo = null;
   function jogoPage() {
     document.title = "Jogo · " + cfg.title;
-    var area = el("div", { "class": "jogo-area" });
+    // mesma moldura do Computador: no celular vira tela cheia, trava na horizontal e, em pé,
+    // mostra o aviso de virar a tela (as regras estão no css, em body.pc-fullscreen)
+    var area = el("div", { "class": "pc-page-wrap jogo-area" });
+    area.appendChild(buildPcRotateAviso());
+    var palco = el("div", { "class": "jogo-palco" });
+    area.appendChild(palco);
     view.replaceChildren(area);
     window.scrollTo(0, 0);
     var url = new URL("jogo/main.js", document.baseURI).href;
     import(url).then(function (mod) {
       if (location.hash !== "#/jogo" || !area.isConnected) return;
-      jogoAtivo = mod.abrir(area);
+      jogoAtivo = mod.abrir(palco);
     }).catch(function (err) {
       area.replaceChildren(el("p", { "class": "jogo-ajuda" }, "O jogo não carregou. " + err.message));
     });
@@ -3524,20 +3529,22 @@
 
   function route() {
     if (jogoAtivo) { jogoAtivo.fechar(); jogoAtivo = null; }
-    view.classList.toggle("jogo-page", location.hash === "#/jogo");
+    var ehJogo = location.hash === "#/jogo";
+    view.classList.toggle("jogo-page", ehJogo);
     updateMobileBar();
     var mPc = location.hash.match(/^#\/(computador2?)(?:\/([\w-]+))?$/);
-    view.classList.toggle("pc-page", !!mPc);
-    document.body.classList.toggle("pc-fullscreen", !!mPc);
+    var telaCheia = !!mPc || ehJogo; // Computador e Jogo se comportam igual no celular
+    view.classList.toggle("pc-page", telaCheia);
+    document.body.classList.toggle("pc-fullscreen", telaCheia);
     // a tela cheia agora é independente da navegação: só entra sozinha aqui, dentro do
     // Computador; só sai pelo botão de tela cheia do site (nunca sozinha ao navegar).
-    if (mPc && pcEhTelaPequena()) {
+    if (telaCheia && pcEhTelaPequena()) {
       if (!document.fullscreenElement) pcFullscreenEnter(pcOrientacaoTravar);
       else pcOrientacaoTravar();
     } else if (pcComputadorAberto) {
       pcOrientacaoDestravar();
     }
-    pcComputadorAberto = !!mPc;
+    pcComputadorAberto = telaCheia;
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
     if (location.hash === "#/jogo") { jogoPage(); return; }

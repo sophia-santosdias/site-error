@@ -32,3 +32,13 @@
   text-align: center;
 }
 .jogo-ajuda[hidden] { display: none; }
+
+/* Celular: a página vira tela cheia (regras em css/style.css, as mesmas do Computador).
+   Em pé aparece o aviso "vire a tela" e o jogo fica escondido; deitado ele ocupa a tela toda. */
+.jogo-palco { width: 100%; }
+@media (max-width: 520px), (max-height: 520px) {
+  #view.jogo-page .jogo-wrap { padding: 0; }
+}
+@media ((max-width: 520px) and (orientation: portrait)), ((max-height: 520px) and (orientation: portrait)) {
+  body.pc-fullscreen #view.jogo-page .jogo-palco { display: none; }
+}

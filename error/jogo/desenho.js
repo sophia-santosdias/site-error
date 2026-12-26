@@ -11,6 +11,8 @@ const HORIZONTE = 118;
 
 // regiões de toque (em pixels do jogo)
 export const BOTAO_REINICIAR = { canvas: 'jogo', acao: 'reiniciar', x: 256, y: 4, w: 60, h: 14 };
+export const BOTAO_SAIR = { canvas: 'jogo', acao: 'sair', x: 222, y: 4, w: 28, h: 14 };
+export const BOTAO_PULAR_TUTORIAL = { canvas: 'jogo', acao: 'pulartutorial', x: 5, y: 19, w: 92, h: 14 };
 export const BOTOES_PAD = [
   { canvas: 'pad', acao: 'esq', x: 10, y: 8, w: 28, h: 24, img: 'botao_28', seta: 'seta_esq' },
   { canvas: 'pad', acao: 'dir', x: 46, y: 8, w: 28, h: 24, img: 'botao_28', seta: 'seta_dir' },
@@ -136,18 +138,27 @@ export function criarDesenho(A, jogoCtx, padCtx) {
     }
   }
 
-  function painel(g, linhas) {
+  function painel(g, linhas, topo) {
     const w = Math.max(...linhas.map(largura)) + 16;
     const h = linhas.length * 13 + 10;
     const x = Math.floor((LARG - w) / 2);
-    const y = Math.floor((ALT - h) / 2) - 10;
+    const y = topo !== undefined ? topo : Math.floor((ALT - h) / 2) - 10;
     ret(g, 'K', x, y, w, h);
     ret(g, 'W', x + 1, y + 1, w - 2, h - 2);
     linhas.forEach((l, i) => texto(g, l, x + Math.floor((w - largura(l)) / 2), y + 6 + i * 13, 'K'));
   }
 
+  // dica do tutorial: aparece conforme a personagem passa pela zona (colunas de/ate da fase)
+  function dica(g, m, toque) {
+    const col = (m.jogador.x + m.jogador.w / 2) / T;
+    const z = m.fase.dicas.find((d) => col >= d.de && col < d.ate);
+    if (!z) return;
+    painel(g, toque ? z.toque : z.teclado, 40);
+  }
+
   return {
     jogo(m, cam, tick, estado) {
+      // estado: { reiniciarApertado, pularTutorialApertado, toque, ultima, esperaFim }
       const g = jogoCtx;
       fundo(g, m, cam, tick);
       celulas(g, m, cam, tick);
@@ -156,6 +167,11 @@ export function criarDesenho(A, jogoCtx, padCtx) {
 
       texto(g, m.fase.nome.toUpperCase(), 5, 5, 'K');
       botaoDesenhado(g, { ...BOTAO_REINICIAR, img: 'botao_reiniciar' }, estado.reiniciarApertado, 'REINICIAR');
+      botaoDesenhado(g, { ...BOTAO_SAIR, img: 'botao_sair' }, estado.sairApertado, 'SAIR');
+      if (m.fase.tutorial) {
+        botaoDesenhado(g, { ...BOTAO_PULAR_TUTORIAL, img: 'botao_pular_tutorial' }, estado.pularTutorialApertado, 'PULAR TUTORIAL');
+        dica(g, m, estado.toque);
+      }
 
       if (m.aviso.ticks > 0) {
         const w = largura(m.aviso.texto) + 8;
@@ -163,7 +179,10 @@ export function criarDesenho(A, jogoCtx, padCtx) {
         texto(g, m.aviso.texto, Math.floor((LARG - w) / 2) + 4, 28, 'W');
       }
       if (m.morreu) painel(g, ['CAIU NA ÁGUA', 'VOLTANDO AO INÍCIO']);
-      if (m.venceu) painel(g, ['SAÍDA!', 'FIM DA FASE 1', 'APERTE R PRA JOGAR DE NOVO']);
+      if (m.venceu) {
+        if (estado.ultima) painel(g, ['SAÍDA!', 'FIM DO JOGO', 'R JOGA ESTA FASE DE NOVO']);
+        else painel(g, ['SAÍDA!', 'PRÓXIMA FASE...']);
+      }
     },
     pad(estado) {
       const g = padCtx;
