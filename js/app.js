@@ -3417,16 +3417,19 @@
     var mbIg = document.getElementById("mb-ig");
     var mbPc = document.getElementById("mb-pc");
     var mbCel = document.getElementById("mb-cel");
+    var mbJogo = document.getElementById("mb-jogo");
     if (!mbHome) return;
     var isChars = location.hash === "#/personagens";
     var isIg = location.hash === "#/instagram";
     var isPc = /^#\/computador/.test(location.hash);
     var isCel = /^#\/celular/.test(location.hash);
-    mbHome.classList.toggle("active", !isChars && !isIg && !isPc && !isCel);
+    var isJogo = location.hash === "#/jogo";
+    mbHome.classList.toggle("active", !isChars && !isIg && !isPc && !isCel && !isJogo);
     if (mbChars) mbChars.classList.toggle("active", isChars);
     if (mbIg) mbIg.classList.toggle("active", isIg);
     if (mbPc) mbPc.classList.toggle("active", isPc);
     if (mbCel) mbCel.classList.toggle("active", isCel);
+    if (mbJogo) mbJogo.classList.toggle("active", isJogo);
   }
 
   var mbTheme = document.getElementById("mb-theme-toggle");
@@ -3503,7 +3506,25 @@
 
   // ---------- roteamento ----------
   var pcComputadorAberto = false; // pra saber quando está SAINDO do Computador (destravar orientação)
+  // Jogo (#/jogo): o código fica em error/jogo/ e só é baixado quando a aba é aberta.
+  var jogoAtivo = null;
+  function jogoPage() {
+    document.title = "Jogo · " + cfg.title;
+    var area = el("div", { "class": "jogo-area" });
+    view.replaceChildren(area);
+    window.scrollTo(0, 0);
+    var url = new URL("jogo/main.js", document.baseURI).href;
+    import(url).then(function (mod) {
+      if (location.hash !== "#/jogo" || !area.isConnected) return;
+      jogoAtivo = mod.abrir(area);
+    }).catch(function (err) {
+      area.replaceChildren(el("p", { "class": "jogo-ajuda" }, "O jogo não carregou. " + err.message));
+    });
+  }
+
   function route() {
+    if (jogoAtivo) { jogoAtivo.fechar(); jogoAtivo = null; }
+    view.classList.toggle("jogo-page", location.hash === "#/jogo");
     updateMobileBar();
     var mPc = location.hash.match(/^#\/(computador2?)(?:\/([\w-]+))?$/);
     view.classList.toggle("pc-page", !!mPc);
@@ -3519,6 +3540,7 @@
     pcComputadorAberto = !!mPc;
     if (location.hash === "#/personagens") { personagensPage(); return; }
     if (location.hash === "#/instagram") { instagramPage(); return; }
+    if (location.hash === "#/jogo") { jogoPage(); return; }
     if (mPc) {
       if (mPc[1] === "computador2") computador2Page(mPc[2] || null);
       else computadorEntradaPage(mPc[2] || null);
