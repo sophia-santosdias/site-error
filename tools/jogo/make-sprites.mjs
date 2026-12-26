@@ -127,6 +127,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   if (!soValidar) {
     for (const [nome, texto] of Object.entries(arquivos)) writeFileSync(join(saida, nome), texto);
+    writeFileSync(join(saida, 'manifest.json'), JSON.stringify(Object.keys(todos), null, 2) + '\n');
   }
   if (falhas) {
     console.error(`\n${falhas} problema(s) nos desenhos. Corrija e rode de novo.`);
