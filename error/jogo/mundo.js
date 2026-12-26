@@ -275,7 +275,7 @@ function posicionarCaixaCarregada(j) {
   j.carregando.y = j.y - T;
 }
 
-function botaoPressionado(m) {
+export function botaoPressionado(m) {
   const rets = retsJogador({ ...m.jogador, carregando: null });
   for (let r = 0; r < m.rows; r++) {
     for (let c = 0; c < m.cols; c++) {
