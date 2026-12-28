@@ -307,7 +307,7 @@ body::before {
     opacity: .55;   /* linhas e frases mais transparentes, só no celular (o título não entra) */
   }
   /* A frase "Algumas vidas" deixa de ser vertical: vira uma linha horizontal, e o traço só fica nas pontas (nunca por cima do texto). */
-  .hp-v { margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
+  .hp-v { order: -1; margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
   .hp-v span { writing-mode: horizontal-tb; transform: none; }
   .hp-v::before { width: 7em; height: 2px; margin-left: calc(.6em - 1px); }
   .hp-v::after {
