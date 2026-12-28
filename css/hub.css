@@ -1,9 +1,15 @@
 /* Página inicial (Tresvariotecaversodáriorandice): sempre preta com texto branco,
    independente do modo claro/escuro do sistema e do tema das histórias. */
+/* Fonte do hub: 29LT Makina (arquivo em fonts/; licença: fonts/29lt-makina-LICENCA.txt). */
+@font-face {
+  font-family: "29LT Makina";
+  src: url("../fonts/29lt-makina-regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
 :root {
   color-scheme: dark;
   --bg: #000; --text: #fff; --muted: #d6d6d6; --line: rgba(255, 255, 255, .4);
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "29LT Makina", "Courier New", Courier, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -123,7 +129,7 @@ body::before {
   font-family: var(--display); font-weight: 300; line-height: 1; letter-spacing: -.01em;
   font-size: calc(var(--u) * 6.7);
 }
-.hub-t { font-weight: 800; font-size: 1.75em; line-height: .8; letter-spacing: 0; }
+.hub-t { font-weight: 400; font-size: 1.75em; line-height: .8; letter-spacing: 0; }
 /* O seletor longo é de propósito: precisa vencer o "margin: 0" de .hub-head p. */
 .hub-head .hub-sub {
   display: none;
