@@ -302,22 +302,22 @@ body::before {
   /* A linha de cima vai até perto da borda direita (mesma margem da quina: só o respiro de 20px do .hub). A lateral é curta: desce até
      40% da altura das capas: bloco do título (62vw) + espaço (8vw) + 0,4 × altura da capa (var(--cw) * 4/3). */
   .hub-phrase {
-    font-size: 4.6vw; left: 0; right: 0; top: -3vw;   /* quina e ponta da linha mais perto da borda da tela */
-    height: calc(3vw + 62vw + 8vw + var(--cw) * 4 / 3 * .4);   /* a linha lateral termina no começo das capas (passa por trás da primeira) */
-    grid-template-rows: auto 1fr;
+    font-size: 4.6vw; left: 0; right: 0; top: -3vw;   /* duas frases em linhas horizontais no topo, uma abaixo da outra */
+    display: flex; flex-direction: column; gap: .7em;
     opacity: .55;   /* linhas e frases mais transparentes, só no celular (o título não entra) */
   }
-  .hp-v { height: auto; }
+  /* A frase "Algumas vidas" deixa de ser vertical: vira uma linha horizontal, e o traço só fica nas pontas (nunca por cima do texto). */
+  .hp-v { margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
+  .hp-v span { writing-mode: horizontal-tb; transform: none; }
+  .hp-v::before { width: 7em; height: 2px; margin-left: calc(.6em - 1px); }
   .hp-v::after {
-    flex: 1; height: auto;
-    background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 25%, transparent 100%);
+    flex: 1; width: auto; height: 8px;
+    background-size: 100% 2px; background-position: 0 3px;
+    background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
   }
   .hub-title { font-size: 11.5vw; }
   .hub-head .hub-sub { margin: 2vw -6vw 0 7.1vw; font-size: 4.7vw; text-wrap: balance; }
-  /* As duas frases ficam à mesma distância da quina: 3.5em de traço + .6em de respiro = 4.1em,
-     e 3.6em de traço + .5em de respiro = 4.1em. */
   .hp-h::before { width: calc(3.5em + 1px); }
-  .hp-v::before { height: 3.6em; }
   /* Capas empilhadas feito baralho: cada uma inclinada/deslocada pro lado, se sobrepondo.
      A ordem inicial (z-index) é essa aqui; tocar numa capa traz ela pro topo (hub.js cuida disso). */
   .works {
