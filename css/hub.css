@@ -322,12 +322,12 @@ body::before {
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
   }
   .hp-h::before { width: calc((100% - 11.45em) / 2 - .6em + 5.05em); }
-  .hp-h { margin-top: -.6em; }   /* 2ª frase sobe um pouco: segue em outra linha */
+  .hp-h { margin-top: -.3em; }   /* 2ª frase sobe um pouco: segue em outra linha */
   /* Os dois "as" (o final de "vidas" e o início de "as mesmas duas") saem das frases e vão para o meio, entre as duas linhas,
      formando um "as" só: o de baixo fica inteiro e o de cima vira a sombra dele (um pouco acima e à esquerda). */
   .hp-eco, .hp-as { display: inline-block; }
-  .hp-as { transform: translateY(-.3em); }
-  .hp-eco { opacity: .4; transform: translate(-.12em, .18em); }
+  .hp-as { transform: translateY(-.3em); }   /* cada "as" anda .3em para o meio: a mesma distância da sua frase */
+  .hp-v .hp-eco { opacity: .4; transform: translate(-.1em, .3em); }   /* ".hp-v span" (mais acima) zera o transform: por isso o seletor mais específico */
   .hp-v::after {
     flex: 1; width: auto; height: 8px;
     background-size: 100% 4px; background-position: 0 2px;
