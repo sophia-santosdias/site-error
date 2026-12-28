@@ -289,16 +289,21 @@ body::before {
 /* Telas estreitas: o conjunto todo fica no meio da tela, o nome quebra em duas linhas
    (Tresvario / tecaverso / dáriorandice) e a frase em curva ocupa uma coluna à esquerda. */
 @media (max-width: 860px) {
-  /* Mesma ideia do desktop: faixa de cima (cabeçalho) e faixa de baixo (vazia) iguais, pôsteres no meio. */
-  .hub { grid-template-rows: 1.5fr auto 1fr; row-gap: 8vw; align-content: stretch; padding: 36px 20px; }
+  /* Título e capas formam um bloco só, centralizado na tela (vertical e horizontal). O espaço extra embaixo (18vw)
+     compensa o respiro vazio em cima do título (padding de 18vw, onde ficam a quina e a linha), para o centro visual
+     do bloco (texto do título + capas) cair no meio da tela. */
+  .hub {
+    --cw: min(50vw, 215px);   /* largura de cada capa */
+    grid-template-rows: auto auto; row-gap: 8vw; align-content: center; padding: 36px 20px calc(36px + 18vw);
+  }
   .hub-head { height: auto; align-self: end; display: block; width: 100%; padding-bottom: 0; }
   /* Recuo igual dos dois lados (título centralizado); a curva fica na coluna da esquerda e no topo. */
-  .hub-titles { display: block; padding: 18vw 11vw 0; min-height: 62vw; }
+  .hub-titles { display: block; padding: 18vw 11vw 0; min-height: 62vw; transform: none; }
   /* A linha de cima vai até perto da borda direita (mesma margem da quina: só o respiro de 20px do .hub). A lateral desce só até um pouco
-     depois das capas: altura = bloco do título (62vw) + espaço (8vw) + capas (min(46vw,200px) * 4/3 + 30px) + folga (8vw). */
+     depois das capas: altura = bloco do título (62vw) + espaço (8vw) + capas (var(--cw) * 4/3 + 30px) + folga (8vw). */
   .hub-phrase {
     font-size: 4.6vw; left: 0; right: 0; top: -3vw;   /* quina e ponta da linha mais perto da borda da tela */
-    height: calc(3vw + 62vw + 8vw + min(46vw, 200px) * 4 / 3 + 30px + 8vw);
+    height: calc(3vw + 62vw + 8vw + var(--cw) * 4 / 3 + 30px + 8vw);
     grid-template-rows: auto 1fr;
     opacity: .55;   /* linhas e frases mais transparentes, só no celular (o título não entra) */
   }
@@ -317,10 +322,10 @@ body::before {
      A ordem inicial (z-index) é essa aqui; tocar numa capa traz ela pro topo (hub.js cuida disso). */
   .works {
     position: relative; display: block; width: 100%; max-width: 320px; margin: 0 auto;
-    height: calc(min(46vw, 200px) * 4 / 3 + 30px);
+    height: calc(var(--cw) * 4 / 3 + 30px);
   }
-  .work { --tilt-k: 0; position: absolute; top: 0; left: 50%; width: min(46vw, 200px); }
-  .work:nth-child(1) { transform: translateX(calc(-50% - 48px)) translateY(12px) rotate(-9deg); z-index: 1; }
+  .work { --tilt-k: 0; position: absolute; top: 0; left: 50%; width: var(--cw); }
+  .work:nth-child(1) { transform: translateX(calc(-50% - 62px)) translateY(12px) rotate(-9deg); z-index: 1; }
   .work:nth-child(2) { transform: translateX(-50%) rotate(4deg); z-index: 2; }
   .work:nth-child(3) { transform: translateX(calc(-50% + 54px)) translateY(4px) rotate(11deg); z-index: 3; }
   .work-soon { font-size: 1rem; }
