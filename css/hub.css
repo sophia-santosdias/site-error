@@ -107,7 +107,7 @@ body::before {
 /* Pôsteres (centro da tela). */
 .works {
   grid-row: 2; list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 28px calc(var(--pw) * .14); align-items: flex-start;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 28px calc(var(--pw) * .22); align-items: flex-start;
 }
 .work {
   --tilt: 0; --tilt-k: 1; --glow: rgba(255, 255, 255, .3);
@@ -270,7 +270,10 @@ body::before {
     grid-template-rows: auto 1fr;
   }
   .hp-v { height: auto; }
-  .hp-v::after { flex: 1; height: auto; }
+  .hp-v::after {
+    flex: 1; height: auto;
+    background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 20%, transparent 80%); /* só no computador */
+  }
 }
 
 /* Telas estreitas: o conjunto todo fica no meio da tela, o nome quebra em duas linhas
