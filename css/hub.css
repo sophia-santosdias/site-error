@@ -294,10 +294,21 @@ body::before {
   .hub-head { height: auto; align-self: end; display: block; width: 100%; padding-bottom: 0; }
   /* Recuo igual dos dois lados (título centralizado); a curva fica na coluna da esquerda e no topo. */
   .hub-titles { display: block; padding: 18vw 11vw 0; min-height: 62vw; }
-  .hub-phrase { font-size: 4.6vw; left: 3vw; right: 8vw; top: 0; }
+  /* As linhas vão até as bordas da tela, como no computador: a de cima termina à mesma distância da borda
+     que a quina tem da esquerda (3vw); a lateral desce e é cortada pela borda de baixo (.hub com overflow clip). */
+  .hub { overflow: hidden; overflow: clip; }
+  .hub-phrase { font-size: 4.6vw; left: 3vw; right: 3vw; top: 0; height: 200vh; grid-template-rows: auto 1fr; }
+  .hp-v { height: auto; }
+  .hp-v::after {
+    flex: 1; height: auto;
+    background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 12vh, transparent 75vh);
+  }
   .hub-title { font-size: 11.5vw; }
   .hub-head .hub-sub { margin: 2vw -6vw 0 7.1vw; font-size: 4.7vw; text-wrap: balance; }
-  .hp-h::before { width: calc(5.94em + 1px); }
+  /* As duas frases ficam à mesma distância da quina: 3.5em de traço + .6em de respiro = 4.1em,
+     e 3.6em de traço + .5em de respiro = 4.1em. */
+  .hp-h::before { width: calc(3.5em + 1px); }
+  .hp-v::before { height: 3.6em; }
   /* Capas empilhadas feito baralho: cada uma inclinada/deslocada pro lado, se sobrepondo.
      A ordem inicial (z-index) é essa aqui; tocar numa capa traz ela pro topo (hub.js cuida disso). */
   .works {
