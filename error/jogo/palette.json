@@ -20,6 +20,8 @@
     "O": { "hex": "#c26a31", "nome": "telha" },
     "R": { "hex": "#8e3b27", "nome": "tijolo" },
     "r": { "hex": "#c9473a", "nome": "vermelho" },
+    "I": { "hex": "#e8872f", "nome": "cabelo luz" },
+    "E": { "hex": "#5c1f14", "nome": "contorno vinho (cabelo e rosto)" },
     "H": { "hex": "#c8531d", "nome": "cabelo" },
     "h": { "hex": "#8a3416", "nome": "cabelo sombra" },
     "P": { "hex": "#e9b995", "nome": "pele" },

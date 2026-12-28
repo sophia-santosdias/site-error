@@ -1,7 +1,7 @@
 // Monta o jogo dentro de uma página do site: cria os canvases, liga a entrada e roda o laço.
 // O site chama abrir(elemento) ao entrar em #/jogo e fechar() ao sair.
 
-import { criarMundo, atualizar } from './mundo.js';
+import { criarMundo, atualizar, T } from './mundo.js';
 import { FASES } from './fases.js';
 import { carregarAssets } from './assets.js';
 import { criarEntrada } from './input.js';
@@ -56,7 +56,8 @@ export function abrir(container) {
     // embaixo), e o toque vale na tela toda
     let toque = window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
     let larg = LARG;
-    const entrada = criarEntrada(cvJogo, wrap, () => regioesDeToque(larg, { toque, tutorial: !!mundo.fase.tutorial }), () => {
+    let alt = ALT;
+    const entrada = criarEntrada(cvJogo, wrap, () => regioesDeToque(larg, alt, { toque, tutorial: !!mundo.fase.tutorial }), () => {
       toque = true;
     });
     const desenho = criarDesenho(A, gJogo);
@@ -65,8 +66,8 @@ export function abrir(container) {
     wrap.replaceChildren(cvJogo, ajuda);
 
     // escala sempre inteira, contada em pixels do aparelho (não do CSS): cada pixel do jogo vira
-    // um quadrado de N x N pixels reais. No celular (página fixa, tela cheia) o jogo ganha
-    // largura extra pra preencher a tela toda, em vez de sobrar faixa preta nas laterais.
+    // um quadrado de N x N pixels reais. Escolhida a escala, a tela do jogo ganha a largura e a
+    // altura que sobrarem, pra preencher o espaço disponível sem faixa preta.
     function redimensionar() {
       const dpr = window.devicePixelRatio || 1;
       const fixa = getComputedStyle(wrap.closest('#view') || document.body).position === 'fixed';
@@ -75,14 +76,18 @@ export function abrir(container) {
       const dispL = (fixa ? window.innerWidth : wrap.clientWidth) * dpr;
       const dispA = (fixa ? window.innerHeight : window.innerHeight - topo - (ajuda.hidden ? 0 : 56) - 8) * dpr;
       const s = Math.max(1, Math.floor(Math.min(dispL / LARG, dispA / ALT)));
-      larg = fixa ? Math.max(LARG, Math.min(480, Math.floor(dispL / s))) : LARG;
-      if (cvJogo.width !== larg) {
+      const novaLarg = Math.max(LARG, Math.min(1000, Math.floor(dispL / s)));
+      const novaAlt = Math.max(ALT, Math.min(11 * T + 2 * T, Math.floor(dispA / s)));
+      if (cvJogo.width !== novaLarg || cvJogo.height !== novaAlt) {
+        larg = novaLarg;
+        alt = novaAlt;
         cvJogo.width = larg; // mudar o tamanho limpa o canvas e zera a opção de suavização
+        cvJogo.height = alt;
         gJogo.imageSmoothingEnabled = false;
-        desenho.definirLargura(larg);
+        desenho.definirTamanho(larg, alt);
       }
       cvJogo.style.width = (larg * s) / dpr + 'px';
-      cvJogo.style.height = (ALT * s) / dpr + 'px';
+      cvJogo.style.height = (alt * s) / dpr + 'px';
     }
     redimensionar();
     window.addEventListener('resize', redimensionar);
@@ -110,7 +115,7 @@ export function abrir(container) {
     function alvoCamera() {
       const j = mundo.jogador;
       const alvo = j.x + j.w / 2 - larg / 2;
-      return Math.max(0, Math.min(mundo.cols * 16 - larg, alvo));
+      return Math.max(0, Math.min(mundo.cols * T - larg, alvo));
     }
     cam = alvoCamera();
 

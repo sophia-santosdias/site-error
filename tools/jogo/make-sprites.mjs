@@ -8,7 +8,7 @@
 //      node tools/jogo/make-sprites.mjs --so-validar    (só confere os desenhos)
 
 import { deflateSync } from 'node:zlib';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -94,25 +94,60 @@ export async function carregarTodos() {
   );
   const todos = {};
   const arquivos = {};
+  const finais = new Set(); // sprites já desenhados no tamanho final (não passam pela ampliação 2x)
   for (const g of grupos) {
+    for (const n of g.finais || []) finais.add(n);
     for (const [nome, linhas] of Object.entries(g.sprites)) {
       if (todos[nome]) throw new Error(`nome de sprite repetido: ${nome}`);
       todos[nome] = linhas;
     }
     Object.assign(arquivos, g.arquivos || {});
   }
-  return { todos, arquivos };
+  return { todos, arquivos, finais };
+}
+
+// ---- ampliação ----
+// O jogo roda com blocos de 32 px (o dobro do desenho-base de 16 px). Cada desenho vira PNG
+// ampliado 2x por EPX ("Scale2x"): cada pixel vira 4, e os cantos de diagonais são alisados
+// copiando a cor de um vizinho. Nunca inventa cor nova (a paleta continua a mesma) e não
+// faz mistura de cores. Quando um sprite for redesenhado à mão já no tamanho final, é só
+// trocar o PNG em error/jogo/sprites/.
+export const ESCALA = 2;
+export function ampliar2x(rgba, w, h) {
+  const px = (x, y) => {
+    x = Math.min(w - 1, Math.max(0, x));
+    y = Math.min(h - 1, Math.max(0, y));
+    return rgba.readUInt32BE((y * w + x) * 4);
+  };
+  const out = Buffer.alloc(w * 2 * h * 2 * 4);
+  const poe = (x, y, v) => out.writeUInt32BE(v, (y * w * 2 + x) * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const P = px(x, y), A = px(x, y - 1), B = px(x + 1, y), C = px(x - 1, y), D = px(x, y + 1);
+      let p1 = P, p2 = P, p3 = P, p4 = P;
+      if (C === A && C !== D && A !== B) p1 = A;
+      if (A === B && A !== C && B !== D) p2 = B;
+      if (D === C && D !== B && C !== A) p3 = C;
+      if (B === D && B !== A && D !== C) p4 = D;
+      poe(x * 2, y * 2, p1);
+      poe(x * 2 + 1, y * 2, p2);
+      poe(x * 2, y * 2 + 1, p3);
+      poe(x * 2 + 1, y * 2 + 1, p4);
+    }
+  }
+  return out;
 }
 
 // só roda como script (não quando outro arquivo importa as funções acima)
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const { todos, arquivos } = await carregarTodos();
+  const { todos, arquivos, finais } = await carregarTodos();
   const soValidar = process.argv.includes('--so-validar');
   const saida = join(pastaJogo, 'sprites');
   if (!soValidar) mkdirSync(saida, { recursive: true });
 
   let falhas = 0;
   let gravados = 0;
+  const feitosAMao = [];
   for (const [nome, linhas] of Object.entries(todos)) {
     const r = rasterizar(nome, linhas);
     if (r.erros.length) {
@@ -121,12 +156,28 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       continue;
     }
     if (!soValidar) {
-      writeFileSync(join(saida, `${nome}.png`), codificarPng(r.largura, r.altura, r.rgba));
+      // um PNG desenhado à mão em error/jogo/sprites-a-mao/ (mesmo nome) vale mais que o gerado
+      const aMao = join(pastaJogo, 'sprites-a-mao', `${nome}.png`);
+      if (existsSync(aMao)) {
+        copyFileSync(aMao, join(saida, `${nome}.png`));
+        feitosAMao.push(nome);
+      } else {
+        writeFileSync(join(saida, `${nome}.png`), finais.has(nome) ? codificarPng(r.largura, r.altura, r.rgba) : codificarPng(r.largura * ESCALA, r.altura * ESCALA, ampliar2x(r.rgba, r.largura, r.altura)));
+      }
       gravados++;
     }
   }
   if (!soValidar) {
-    for (const [nome, texto] of Object.entries(arquivos)) writeFileSync(join(saida, nome), texto);
+    for (const [nome, texto] of Object.entries(arquivos)) {
+      let conteudo = texto;
+      if (nome === 'fonte.json') {
+        // a fonte também é ampliada: tamanhos em pixels do jogo passam a valer ESCALA vezes
+        const f = JSON.parse(texto);
+        for (const k of ['largura', 'altura', 'linhaDeBase']) f[k] *= ESCALA;
+        conteudo = JSON.stringify(f, null, 2) + '\n';
+      }
+      writeFileSync(join(saida, nome), conteudo);
+    }
     writeFileSync(join(saida, 'manifest.json'), JSON.stringify(Object.keys(todos), null, 2) + '\n');
   }
   if (falhas) {
@@ -134,4 +185,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exit(1);
   }
   console.log(soValidar ? `ok: ${Object.keys(todos).length} desenhos válidos` : `ok: ${gravados} PNGs em error/jogo/sprites/`);
+  if (feitosAMao.length) console.log(`  desenhados à mão (de sprites-a-mao/): ${feitosAMao.join(', ')}`);
 }

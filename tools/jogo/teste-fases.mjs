@@ -5,6 +5,7 @@ import { criarMundo, atualizar, T } from '../../error/jogo/mundo.js';
 import { tutorial } from '../../error/jogo/tutorial.js';
 import { fase2 } from '../../error/jogo/fase2.js';
 
+const K = T / 16; // os números em pixels abaixo foram escritos para T = 16
 let falhas = 0;
 const confere = (ok, msg) => {
   console.log(`${ok ? 'ok  ' : 'FALHOU'}  ${msg}`);
@@ -43,7 +44,7 @@ const sobeEm = (m, alturaPe, max = 200) =>
   const [c1, c2] = m.caixas;
   confere(!!j(m), 'tutorial: a personagem existe');
   // vai até a água e pula
-  direita(m, 12 * T + 4);
+  direita(m, 12 * T + 4 * K);
   confere(!m.morreu && j(m).x > 12 * T, 'tutorial: pula a primeira água');
   // empurra a caixa 1 até o muro (coluna 22)
   ate(m, () => c1.x >= 21 * T - 0.5, () => ent({ dir: true }), 900);
@@ -55,17 +56,17 @@ const sobeEm = (m, alturaPe, max = 200) =>
   atualizar(m, ent({ pegarApertou: true }));
   confere(j(m).carregando === c2, 'tutorial: pega a caixa 2');
   // pula a água com a caixa
-  ate(m, () => j(m).x > 29 * T + 6 && j(m).noChao, (mm) => {
+  ate(m, () => j(m).x > 29 * T + 6 * K && j(m).noChao, (mm) => {
     const p = j(mm);
-    const quer = p.noChao && p.x + p.w >= 28 * T - 4;
+    const quer = p.noChao && p.x + p.w >= 28 * T - 4 * K;
     return ent({ dir: true, pular: true, pularApertou: quer });
   }, 400);
   confere(!m.morreu && j(m).carregando === c2, `tutorial: pula a água carregando a caixa (x=${j(m).x.toFixed(0)})`);
   // solta no pé do muro (coluna 33) e sobe
-  ate(m, () => j(m).x + j(m).w >= 33 * T - 17, () => ent({ dir: true }), 200);
+  ate(m, () => j(m).x + j(m).w >= 33 * T - 17 * K, () => ent({ dir: true }), 200);
   atualizar(m, ent({ pegarApertou: true }));
   confere(!j(m).carregando, 'tutorial: solta a caixa perto do muro');
-  ate(m, () => c2.x + 16 >= 33 * T - 0.5 && c2.vy === 0, () => ent({ dir: true }), 200);
+  ate(m, () => c2.x + T >= 33 * T - 0.5 && c2.vy === 0, () => ent({ dir: true }), 200);
   sobeEm(m, c2.y);
   confere(sobeEm(m, 6 * T), 'tutorial: sobe no segundo muro');
   // botão, porta e saída
@@ -95,9 +96,9 @@ const sobeEm = (m, alturaPe, max = 200) =>
     return ent({ dir: true, pular: true, pularApertou: p.noChao && p.x + p.w >= 11 * T - 4 });
   }, 400);
   confere(!m.morreu && j(m).carregando === c1 && j(m).x > 13 * T, `fase 2: atravessa a água com a caixa (x=${j(m).x.toFixed(0)})`);
-  ate(m, () => j(m).x + j(m).w >= 18 * T - 17, () => ent({ dir: true }), 200);
+  ate(m, () => j(m).x + j(m).w >= 18 * T - 17 * K, () => ent({ dir: true }), 200);
   atualizar(m, ent({ pegarApertou: true }));
-  ate(m, () => c1.x + 16 >= 18 * T - 0.5 && c1.vy === 0, () => ent({ dir: true }), 200);
+  ate(m, () => c1.x + T >= 18 * T - 0.5 && c1.vy === 0, () => ent({ dir: true }), 200);
   sobeEm(m, c1.y);
   confere(sobeEm(m, 6 * T), 'fase 2: sobe no primeiro muro');
   // desce, vai até a caixa 2 e empurra até o pilar

@@ -87,10 +87,10 @@ function arcosDaLapa() {
     for (let y = base - alt; y < base; y++) {
       const sobe = y - (base - alt);
       const corte = sobe === 0 ? 4 : sobe === 1 ? 2 : sobe === 2 ? 1 : 0;
-      for (let x = col + corte; x < col + larg - corte; x++) pinta(x, y, 'D');
+      for (let x = col + corte; x < col + larg - corte; x++) pinta(x, y, '.'); // vazado: aparece o céu e o mar atrás
     }
-    // sombra de lado
-    for (let y = base - alt + 3; y < base; y++) pinta(col, y, 'K');
+    // borda de lado (pedra média, dá volume ao arco)
+    for (let y = base - alt + 3; y < base; y++) pinta(col, y, 'M');
   };
   arcosBaixo.forEach(([c, l, a]) => arco(c, l, a, H));
   arcosCima.forEach(([c, l, a]) => arco(c, l, a, 18));
@@ -98,6 +98,45 @@ function arcosDaLapa() {
   [[12, 6], [30, 9], [49, 7], [71, 13], [93, 5], [108, 12], [126, 8], [38, 31], [78, 36], [101, 29], [19, 38]].forEach(([x, y]) => {
     pinta(x, y, 'L');
     pinta(x + 1, y, 'M');
+  });
+  return g.map((l) => l.join(''));
+}
+
+// ---- Casario da Lapa (136 x 44): sobrados vistos de longe, pelos arcos ----
+// Calmo de propósito: paredes lisas e janelas discretas, sem morro nem mato por trás
+// (pelos arcos de cima aparece o céu e só o telhado das casas mais altas).
+function casarioDaLapa() {
+  const W = 136;
+  const H = 44;
+  const g = Array.from({ length: H }, () => new Array(W).fill('.'));
+  const pinta = (x, y, ch) => {
+    if (x >= 0 && x < W && y >= 0 && y < H) g[y][x] = ch;
+  };
+  // [largura, andares, cor da parede]: casas coladas, de alturas diferentes
+  const casas = [
+    [10, 2, 'Y'], [9, 4, 's'], [11, 2, 'v'], [10, 3, 'N'], [9, 2, 'Y'], [11, 4, 'v'],
+    [10, 2, 's'], [9, 3, 'Y'], [11, 2, 'N'], [10, 4, 's'], [9, 2, 'v'], [11, 3, 'Y'], [10, 2, 'N'],
+  ];
+  let x0 = 0;
+  casas.forEach(([w, andares, parede]) => {
+    const alturaParede = andares * 9;
+    const topo = H - alturaParede;
+    // telhado: 3 degraus de telha e a beirada mais escura
+    for (let k = 0; k < 3; k++) for (let x = x0 + k; x < x0 + w - 1 - k; x++) pinta(x, topo - 3 + k, 'O');
+    for (let x = x0; x < x0 + w - 1; x++) pinta(x, topo, 'R');
+    // parede lisa
+    for (let y = topo + 1; y < H; y++) for (let x = x0; x < x0 + w - 1; x++) pinta(x, y, parede);
+    // divisa com a casa do lado: um traço de pedra clara
+    for (let y = topo + 1; y < H; y++) pinta(x0 + w - 2, y, 'M');
+    // janelas: 2 colunas por casa, um retângulo de pedra média por andar (a de baixo é porta)
+    for (let a = 0; a < andares; a++) {
+      const y = topo + 2 + a * 9;
+      for (const jx of [x0 + 2, x0 + w - 5]) {
+        const alta = a === andares - 1 ? 3 : 5; // térreo: porta baixa
+        for (let yy = y; yy < y + alta; yy++) for (let xx = jx; xx < jx + 2; xx++) pinta(xx, yy, 'V');
+      }
+    }
+    x0 += w - 1;
   });
   return g.map((l) => l.join(''));
 }
@@ -185,6 +224,7 @@ const nuvemB = quadro(26, [
 
 export const sprites = {
   fundo_pao_acucar: quadro(96, paoLinhas),
+  fundo_casario_lapa: casarioDaLapa(),
   fundo_arcos_lapa: arcosDaLapa(),
   fundo_palmeira_a: palmeiraA(),
   fundo_palmeira_b: palmeiraB(),

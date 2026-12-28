@@ -4,18 +4,21 @@
 // Unidades: pixels do jogo (320 x 180) e "ticks" de 1/60 s.
 // Movimento em passos de no máximo 1 px por vez, então nada atravessa parede.
 
-export const T = 16; // tamanho do tile
+export const T = 32; // tamanho do tile, em pixels do jogo
+// Tudo que está em pixels abaixo foi calibrado com T = 16 e é multiplicado por E, então
+// mudar T muda o tamanho do jogo sem mudar como ele se comporta (as fases são em blocos).
+const E = T / 16;
 
-const GRAVIDADE = 0.25;
-const QUEDA_MAX = 4.5;
-const VEL = 1.2;
-const VEL_EMPURRANDO = 0.7;
-const PULO = -4.25; // altura do pulo inteiro: ~36 px (vence 2 tiles, não vence 3)
+const GRAVIDADE = 0.25 * E;
+const QUEDA_MAX = 4.5 * E;
+const VEL = 1.2 * E;
+const VEL_EMPURRANDO = 0.7 * E;
+const PULO = -4.25 * E; // altura do pulo inteiro: ~2,2 blocos (vence 2 blocos, não vence 3)
 const TOLERANCIA_BORDA = 5; // ticks em que ainda dá pra pular depois de sair do chão
 const BUFFER_PULO = 6; // ticks em que o pulo "espera" o pé tocar o chão
 
-const J_LARG = 10;
-const J_ALT = 22;
+const J_LARG = 10 * E;
+const J_ALT = 26 * E; // 52 px: a personagem desenhada à mão tem 28x52 (ampliação 2x do desenho 14x26)
 
 // ---------- criação ----------
 export function criarMundo(fase) {
@@ -146,7 +149,7 @@ function atualizarCaixas(m) {
     if (!andarAte(b.vy, (p) => moverCaixaY(m, b, p))) b.vy = 0;
   }
   // caixa que cai na água afunda
-  m.caixas = m.caixas.filter((b) => b.carregada || !tocaAgua(m, { x: b.x + 4, y: b.y + 4, w: b.w - 8, h: b.h - 8 }));
+  m.caixas = m.caixas.filter((b) => b.carregada || !tocaAgua(m, { x: b.x + 4 * E, y: b.y + 4 * E, w: b.w - 8 * E, h: b.h - 8 * E }));
 }
 
 // ---------- personagem ----------
@@ -230,9 +233,9 @@ function caixaPegavel(m) {
   const pePosicao = j.y + j.h;
   return m.caixas.find((b) => {
     if (b.carregada) return false;
-    if (Math.abs(b.y + b.h - pePosicao) > 3) return false;
+    if (Math.abs(b.y + b.h - pePosicao) > 3 * E) return false;
     const folga = j.dir > 0 ? b.x - (j.x + j.w) : j.x - (b.x + b.w);
-    return folga >= -1 && folga <= 3;
+    return folga >= -1 * E && folga <= 3 * E;
   });
 }
 
@@ -280,7 +283,7 @@ export function botaoPressionado(m) {
   for (let r = 0; r < m.rows; r++) {
     for (let c = 0; c < m.cols; c++) {
       if (m.grade[r][c] !== 'u') continue;
-      const placa = { x: c * T, y: r * T + 12, w: T, h: 4 };
+      const placa = { x: c * T, y: r * T + 12 * E, w: T, h: 4 * E };
       if (rets.some((ret) => cruzam(ret, placa))) return true;
       if (m.caixas.some((b) => !b.carregada && cruzam(b, placa))) return true;
     }
@@ -346,6 +349,6 @@ export function atualizar(m, entrada) {
 
   if (!m.portaAberta && botaoPressionado(m)) m.portaAberta = true;
 
-  if (tocaAgua(m, { x: j.x, y: j.y, w: j.w, h: j.h }) || j.y > m.rows * T + 32) m.morreu = true;
+  if (tocaAgua(m, { x: j.x, y: j.y, w: j.w, h: j.h }) || j.y > m.rows * T + 32 * E) m.morreu = true;
   else if (naSaida(m)) m.venceu = true;
 }

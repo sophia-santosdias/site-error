@@ -64,5 +64,5 @@ export async function carregarAssets() {
     }
   }
 
-  return { imgs, cores, texto, largura };
+  return { imgs, cores, texto, largura, altura: fonteInfo.altura };
 }
