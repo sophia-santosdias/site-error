@@ -70,30 +70,32 @@ body::before {
    Medidas da quina: coluna vertical com 1.2em (centro em .6em); a linha de cima começa nesse centro. */
 .hub-phrase {
   --rule: rgb(255, 255, 255);
-  /* Textura de giz de cera: máscara de ruído com grão em estrias (horizontal para linhas deitadas, vertical para as de pé). */
-  --giz-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.28 1.1' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 9 0 0 0 -3.1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
-  --giz-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1 .28' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 9 0 0 0 -3.1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Textura de giz de cera: cada traço é a interseção de duas máscaras: o grão (ruído) e 4 riscos ondulados, de espessuras e alturas
+     diferentes, como se a mesma linha tivesse sido riscada várias vezes. A caixa do traço tem 12px de espessura para caber os riscos. */
+  --giz-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.28 1.1' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 9 0 0 0 -2.8'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12' viewBox='0 0 240 12'%3E%3Cpath d='M-10 2.8 Q 50 0.3 120 3.6 T 250 2.8' fill='none' stroke='white' stroke-width='2.0' stroke-opacity='1' stroke-linecap='round'/%3E%3Cpath d='M-10 6.2 Q 70 8.8 130 5.2 T 250 6.2' fill='none' stroke='white' stroke-width='2.4' stroke-opacity='0.85' stroke-linecap='round'/%3E%3Cpath d='M-10 9.2 Q 40 6.6 110 10.2 T 250 9.2' fill='none' stroke='white' stroke-width='1.8' stroke-opacity='0.7' stroke-linecap='round'/%3E%3Cpath d='M-10 5.0 Q 90 2.2 170 7.0 T 250 5.0' fill='none' stroke='white' stroke-width='1.2' stroke-opacity='0.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  --giz-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1 .28' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 9 0 0 0 -2.8'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='240' viewBox='0 0 12 240'%3E%3Cpath d='M2.8 -10 Q 0.3 50 3.6 120 T 2.8 250' fill='none' stroke='white' stroke-width='2.0' stroke-opacity='1' stroke-linecap='round'/%3E%3Cpath d='M6.2 -10 Q 8.8 70 5.2 130 T 6.2 250' fill='none' stroke='white' stroke-width='2.4' stroke-opacity='0.85' stroke-linecap='round'/%3E%3Cpath d='M9.2 -10 Q 6.6 40 10.2 110 T 9.2 250' fill='none' stroke='white' stroke-width='1.8' stroke-opacity='0.7' stroke-linecap='round'/%3E%3Cpath d='M5.0 -10 Q 2.2 90 7.0 170 T 5.0 250' fill='none' stroke='white' stroke-width='1.2' stroke-opacity='0.9' stroke-linecap='round'/%3E%3C/svg%3E");
   position: absolute; left: -3em; right: 0; top: -2.6em;
   font-size: calc(var(--u) * 2.7); font-weight: 300; line-height: 1.2; letter-spacing: .01em;
   display: grid; grid-template-columns: 1.2em 1fr; pointer-events: none;
 }
+.hp-h::before, .hp-h::after, .hp-v::before, .hp-v::after { mask-composite: intersect; -webkit-mask-composite: source-in; }
 .hp-h { grid-column: 1 / -1; display: flex; align-items: center; gap: .6em; white-space: nowrap; }
 /* Largura do traço antes de "as mesmas duas.": faz o texto começar alinhado com o "e" de "Tresvario…"
    (o "e" fica a ~1.55 do tamanho do título à direita do T). */
-.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 4px; margin-left: calc(.6em - 1px); background: var(--rule); mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h); }
+.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 12px; margin-left: calc(.6em - 1px); background: var(--rule); mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h); }
 /* Pontas das linhas: somem aos poucos (degradê). */
 .hp-h::after {
-  content: ""; flex: 1; height: 8px;
-  background-repeat: no-repeat; background-size: 100% 4px; background-position: 0 2px;
+  content: ""; flex: 1; height: 12px;
+  background-repeat: no-repeat; background-size: 100% 100%; background-position: 0 0;
   background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
   mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
 }
 .hp-v { grid-column: 1; margin-top: calc(-.6em - 1px); display: flex; flex-direction: column; align-items: center; gap: .5em; }
-.hp-v::before { content: ""; width: 4px; height: 3.2em; background: var(--rule); mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v); }
+.hp-v::before { content: ""; width: 12px; height: 3.2em; background: var(--rule); mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v); }
 .hp-v span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .hp-v::after {
-  content: ""; width: 8px; height: 6.4em;
-  background-repeat: no-repeat; background-size: 4px 100%; background-position: 2px 0;
+  content: ""; width: 12px; height: 6.4em;
+  background-repeat: no-repeat; background-size: 100% 100%; background-position: 0 0;
   background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 45%, transparent 100%);
   mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v);
 }
@@ -316,7 +318,7 @@ body::before {
   .hp-v { order: -1; margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
   .hp-v span { writing-mode: horizontal-tb; transform: none; }
   .hp-v::before, .hp-h::before {
-    flex: 0 0 auto; height: 4px; margin-left: 0;
+    flex: 0 0 auto; height: 12px; margin-left: 0;
     width: calc((100% - 11.45em) / 2 - .6em);
     background: linear-gradient(to right, transparent 0, var(--rule) 100%);
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
@@ -329,8 +331,8 @@ body::before {
   .hp-as { transform: translateY(-.3em); }   /* cada "as" anda .3em para o meio: a mesma distância da sua frase */
   .hp-v .hp-eco { opacity: .4; transform: translate(-.1em, .3em); }   /* ".hp-v span" (mais acima) zera o transform: por isso o seletor mais específico */
   .hp-v::after {
-    flex: 1; width: auto; height: 8px;
-    background-size: 100% 4px; background-position: 0 2px;
+    flex: 1; width: auto; height: 12px;
+    background-size: 100% 100%; background-position: 0 0;
     background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
   }
