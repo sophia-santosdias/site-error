@@ -72,35 +72,39 @@ body::before {
   --rule: rgb(255, 255, 255);
   /* Textura de giz de cera: cada traço é a interseção de duas máscaras: o grão do papel (pontilhado fino, com pressão que varia e falhas maiores) e uma faixa
      reta feita de 3 riscos no mesmo lugar (a linha passada mais de uma vez), de borda áspera. A caixa do traço tem 12px de espessura. */
-  --giz-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' result='f'/%3E%3CfeColorMatrix in='f' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='fg'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='11' result='c'/%3E%3CfeColorMatrix in='c' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='cg'/%3E%3CfeComposite in='fg' in2='cg' operator='arithmetic' k1='0' k2='.75' k3='.55' k4='0'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 11 0 0 0 -5.95'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='16' viewBox='0 0 240 16'%3E%3Cfilter id='r' filterUnits='userSpaceOnUse' x='0' y='0' width='240' height='16'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='5' stitchTiles='stitch' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23r)'%3E%3Cpath d='M-10 8.0 L 250 8.0' fill='none' stroke='white' stroke-width='9.0' stroke-opacity='0.35'/%3E%3Cpath d='M-10 8.4 L 250 8.4' fill='none' stroke='white' stroke-width='7.2' stroke-opacity='0.7'/%3E%3Cpath d='M-10 7.7 L 250 7.7' fill='none' stroke='white' stroke-width='5.0' stroke-opacity='1'/%3E%3C/g%3E%3C/svg%3E");
-  --giz-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='9' result='f'/%3E%3CfeColorMatrix in='f' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='fg'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='16' result='c'/%3E%3CfeColorMatrix in='c' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='cg'/%3E%3CfeComposite in='fg' in2='cg' operator='arithmetic' k1='0' k2='.75' k3='.55' k4='0'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 11 0 0 0 -5.95'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='240' viewBox='0 0 16 240'%3E%3Cfilter id='r' filterUnits='userSpaceOnUse' x='0' y='0' width='16' height='240'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='5' stitchTiles='stitch' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23r)'%3E%3Cpath d='M8.0 -10 L 8.0 250' fill='none' stroke='white' stroke-width='9.0' stroke-opacity='0.35'/%3E%3Cpath d='M8.4 -10 L 8.4 250' fill='none' stroke='white' stroke-width='7.2' stroke-opacity='0.7'/%3E%3Cpath d='M7.7 -10 L 7.7 250' fill='none' stroke='white' stroke-width='5.0' stroke-opacity='1'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='16' viewBox='0 0 240 16'%3E%3Cfilter id='r' filterUnits='userSpaceOnUse' x='0' y='0' width='240' height='16'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='5' stitchTiles='stitch' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23r)'%3E%3Cpath d='M-10 8.0 L 250 8.0' fill='none' stroke='white' stroke-width='9.0' stroke-opacity='0.35'/%3E%3Cpath d='M-10 8.4 L 250 8.4' fill='none' stroke='white' stroke-width='7.2' stroke-opacity='0.7'/%3E%3Cpath d='M-10 7.7 L 250 7.7' fill='none' stroke='white' stroke-width='5.0' stroke-opacity='1'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' result='f'/%3E%3CfeColorMatrix in='f' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='fg'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='11' result='c'/%3E%3CfeColorMatrix in='c' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='cg'/%3E%3CfeComposite in='fg' in2='cg' operator='arithmetic' k1='0' k2='.75' k3='.55' k4='0'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 11 0 0 0 -5.95'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  --giz-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='240' viewBox='0 0 16 240'%3E%3Cfilter id='r' filterUnits='userSpaceOnUse' x='0' y='0' width='16' height='240'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='5' stitchTiles='stitch' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23r)'%3E%3Cpath d='M8.0 -10 L 8.0 250' fill='none' stroke='white' stroke-width='9.0' stroke-opacity='0.35'/%3E%3Cpath d='M8.4 -10 L 8.4 250' fill='none' stroke='white' stroke-width='7.2' stroke-opacity='0.7'/%3E%3Cpath d='M7.7 -10 L 7.7 250' fill='none' stroke='white' stroke-width='5.0' stroke-opacity='1'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='9' result='f'/%3E%3CfeColorMatrix in='f' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='fg'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='16' result='c'/%3E%3CfeColorMatrix in='c' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='cg'/%3E%3CfeComposite in='fg' in2='cg' operator='arithmetic' k1='0' k2='.75' k3='.55' k4='0'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 11 0 0 0 -5.95'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
   position: absolute; left: -3em; right: 0; top: -2.6em;
   font-size: calc(var(--u) * 2.7); font-weight: 300; line-height: 1.2; letter-spacing: .01em;
   display: grid; grid-template-columns: 1.2em 1fr; pointer-events: none;
 }
-.hp-h::before, .hp-h::after, .hp-v::before, .hp-v::after { mask-composite: intersect; -webkit-mask-composite: source-in; }
+.hp-h::before, .hp-h::after, .hp-v::before, .hp-v::after { mask-composite: intersect, add; -webkit-mask-composite: source-in, source-over; }
+/* Máscara = riscos ∩ (grão ∪ ponta): a "ponta" é um trecho cheio (sem falhas) junto da frase, onde o giz pega mais forte. */
 /* Pontas arredondadas (a ponta do giz é redonda): raio comprido no sentido da linha, curto na espessura. */
-.hp-h::before, .hp-h::after { border-radius: 40px / 8px; }
-.hp-v::before, .hp-v::after { border-radius: 8px / 40px; }
+/* Desktop: a ponta junto da frase (e a da quina) é quadrada; só a ponta que some na borda é redonda. */
+.hp-h::before { --ponta: linear-gradient(to left, #000 0, #000 1.8em, transparent 3.4em); border-radius: 0; }
+.hp-h::after { --ponta: linear-gradient(to right, #000 0, #000 1.8em, transparent 3.4em); border-radius: 0 40px 40px 0 / 0 8px 8px 0; }
+.hp-v::before { --ponta: linear-gradient(to top, #000 0, #000 1.8em, transparent 3.4em); border-radius: 0; }
+.hp-v::after { --ponta: linear-gradient(to bottom, #000 0, #000 1.8em, transparent 3.4em); border-radius: 0 0 8px 8px / 0 0 40px 40px; }
 .hp-h { grid-column: 1 / -1; display: flex; align-items: center; gap: .6em; white-space: nowrap; }
 /* Largura do traço antes de "as mesmas duas.": faz o texto começar alinhado com o "e" de "Tresvario…"
    (o "e" fica a ~1.55 do tamanho do título à direita do T). */
-.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 16px; margin-left: calc(.6em - 1px); background: var(--rule); mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h); }
+.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 16px; margin-left: calc(.6em - 1px); background: var(--rule); mask-image: var(--giz-h), var(--ponta); -webkit-mask-image: var(--giz-h), var(--ponta); }
 /* Pontas das linhas: somem aos poucos (degradê). */
 .hp-h::after {
   content: ""; flex: 1; height: 16px;
   background-repeat: no-repeat; background-size: 100% 100%; background-position: 0 0;
   background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
-  mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
+  mask-image: var(--giz-h), var(--ponta); -webkit-mask-image: var(--giz-h), var(--ponta);
 }
 .hp-v { grid-column: 1; margin-top: calc(-.6em - 1px); display: flex; flex-direction: column; align-items: center; gap: .5em; }
-.hp-v::before { content: ""; width: 16px; height: 3.2em; background: var(--rule); mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v); }
+.hp-v::before { content: ""; width: 16px; height: 3.2em; background: var(--rule); mask-image: var(--giz-v), var(--ponta); -webkit-mask-image: var(--giz-v), var(--ponta); }
 .hp-v span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .hp-v::after {
   content: ""; width: 16px; height: 6.4em;
   background-repeat: no-repeat; background-size: 100% 100%; background-position: 0 0;
   background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 45%, transparent 100%);
-  mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v);
+  mask-image: var(--giz-v), var(--ponta); -webkit-mask-image: var(--giz-v), var(--ponta);
 }
 
 /* A frase em texto normal fica só para leitores de tela (a de cima é decorativa). */
@@ -320,12 +324,14 @@ body::before {
      a da esquerda nasce da borda (esmaece), a da direita some até a borda. Os dois "as" (o final de vidas e o início de as mesmas) ficam um sobre o outro (5.3em à frente). */
   .hp-v { order: -1; margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
   .hp-v span { writing-mode: horizontal-tb; transform: none; }
-  .hp-v::before, .hp-v::after { border-radius: 40px / 8px; }   /* no celular a frase "Algumas vidas" também fica deitada */
+  /* Celular: as duas frases são deitadas; a linha da esquerda nasce da borda (ponta redonda) e termina quadrada, cheia, junto da frase. */
+  .hp-v::before, .hp-h::before { --ponta: linear-gradient(to left, #000 0, #000 1.8em, transparent 3.4em); border-radius: 40px 0 0 40px / 8px 0 0 8px; }
+  .hp-v::after { --ponta: linear-gradient(to right, #000 0, #000 1.8em, transparent 3.4em); border-radius: 0 40px 40px 0 / 0 8px 8px 0; }
   .hp-v::before, .hp-h::before {
     flex: 0 0 auto; height: 16px; margin-left: 0;
     width: calc((100% - 11.45em) / 2 - .6em);
-    background: linear-gradient(to right, transparent 0, var(--rule) 100%);
-    mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
+    background: linear-gradient(to right, transparent 0, var(--rule) 70%);
+    mask-image: var(--giz-h), var(--ponta); -webkit-mask-image: var(--giz-h), var(--ponta);
   }
   .hp-h::before { width: calc((100% - 11.45em) / 2 - .6em + 5.05em); }
   .hp-h { margin-top: -.3em; }   /* 2ª frase sobe um pouco: segue em outra linha */
@@ -338,7 +344,7 @@ body::before {
     flex: 1; width: auto; height: 16px;
     background-size: 100% 100%; background-position: 0 0;
     background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
-    mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
+    mask-image: var(--giz-h), var(--ponta); -webkit-mask-image: var(--giz-h), var(--ponta);
   }
   .hub-title { font-size: 11.5vw; }
   .hub-head .hub-sub { margin: 2vw -6vw 0 7.1vw; font-size: 4.7vw; text-wrap: balance; }
