@@ -70,6 +70,9 @@ body::before {
    Medidas da quina: coluna vertical com 1.2em (centro em .6em); a linha de cima começa nesse centro. */
 .hub-phrase {
   --rule: rgb(255, 255, 255);
+  /* Textura de giz de cera: máscara de ruído com grão em estrias (horizontal para linhas deitadas, vertical para as de pé). */
+  --giz-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.28 1.1' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 9 0 0 0 -3.1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  --giz-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1 .28' numOctaves='3' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 9 0 0 0 -3.1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
   position: absolute; left: -3em; right: 0; top: -2.6em;
   font-size: calc(var(--u) * 2.7); font-weight: 300; line-height: 1.2; letter-spacing: .01em;
   display: grid; grid-template-columns: 1.2em 1fr; pointer-events: none;
@@ -77,20 +80,22 @@ body::before {
 .hp-h { grid-column: 1 / -1; display: flex; align-items: center; gap: .6em; white-space: nowrap; }
 /* Largura do traço antes de "as mesmas duas.": faz o texto começar alinhado com o "e" de "Tresvario…"
    (o "e" fica a ~1.55 do tamanho do título à direita do T). */
-.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 2px; margin-left: calc(.6em - 1px); background: var(--rule); }
+.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 4px; margin-left: calc(.6em - 1px); background: var(--rule); mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h); }
 /* Pontas das linhas: somem aos poucos (degradê). */
 .hp-h::after {
   content: ""; flex: 1; height: 8px;
-  background-repeat: no-repeat; background-size: 100% 2px; background-position: 0 3px;
+  background-repeat: no-repeat; background-size: 100% 4px; background-position: 0 2px;
   background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
+  mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
 }
 .hp-v { grid-column: 1; margin-top: calc(-.6em - 1px); display: flex; flex-direction: column; align-items: center; gap: .5em; }
-.hp-v::before { content: ""; width: 2px; height: 3.2em; background: var(--rule); }
+.hp-v::before { content: ""; width: 4px; height: 3.2em; background: var(--rule); mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v); }
 .hp-v span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .hp-v::after {
   content: ""; width: 8px; height: 6.4em;
-  background-repeat: no-repeat; background-size: 2px 100%; background-position: 3px 0;
+  background-repeat: no-repeat; background-size: 4px 100%; background-position: 2px 0;
   background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 45%, transparent 100%);
+  mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v);
 }
 
 /* A frase em texto normal fica só para leitores de tela (a de cima é decorativa). */
@@ -309,15 +314,18 @@ body::before {
   /* A frase "Algumas vidas" deixa de ser vertical: vira uma linha horizontal, e o traço só fica nas pontas (nunca por cima do texto). */
   .hp-v { order: -1; margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
   .hp-v span { writing-mode: horizontal-tb; transform: none; }
-  .hp-v::before { width: 7em; height: 2px; margin-left: calc(.6em - 1px); }
+  /* Degrau: "Algumas vidas" na esquerda e "as mesmas duas" logo abaixo, começando onde a de cima termina.
+     A linha da primeira frase vai só depois do texto; a da segunda vem antes (nasce da esquerda) e depois segue um pouco. */
+  .hp-v::before { display: none; }
   .hp-v::after {
     flex: 1; width: auto; height: 8px;
-    background-size: 100% 2px; background-position: 0 3px;
+    background-size: 100% 4px; background-position: 0 2px;
     background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
+    mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
   }
   .hub-title { font-size: 11.5vw; }
   .hub-head .hub-sub { margin: 2vw -6vw 0 7.1vw; font-size: 4.7vw; text-wrap: balance; }
-  .hp-h::before { width: calc(3.5em + 1px); }
+  .hp-h::before { width: 5.2em; margin-left: 0; background: linear-gradient(to right, transparent 0, var(--rule) 100%); }
   /* Capas empilhadas feito baralho: cada uma inclinada/deslocada pro lado, se sobrepondo.
      A ordem inicial (z-index) é essa aqui; tocar numa capa traz ela pro topo (hub.js cuida disso). */
   .works {
