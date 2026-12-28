@@ -294,14 +294,17 @@ body::before {
   .hub-head { height: auto; align-self: end; display: block; width: 100%; padding-bottom: 0; }
   /* Recuo igual dos dois lados (título centralizado); a curva fica na coluna da esquerda e no topo. */
   .hub-titles { display: block; padding: 18vw 11vw 0; min-height: 62vw; }
-  /* As linhas vão até as bordas da tela, como no computador: a de cima termina à mesma distância da borda
-     que a quina tem da esquerda (3vw); a lateral desce e é cortada pela borda de baixo (.hub com overflow clip). */
-  .hub { overflow: hidden; overflow: clip; }
-  .hub-phrase { font-size: 4.6vw; left: 3vw; right: 3vw; top: 0; height: 200vh; grid-template-rows: auto 1fr; }
+  /* A linha de cima vai até perto da borda direita (mesma margem da quina, 3vw). A lateral desce só até um pouco
+     depois das capas: altura = bloco do título (62vw) + espaço (8vw) + capas (min(46vw,200px) * 4/3 + 30px) + folga (8vw). */
+  .hub-phrase {
+    font-size: 4.6vw; left: 3vw; right: 3vw; top: 0;
+    height: calc(62vw + 8vw + min(46vw, 200px) * 4 / 3 + 30px + 8vw);
+    grid-template-rows: auto 1fr;
+  }
   .hp-v { height: auto; }
   .hp-v::after {
     flex: 1; height: auto;
-    background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 12vh, transparent 75vh);
+    background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 25%, transparent 100%);
   }
   .hub-title { font-size: 11.5vw; }
   .hub-head .hub-sub { margin: 2vw -6vw 0 7.1vw; font-size: 4.7vw; text-wrap: balance; }
