@@ -311,18 +311,19 @@ body::before {
     display: flex; flex-direction: column; gap: 0;
     opacity: .55;   /* linhas e frases mais transparentes, só no celular (o título não entra) */
   }
-  /* Duas frases em degrau, o grupo todo centralizado na página (largura do grupo ~11.7em). Cada frase tem linha dos dois lados:
+  /* Duas frases em degrau, o grupo todo centralizado na página (largura do grupo ~11.45em). Cada frase tem linha dos dois lados:
      a da esquerda nasce da borda (esmaece), a da direita some até a borda. Os dois "as" (o final de vidas e o início de as mesmas) ficam um sobre o outro (5.3em à frente). */
   .hp-v { order: -1; margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
   .hp-v span { writing-mode: horizontal-tb; transform: none; }
   .hp-v::before, .hp-h::before {
     flex: 0 0 auto; height: 4px; margin-left: 0;
-    width: calc((100% - 11.7em) / 2 - .6em);
+    width: calc((100% - 11.45em) / 2 - .6em);
     background: linear-gradient(to right, transparent 0, var(--rule) 100%);
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
   }
-  .hp-h::before { width: calc((100% - 11.7em) / 2 - .6em + 5.3em); }
-  .hp-h { margin-top: -1.2em; }   /* sobe a 2ª frase para a mesma altura da 1ª: os dois "as" caem um sobre o outro */
+  .hp-h::before { width: calc((100% - 11.45em) / 2 - .6em + 5.05em); }
+  .hp-h { margin-top: -.85em; }   /* 2ª frase sobe um pouco: segue em outra linha, mas os dois "as" se encontram no meio das duas */
+  .hp-eco { opacity: .4; }   /* o "as" de "vidas" vira uma sombra atrás do "as" de "as mesmas duas" */
   /* A linha vira uma só: a da esquerda é da 1ª frase, a da direita é da 2ª; as outras duas pontas ficam invisíveis (só ocupam o espaço). */
   .hp-v::after, .hp-h::before { visibility: hidden; }
   .hp-v::after {
