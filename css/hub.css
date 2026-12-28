@@ -322,6 +322,7 @@ body::before {
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
   }
   .hp-h::before { width: calc((100% - 11.7em) / 2 - .6em + 5.3em); }
+  .hp-h { margin-top: -.5em; }   /* sobe a 2ª frase: as duas se misturam, com os dois "as" quase no mesmo ponto */
   .hp-v::after {
     flex: 1; width: auto; height: 8px;
     background-size: 100% 4px; background-position: 0 2px;
