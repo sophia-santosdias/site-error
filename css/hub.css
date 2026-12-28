@@ -70,10 +70,10 @@ body::before {
    Medidas da quina: coluna vertical com 1.2em (centro em .6em); a linha de cima começa nesse centro. */
 .hub-phrase {
   --rule: rgb(255, 255, 255);
-  /* Textura de giz de cera: cada traço é a interseção de duas máscaras: o grão falhado (ruído em estrias, que abre falhas irregulares) e uma faixa
-     grossa feita de 3 riscos quase no mesmo lugar (a linha passada mais de uma vez). A caixa do traço tem 12px de espessura. */
-  --giz-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.18 .8' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 8 0 0 0 -2.9'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12' viewBox='0 0 240 12'%3E%3Cpath d='M-10 5.4 Q 60 4.6 120 5.6 T 250 5.4' fill='none' stroke='white' stroke-width='5.4' stroke-opacity='1' stroke-linecap='round'/%3E%3Cpath d='M-10 6.9 Q 80 7.7 140 6.7 T 250 6.9' fill='none' stroke='white' stroke-width='5' stroke-opacity='1' stroke-linecap='round'/%3E%3Cpath d='M-10 6.0 Q 50 5.2 110 6.2 T 250 6.0' fill='none' stroke='white' stroke-width='5.8' stroke-opacity='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
-  --giz-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .18' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 8 0 0 0 -2.9'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='240' viewBox='0 0 12 240'%3E%3Cpath d='M5.4 -10 Q 4.6 60 5.6 120 T 5.4 250' fill='none' stroke='white' stroke-width='5.4' stroke-opacity='1' stroke-linecap='round'/%3E%3Cpath d='M6.9 -10 Q 7.7 80 6.7 140 T 6.9 250' fill='none' stroke='white' stroke-width='5' stroke-opacity='1' stroke-linecap='round'/%3E%3Cpath d='M6.0 -10 Q 5.2 50 6.2 110 T 6.0 250' fill='none' stroke='white' stroke-width='5.8' stroke-opacity='0.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* Textura de giz de cera: cada traço é a interseção de duas máscaras: o grão do papel (pontilhado fino, com pressão que varia e falhas maiores) e uma faixa
+     reta feita de 3 riscos no mesmo lugar (a linha passada mais de uma vez), de borda áspera. A caixa do traço tem 12px de espessura. */
+  --giz-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' result='f'/%3E%3CfeColorMatrix in='f' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='fg'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='11' result='c'/%3E%3CfeColorMatrix in='c' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='cg'/%3E%3CfeComposite in='fg' in2='cg' operator='arithmetic' k1='0' k2='.75' k3='.55' k4='0'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 11 0 0 0 -5.95'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='16' viewBox='0 0 240 16'%3E%3Cfilter id='r' filterUnits='userSpaceOnUse' x='0' y='0' width='240' height='16'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='5' stitchTiles='stitch' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23r)'%3E%3Cpath d='M-10 8.0 L 250 8.0' fill='none' stroke='white' stroke-width='6.6' stroke-opacity='1'/%3E%3Cpath d='M-10 8.9 L 250 8.9' fill='none' stroke='white' stroke-width='5.8' stroke-opacity='0.9'/%3E%3Cpath d='M-10 7.2 L 250 7.2' fill='none' stroke='white' stroke-width='5.2' stroke-opacity='0.85'/%3E%3C/g%3E%3C/svg%3E");
+  --giz-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='9' result='f'/%3E%3CfeColorMatrix in='f' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='fg'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='2' seed='16' result='c'/%3E%3CfeColorMatrix in='c' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1' result='cg'/%3E%3CfeComposite in='fg' in2='cg' operator='arithmetic' k1='0' k2='.75' k3='.55' k4='0'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 11 0 0 0 -5.95'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='240' viewBox='0 0 16 240'%3E%3Cfilter id='r' filterUnits='userSpaceOnUse' x='0' y='0' width='16' height='240'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='5' stitchTiles='stitch' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='7' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cg filter='url(%23r)'%3E%3Cpath d='M8.0 -10 L 8.0 250' fill='none' stroke='white' stroke-width='6.6' stroke-opacity='1'/%3E%3Cpath d='M8.9 -10 L 8.9 250' fill='none' stroke='white' stroke-width='5.8' stroke-opacity='0.9'/%3E%3Cpath d='M7.2 -10 L 7.2 250' fill='none' stroke='white' stroke-width='5.2' stroke-opacity='0.85'/%3E%3C/g%3E%3C/svg%3E");
   position: absolute; left: -3em; right: 0; top: -2.6em;
   font-size: calc(var(--u) * 2.7); font-weight: 300; line-height: 1.2; letter-spacing: .01em;
   display: grid; grid-template-columns: 1.2em 1fr; pointer-events: none;
@@ -82,19 +82,19 @@ body::before {
 .hp-h { grid-column: 1 / -1; display: flex; align-items: center; gap: .6em; white-space: nowrap; }
 /* Largura do traço antes de "as mesmas duas.": faz o texto começar alinhado com o "e" de "Tresvario…"
    (o "e" fica a ~1.55 do tamanho do título à direita do T). */
-.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 12px; margin-left: calc(.6em - 1px); background: var(--rule); mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h); }
+.hp-h::before { content: ""; flex: 0 0 auto; width: calc(6.5em + 1px); height: 16px; margin-left: calc(.6em - 1px); background: var(--rule); mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h); }
 /* Pontas das linhas: somem aos poucos (degradê). */
 .hp-h::after {
-  content: ""; flex: 1; height: 12px;
+  content: ""; flex: 1; height: 16px;
   background-repeat: no-repeat; background-size: 100% 100%; background-position: 0 0;
   background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
   mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
 }
 .hp-v { grid-column: 1; margin-top: calc(-.6em - 1px); display: flex; flex-direction: column; align-items: center; gap: .5em; }
-.hp-v::before { content: ""; width: 12px; height: 3.2em; background: var(--rule); mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v); }
+.hp-v::before { content: ""; width: 16px; height: 3.2em; background: var(--rule); mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v); }
 .hp-v span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .hp-v::after {
-  content: ""; width: 12px; height: 6.4em;
+  content: ""; width: 16px; height: 6.4em;
   background-repeat: no-repeat; background-size: 100% 100%; background-position: 0 0;
   background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 45%, transparent 100%);
   mask-image: var(--giz-v); -webkit-mask-image: var(--giz-v);
@@ -318,7 +318,7 @@ body::before {
   .hp-v { order: -1; margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
   .hp-v span { writing-mode: horizontal-tb; transform: none; }
   .hp-v::before, .hp-h::before {
-    flex: 0 0 auto; height: 12px; margin-left: 0;
+    flex: 0 0 auto; height: 16px; margin-left: 0;
     width: calc((100% - 11.45em) / 2 - .6em);
     background: linear-gradient(to right, transparent 0, var(--rule) 100%);
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
@@ -331,7 +331,7 @@ body::before {
   .hp-as { transform: translateY(-.3em); }   /* cada "as" anda .3em para o meio: a mesma distância da sua frase */
   .hp-v .hp-eco { opacity: .4; transform: translate(-.1em, .3em); }   /* ".hp-v span" (mais acima) zera o transform: por isso o seletor mais específico */
   .hp-v::after {
-    flex: 1; width: auto; height: 12px;
+    flex: 1; width: auto; height: 16px;
     background-size: 100% 100%; background-position: 0 0;
     background-image: linear-gradient(to right, var(--rule) 0, var(--rule) 50%, transparent 100%);
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
