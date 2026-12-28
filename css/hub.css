@@ -277,6 +277,9 @@ body::before {
     grid-template-rows: auto 1fr;
   }
   .hp-v { height: auto; }
+  /* posição das frases (testada no Inspetor): "as mesmas duas." mais perto da quina; "Algumas vidas," mais abaixo */
+  .hp-h::before { width: calc(3.5em + 1px); }
+  .hp-v::before { height: 4.2em; }
   .hp-v::after {
     flex: 1; height: auto;
     background-image: linear-gradient(to bottom, var(--rule) 0, var(--rule) 20%, transparent 80%); /* só no computador */
