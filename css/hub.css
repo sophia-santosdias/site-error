@@ -322,7 +322,9 @@ body::before {
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
   }
   .hp-h::before { width: calc((100% - 11.7em) / 2 - .6em + 5.3em); }
-  .hp-h { margin-top: -.5em; }   /* sobe a 2ª frase: as duas se misturam, com os dois "as" quase no mesmo ponto */
+  .hp-h { margin-top: -1.2em; }   /* sobe a 2ª frase para a mesma altura da 1ª: os dois "as" caem um sobre o outro */
+  /* A linha vira uma só: a da esquerda é da 1ª frase, a da direita é da 2ª; as outras duas pontas ficam invisíveis (só ocupam o espaço). */
+  .hp-v::after, .hp-h::before { visibility: hidden; }
   .hp-v::after {
     flex: 1; width: auto; height: 8px;
     background-size: 100% 4px; background-position: 0 2px;
