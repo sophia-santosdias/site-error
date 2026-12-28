@@ -327,7 +327,7 @@ body::before {
   .work { --tilt-k: 0; position: absolute; top: 0; left: 50%; width: var(--cw); }
   .work:nth-child(1) { transform: translateX(calc(-50% - 62px)) translateY(12px) rotate(-9deg); z-index: 1; }
   .work:nth-child(2) { transform: translateX(-50%) rotate(4deg); z-index: 2; }
-  .work:nth-child(3) { transform: translateX(calc(-50% + 54px)) translateY(4px) rotate(11deg); z-index: 3; }
+  .work:nth-child(3) { transform: translateX(calc(-50% + 60px)) translateY(4px) rotate(11deg); z-index: 3; }
   .work-soon { font-size: 1rem; }
 }
 
