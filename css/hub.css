@@ -308,20 +308,20 @@ body::before {
      40% da altura das capas: bloco do título (62vw) + espaço (8vw) + 0,4 × altura da capa (var(--cw) * 4/3). */
   .hub-phrase {
     position: fixed; font-size: 4.6vw; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 6vw);   /* fixas no topo da tela, centralizadas, uma frase abaixo da outra */
-    display: flex; flex-direction: column; gap: .7em;
+    display: flex; flex-direction: column; gap: 0;
     opacity: .55;   /* linhas e frases mais transparentes, só no celular (o título não entra) */
   }
-  /* Duas frases em degrau, o grupo todo centralizado na página (largura do grupo ~12.2em). Cada frase tem linha dos dois lados:
-     a da esquerda nasce da borda (esmaece), a da direita some até a borda. A 2ª frase começa onde a 1ª termina (5.9em à frente). */
+  /* Duas frases em degrau, o grupo todo centralizado na página (largura do grupo ~11.7em). Cada frase tem linha dos dois lados:
+     a da esquerda nasce da borda (esmaece), a da direita some até a borda. Os dois "as" (o final de vidas e o início de as mesmas) ficam um sobre o outro (5.3em à frente). */
   .hp-v { order: -1; margin-top: 0; flex-direction: row; gap: .6em; width: 100%; white-space: nowrap; }
   .hp-v span { writing-mode: horizontal-tb; transform: none; }
   .hp-v::before, .hp-h::before {
     flex: 0 0 auto; height: 4px; margin-left: 0;
-    width: calc((100% - 12.2em) / 2 - .6em);
+    width: calc((100% - 11.7em) / 2 - .6em);
     background: linear-gradient(to right, transparent 0, var(--rule) 100%);
     mask-image: var(--giz-h); -webkit-mask-image: var(--giz-h);
   }
-  .hp-h::before { width: calc((100% - 12.2em) / 2 - .6em + 5.9em); }
+  .hp-h::before { width: calc((100% - 11.7em) / 2 - .6em + 5.3em); }
   .hp-v::after {
     flex: 1; width: auto; height: 8px;
     background-size: 100% 4px; background-position: 0 2px;
