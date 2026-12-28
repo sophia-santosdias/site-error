@@ -300,6 +300,7 @@ body::before {
     font-size: 4.6vw; left: 0; right: 0; top: -3vw;   /* quina e ponta da linha mais perto da borda da tela */
     height: calc(3vw + 62vw + 8vw + min(46vw, 200px) * 4 / 3 + 30px + 8vw);
     grid-template-rows: auto 1fr;
+    opacity: .55;   /* linhas e frases mais transparentes, só no celular (o título não entra) */
   }
   .hp-v { height: auto; }
   .hp-v::after {
