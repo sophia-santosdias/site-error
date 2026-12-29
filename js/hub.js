@@ -336,6 +336,12 @@
     });
   });
 
+  // Capas sem link (ex.: Serendipia) também sobem pro topo da pilha ao tocar.
+  Array.prototype.forEach.call(document.querySelectorAll(".work"), function (item) {
+    if (item.querySelector(".work-link")) return;
+    item.addEventListener("pointerdown", function () { trazerParaTopo(item); });
+  });
+
   document.addEventListener("click", function (e) {
     if (current && touchQuery.matches && !panel.contains(e.target) && !current.item.contains(e.target)) close(false);
   });
