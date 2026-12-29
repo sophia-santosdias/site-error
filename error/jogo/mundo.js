@@ -30,7 +30,8 @@ export function criarMundo(fase) {
     grade,
     jogador: null,
     caixas: [],
-    portaAberta: false,
+    portaAberta: false, // porta aberta de vez (botão 'u')
+    portaTemp: false, // porta aberta só enquanto uma caixa pesa num botão 'U'
     venceu: false,
     morreu: false,
     aviso: { texto: '', ticks: 0 },
@@ -74,7 +75,7 @@ function tileSolido(m, c, r) {
   if (c < 0 || c >= m.cols || r < 0 || r >= m.rows) return true;
   const ch = m.grade[r][c];
   if (ch === 'c' || ch === 'm') return true;
-  if (ch === 'D') return !m.portaAberta;
+  if (ch === 'D') return !(m.portaAberta || m.portaTemp);
   return false;
 }
 
@@ -97,7 +98,8 @@ function caixasQueCruzam(m, ret, ignorar) {
 // retângulos do corpo da personagem (e da caixa nas mãos, logo acima da cabeça)
 function retsJogador(j) {
   const rs = [{ x: j.x, y: j.y, w: j.w, h: j.h }];
-  if (j.carregando) rs.push({ x: j.x + j.w / 2 - T / 2, y: j.y - T, w: T, h: T });
+  // a caixa nas mãos bate nas coisas só com a largura do corpo (desenhada mais larga, mas não prende nos cantos de muro)
+  if (j.carregando) rs.push({ x: j.x, y: j.y - T, w: j.w, h: T });
   return rs;
 }
 
@@ -228,28 +230,47 @@ function aviso(m, texto) {
   m.aviso = { texto, ticks: 70 };
 }
 
+// Caixa ao alcance: perto do pé (até ~8 px de folga na frente ou atrás, e até meio bloco de
+// diferença de altura). Primeiro olha pro lado em que a personagem está virada; se não tem
+// nada ali, pega a do outro lado (e vira pra ela).
 function caixaPegavel(m) {
   const j = m.jogador;
   const pePosicao = j.y + j.h;
-  return m.caixas.find((b) => {
-    if (b.carregada) return false;
-    if (Math.abs(b.y + b.h - pePosicao) > 3 * E) return false;
-    const folga = j.dir > 0 ? b.x - (j.x + j.w) : j.x - (b.x + b.w);
-    return folga >= -1 * E && folga <= 3 * E;
-  });
+  const achar = (lado) => {
+    let melhor = null;
+    let menor = Infinity;
+    for (const b of m.caixas) {
+      if (b.carregada) continue;
+      if (Math.abs(b.y + b.h - pePosicao) > 12 * E) continue;
+      const folga = lado > 0 ? b.x - (j.x + j.w) : j.x - (b.x + b.w);
+      if (folga < -3 * E || folga > 8 * E) continue;
+      if (folga < menor) {
+        menor = folga;
+        melhor = b;
+      }
+    }
+    return melhor;
+  };
+  const frente = achar(j.dir);
+  if (frente) return frente;
+  const atras = achar(-j.dir);
+  if (atras) j.dir = -j.dir;
+  return atras;
 }
 
 function pegarOuSoltar(m) {
   const j = m.jogador;
   if (j.carregando) {
     const b = j.carregando;
-    // tenta soltar na frente, no nível do pé; se não der, tenta atrás
-    for (const lado of [j.dir, -j.dir]) {
+    // tenta soltar na frente, no nível do pé; depois na frente um bloco acima (em cima de outra
+    // caixa ou de um degrau); depois atrás, nos dois níveis
+    const semMao = { ...j, carregando: null };
+    for (const [lado, alto] of [[j.dir, 0], [j.dir, 1], [-j.dir, 0], [-j.dir, 1]]) {
       const x = lado > 0 ? j.x + j.w : j.x - b.w;
-      const alvo = { x, y: j.y + j.h - b.h, w: b.w, h: b.h };
+      const alvo = { x, y: j.y + j.h - b.h - alto * T, w: b.w, h: b.h };
       if (tocaTileSolido(m, alvo)) continue;
       if (caixasQueCruzam(m, alvo, b).length) continue;
-      if (retsJogador({ ...j, carregando: null }).some((ret) => cruzam(ret, alvo))) continue;
+      if (retsJogador(semMao).some((ret) => cruzam(ret, alvo))) continue;
       b.x = alvo.x;
       b.y = alvo.y;
       b.vy = 0;
@@ -278,16 +299,38 @@ function posicionarCaixaCarregada(j) {
   j.carregando.y = j.y - T;
 }
 
-export function botaoPressionado(m) {
-  const rets = retsJogador({ ...m.jogador, carregando: null });
+// 'u' = botão que abre a porta de vez (personagem ou caixa).
+// 'U' = botão de peso: só uma caixa o aperta, e a porta fecha de novo quando a caixa sai.
+// Quando a fase tem vários 'U', todos precisam estar apertados ao mesmo tempo.
+export function botaoApertado(m, c, r, comJogador) {
+  const placa = { x: c * T, y: r * T + 12 * E, w: T, h: 4 * E };
+  if (comJogador && retsJogador({ ...m.jogador, carregando: null }).some((ret) => cruzam(ret, placa))) return true;
+  return m.caixas.some((b) => !b.carregada && cruzam(b, placa));
+}
+
+function todosBotoes(m, tipo, comJogador, todos) {
+  let achou = false;
   for (let r = 0; r < m.rows; r++) {
     for (let c = 0; c < m.cols; c++) {
-      if (m.grade[r][c] !== 'u') continue;
-      const placa = { x: c * T, y: r * T + 12 * E, w: T, h: 4 * E };
-      if (rets.some((ret) => cruzam(ret, placa))) return true;
-      if (m.caixas.some((b) => !b.carregada && cruzam(b, placa))) return true;
+      if (m.grade[r][c] !== tipo) continue;
+      const ap = botaoApertado(m, c, r, comJogador);
+      if (todos && !ap) return false;
+      if (!todos && ap) return true;
+      achou = true;
     }
   }
+  return todos ? achou : false;
+}
+
+export const botaoPressionado = (m) => todosBotoes(m, 'u', true, false);
+export const pesoPressionado = (m) => todosBotoes(m, 'U', false, true);
+
+// a porta de peso não fecha com alguém (ou uma caixa) passando por ela
+function algoNaPorta(m) {
+  const rets = [...retsJogador(m.jogador), ...m.caixas.filter((b) => !b.carregada)];
+  for (let r = 0; r < m.rows; r++)
+    for (let c = 0; c < m.cols; c++)
+      if (m.grade[r][c] === 'D' && rets.some((ret) => cruzam(ret, { x: c * T, y: r * T, w: T, h: T }))) return true;
   return false;
 }
 
@@ -348,6 +391,7 @@ export function atualizar(m, entrada) {
   else if (!andar) j.animT = 0;
 
   if (!m.portaAberta && botaoPressionado(m)) m.portaAberta = true;
+  m.portaTemp = pesoPressionado(m) || (m.portaTemp && algoNaPorta(m));
 
   if (tocaAgua(m, { x: j.x, y: j.y, w: j.w, h: j.h }) || j.y > m.rows * T + 32 * E) m.morreu = true;
   else if (naSaida(m)) m.venceu = true;

@@ -90,7 +90,7 @@ export function rasterizar(nome, linhas) {
 
 export async function carregarTodos() {
   const grupos = await Promise.all(
-    ['personagem', 'cenario', 'fundo', 'interface', 'fonte'].map((g) => import(`./sprites/${g}.mjs`)),
+    ['personagem', 'cenario', 'detalhes', 'fundo', 'interface', 'fonte'].map((g) => import(`./sprites/${g}.mjs`)),
   );
   const todos = {};
   const arquivos = {};

@@ -6,7 +6,7 @@
 // A tela do jogo se ajusta ao espaço disponível: a largura e a altura (larg, alt) variam, o
 // mapa fica encostado embaixo e, se a tela for baixa, o que sobra do céu em cima é cortado.
 
-import { T, botaoPressionado } from './mundo.js';
+import { T, botaoPressionado, botaoApertado } from './mundo.js';
 
 const E = T / 16;
 export const LARG = 240 * E; // tamanho mínimo da tela, em pixels do jogo
@@ -89,6 +89,16 @@ export function criarDesenho(A, jogoCtx) {
       const x = (((bx - cam * 0.3) % volta) + volta) % volta - 20 * E;
       ret(g, 't', x, by, (3 + (i % 3)) * E, E);
     }
+    for (const b of f.barcos || []) {
+      const i = imgs.fundo_barco;
+      const x = b.x * E - cam * 0.3 + Math.sin(tick / 150 + b.x) * 8 * E;
+      if (x > -30 * E && x < larg) img(g, 'fundo_barco', x, horizonte + 8 * E - i.height + Math.sin(tick / 40 + b.x) * E);
+    }
+    for (const gv of f.gaivotas || []) {
+      const volta2 = larg + 80 * E;
+      const x = ((((gv.x * E + tick * 0.3 * E - cam * 0.15) % volta2) + volta2) % volta2) - 40 * E;
+      img(g, 'fundo_gaivota_' + (1 + (((tick >> 4) + gv.x) & 1)), x, gv.y * E + Math.sin(tick / 30 + gv.x) * 2 * E);
+    }
     f.arcos.forEach((ax, i) => {
       const x = ax * E - cam * 0.4;
       if (x < -140 * E || x > larg) return;
@@ -128,16 +138,26 @@ export function criarDesenho(A, jogoCtx) {
           if (acima !== '~') img(g, 'agua_topo_' + (1 + (((tick >> 5) + c) & 1)), x, y);
           else img(g, 'agua_miolo', x, y);
         } else if (ch === 'D' && acima !== 'D') {
-          if (!m.portaAberta) img(g, 'porta_fechada', x, y);
+          if (!(m.portaAberta || m.portaTemp)) img(g, 'porta_fechada', x, y);
           else img(g, 'porta_aberta', x, y);
         } else if (ch === 'E' && acima !== 'E') img(g, 'saida', x, y);
       }
+    }
+    // detalhes de cenário em cima do chão (colunas indicadas na fase)
+    for (const d of m.fase.deco || []) {
+      if (d.c < c0 - 1 || d.c > c1 + 1) continue;
+      let rChao = d.r ?? 0; // d.r: linha do piso (para detalhes em cima de um andar de pedra)
+      if (d.r === undefined) while (rChao < m.rows && m.grade[rChao][d.c] !== 'c') rChao++;
+      if (rChao >= m.rows) continue;
+      const i = imgs['deco_' + d.v];
+      img(g, 'deco_' + d.v, d.c * T - cam + (d.dx || 0) * E, rChao * T + dy - i.height);
     }
     // botão (num laço separado: ele é desenhado em cima da calçada)
     const apertado = botaoPressionado(m);
     for (let r = 0; r < m.rows; r++)
       for (let c = c0; c <= c1; c++)
         if (m.grade[r][c] === 'u') img(g, apertado ? 'botao_pressionado' : 'botao_solto', c * T - cam, r * T + dy);
+        else if (m.grade[r][c] === 'U') img(g, botaoApertado(m, c, r, false) ? 'botao_peso_pressionado' : 'botao_peso_solto', c * T - cam, r * T + dy);
   }
 
   function personagem(g, m, cam) {
