@@ -2,7 +2,7 @@
 // - Computador: passar o mouse (ou focar pelo teclado) abre o painel, se a obra tiver sinopse.
 // - Celular: tocar no banner abre o painel (mesmo sem sinopse) e só o botão leva à história.
 // - Efeito de fundo por obra (aparece ao passar o mouse, mesmo sem sinopse): data-rain no <li> faz chover
-//   números binários; data-leaves faz cair folhas ao pôr do sol.
+//   números binários; data-sunset mostra um pôr do sol no mar.
 // O texto vem de <obra>/story.js (indicado em data-story no <li>), a mesma fonte da página da história.
 (function () {
   "use strict";
@@ -28,7 +28,7 @@
       link: link,
       href: link.getAttribute("href"),
       story: item.getAttribute("data-story"),
-      fx: item.hasAttribute("data-rain") ? "rain" : (item.hasAttribute("data-leaves") ? "leaves" : ""),
+      fx: item.hasAttribute("data-rain") ? "rain" : (item.hasAttribute("data-sunset") ? "sunset" : ""),
       title: (img && img.getAttribute("alt")) || "",
       sinopse: []
     };
@@ -59,12 +59,9 @@
   // ---- Efeitos de fundo (canvas transparente, fica atrás do conteúdo; um por vez) ----
   var FONT = 18, STEP_MS = 60, FADE_MS = 600;
   var cols = 0, drops = [], raf = 0, last = 0, stopTimer = 0, rainColor = "rgb(61, 220, 132)";
-  var mode = "";          // "rain", "leaves" ou "" (parado)
+  var glowRGB = "255,138,60", glowA = .55; // cor/opacidade do brilho da capa (--glow), usada na sombra em volta do sol
+  var mode = "";          // "rain", "sunset" ou "" (parado)
   var fxWork = null;      // obra que está com o efeito ligado
-
-  // Folhas de bordo ao pôr do sol: tons de laranja vívido, âmbar e dourado (r,g,b).
-  var PALETTE = ["255,122,24", "255,145,36", "242,95,20", "255,168,50", "230,80,18", "255,135,30"];
-  var leaves = [], lastLeaf = 0;
 
   function resize() {
     canvas.width = window.innerWidth;
@@ -72,9 +69,6 @@
     cols = Math.ceil(canvas.width / FONT);
     drops = [];
     for (var i = 0; i < cols; i++) drops.push(Math.floor(Math.random() * canvas.height / FONT));
-    var n = Math.round(Math.min(40, Math.max(14, canvas.width / 38)));
-    leaves = [];
-    for (var j = 0; j < n; j++) leaves.push(newLeaf(true));
   }
 
   // ---- Chuva de binários ----
@@ -92,122 +86,116 @@
     }
   }
 
-  // ---- Folhas caindo ----
-  // depth: 0 = longe (pequena, lenta, mais apagada), 1 = perto (grande, rápida). Cai levemente para a direita,
-  // balançando, girando e virando de lado (a largura varia com o "flip", como uma folha de verdade).
-  function newLeaf(anywhere) {
-    var depth = Math.random();
-    var size = 10 + depth * 15;
-    return {
-      x: Math.random() * (canvas.width + 300) - 300,
-      y: anywhere ? Math.random() * canvas.height : -size * 2 - Math.random() * canvas.height * .3,
-      size: size,
-      vy: 28 + depth * 62 + Math.random() * 14,
-      drift: 10 + depth * 26,
-      amp: 14 + Math.random() * 26,
-      freq: .6 + Math.random() * .9,
-      phase: Math.random() * 6.28,
-      spin: (Math.random() - .5) * 1.4,
-      rot: Math.random() * 6.28,
-      flip: Math.random() * 6.28,
-      flipSpeed: 1 + Math.random() * 2.2,
-      color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
-      alpha: .4 + depth * .55
-    };
+  // ---- Pôr do sol no mar ----
+  // Só linhas, todas na cor da obra (--accent): o horizonte, o sol descendo até ficar meio
+  // mergulhado e as linhas do mar ondulando, com o reflexo do sol mais forte no meio.
+  var SUNSET_MS = 6000;
+  var sunT0 = 0, sunP = 0;
+  var FAISCAS = 140, faiscaVel = [], faiscaFase = []; // pontas da borda do sol: ritmo e fase de cada uma
+  for (var q = 0; q < FAISCAS; q++) { faiscaVel.push(.7 + Math.random() * 1.6); faiscaFase.push(Math.random() * 6.2832); }
+
+  function horizonY() { return canvas.height * .62; }
+
+  // y da linha k do mar (0 = a mais perto do horizonte) na posição x, no instante sec
+  function waveY(k, n, x, sec) {
+    var t = k / n, hy = horizonY();
+    var base = hy + 8 + t * t * (canvas.height - hy - 12);
+    return base + Math.sin(x * .012 + sec * (.9 + t * .6) + k * 1.9) * (1 + t * 5);
   }
 
-  function drawMapleLeafPath() {
-    ctx.beginPath();
-    ctx.moveTo(0, -1.0);
-    ctx.lineTo(0.18, -0.72);
-    ctx.lineTo(0.38, -0.68);
-    ctx.lineTo(0.28, -0.42);
-    ctx.lineTo(0.64, -0.52);
-    ctx.lineTo(0.58, -0.32);
-    ctx.lineTo(0.92, -0.22);
-    ctx.lineTo(0.62, -0.04);
-    ctx.lineTo(0.72, 0.12);
-    ctx.lineTo(0.42, 0.25);
-    ctx.lineTo(0.60, 0.42);
-    ctx.lineTo(0.22, 0.60);
-    ctx.lineTo(0.04, 0.72);
-    ctx.lineTo(0.06, 1.12);
-    ctx.lineTo(-0.03, 1.12);
-    ctx.lineTo(-0.04, 0.72);
-    ctx.lineTo(-0.22, 0.60);
-    ctx.lineTo(-0.60, 0.42);
-    ctx.lineTo(-0.42, 0.25);
-    ctx.lineTo(-0.72, 0.12);
-    ctx.lineTo(-0.62, -0.04);
-    ctx.lineTo(-0.92, -0.22);
-    ctx.lineTo(-0.58, -0.32);
-    ctx.lineTo(-0.64, -0.52);
-    ctx.lineTo(-0.28, -0.42);
-    ctx.lineTo(-0.38, -0.68);
-    ctx.lineTo(-0.18, -0.72);
-    ctx.closePath();
-  }
+  function drawSunset(sec) {
+    var W = canvas.width, H = canvas.height, hy = horizonY();
+    var e = sunP * sunP * (3 - 2 * sunP);
+    var r = Math.min(W, H) * .085, sx = W * .5;
+    var sy = hy * .45 + (hy + r * .3 - hy * .45) * e;
+    var n = 14, k, t, x;
 
-  function drawMapleLeafVeins() {
-    ctx.beginPath();
-    ctx.moveTo(0, 0.72);
-    ctx.lineTo(0, -0.86);
-    ctx.moveTo(0, 0.45);
-    ctx.lineTo(0.74, -0.18);
-    ctx.moveTo(0, 0.45);
-    ctx.lineTo(-0.74, -0.18);
-    ctx.moveTo(0, 0.05);
-    ctx.lineTo(0.48, -0.45);
-    ctx.moveTo(0, 0.05);
-    ctx.lineTo(-0.48, -0.45);
-    ctx.moveTo(0, 0.58);
-    ctx.lineTo(0.44, 0.36);
-    ctx.moveTo(0, 0.58);
-    ctx.lineTo(-0.44, 0.36);
-  }
-
-  function drawLeaves() {
     ctx.globalCompositeOperation = "source-over";
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (var i = 0; i < leaves.length; i++) {
-      var l = leaves[i];
-      var sx = .25 + .75 * Math.abs(Math.cos(l.flip));
-      ctx.save();
-      ctx.translate(l.x, l.y);
-      ctx.rotate(l.rot + Math.sin(l.phase) * .5);
-      ctx.scale(l.size * sx, l.size);
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = rainColor;
+    ctx.fillStyle = rainColor;
+    ctx.lineCap = "round";
 
-      drawMapleLeafPath();
-      ctx.fillStyle = "rgba(" + l.color + "," + l.alpha + ")";
+    // sol, recortado no horizonte (some atrás do mar)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, hy - 1);
+    ctx.clip();
+
+    // sombra alaranjada só em volta do sol (o mesmo tom do brilho da capa): dá profundidade.
+    // Feita de camadas empilhadas, cada uma maior e mais fraca. O contorno é "faiscado", como a
+    // borda do sol de verdade: muitas pontas finas que acendem e apagam cada uma no seu ritmo
+    // (quanto mais pra fora a camada, mais comprida a ponta).
+    var CAMADAS = 40;
+    ctx.fillStyle = "rgb(" + glowRGB + ")";
+    ctx.globalAlpha = (glowA / CAMADAS) * (1 - .35 * e);
+    for (var j = 0; j < CAMADAS; j++) {
+      var raioJ = r * (.9 + 1.6 * Math.pow(1 - j / CAMADAS, 1.6));
+      var amp = .06 + .26 * (1 - j / CAMADAS);
+      ctx.beginPath();
+      for (var s = 0; s < FAISCAS; s++) {
+        var ponta = Math.sin(sec * faiscaVel[s] + faiscaFase[s] + j * .12);
+        var rr = raioJ * (1 + amp * (ponta * ponta - .3));
+        var ang = s / FAISCAS * 6.2832;
+        var px = sx + Math.cos(ang) * rr, py = sy + Math.sin(ang) * rr;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
       ctx.fill();
+    }
 
-      drawMapleLeafVeins();
-      ctx.lineWidth = .05;
-      ctx.strokeStyle = "rgba(255, 238, 190," + (l.alpha * .5) + ")";
+    // sol: miolo claro (quase branco) que vai pro laranja da obra na borda
+    var disco = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
+    disco.addColorStop(0, "rgb(255, 246, 215)");
+    disco.addColorStop(.55, "rgb(255, 214, 140)");
+    disco.addColorStop(1, rainColor);
+    ctx.fillStyle = disco;
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(sx, sy, r, 0, 6.2832);
+    ctx.fill();
+    ctx.restore();
+
+    // horizonte
+    ctx.globalAlpha = .9;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, hy);
+    ctx.lineTo(W, hy);
+    ctx.stroke();
+
+    // mar: cada linha ondula; o reflexo é um trecho mais forte embaixo do sol
+    for (k = 0; k < n; k++) {
+      t = k / n;
+      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = .38 - .24 * t;
+      ctx.beginPath();
+      for (x = 0; x <= W; x += 8) {
+        if (x === 0) ctx.moveTo(x, waveY(k, n, x, sec)); else ctx.lineTo(x, waveY(k, n, x, sec));
+      }
       ctx.stroke();
 
-      ctx.restore();
+      var half = r * (.6 + t * 1.8) * (.45 + .55 * Math.abs(Math.sin(sec * .5 + k * 2.3)));
+      ctx.lineWidth = 2.5;
+      ctx.globalAlpha = (.95 - .5 * t) * (1 - .4 * e);
+      ctx.beginPath();
+      for (x = sx - half; x <= sx + half; x += 8) {
+        if (x === sx - half) ctx.moveTo(x, waveY(k, n, x, sec)); else ctx.lineTo(x, waveY(k, n, x, sec));
+      }
+      ctx.stroke();
     }
+    ctx.globalAlpha = 1;
   }
 
-  function stepLeaves(t) {
-    var dt = lastLeaf ? Math.min(.05, (t - lastLeaf) / 1000) : 0;
-    lastLeaf = t;
-    for (var i = 0; i < leaves.length; i++) {
-      var l = leaves[i];
-      l.y += l.vy * dt;
-      l.phase += l.freq * dt;
-      l.x += (l.drift + Math.cos(l.phase) * l.amp) * dt;
-      l.rot += l.spin * dt;
-      l.flip += l.flipSpeed * dt;
-      if (l.y > canvas.height + l.size * 2) leaves[i] = newLeaf(false);
-    }
-    drawLeaves();
+  function stepSunset(t) {
+    if (!sunT0) sunT0 = t;
+    sunP = Math.min(1, (t - sunT0) / SUNSET_MS);
+    drawSunset(t / 1000);
   }
 
   function loop(t) {
-    if (mode === "leaves") {
-      stepLeaves(t);
+    if (mode === "sunset") {
+      stepSunset(t);
     } else if (mode === "rain") {
       if (t - last >= STEP_MS) { last = t; step(); }
     } else {
@@ -222,15 +210,15 @@
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     resize();
-    canvas.classList.toggle("is-leaves", kind === "leaves");
+    canvas.classList.toggle("is-sunset", kind === "sunset");
     canvas.classList.add("is-on");
+    sunT0 = 0; sunP = 0;
     if (reduceQuery.matches) {
       // Sem movimento: uma imagem estática.
-      if (kind === "leaves") drawLeaves();
+      if (kind === "sunset") { sunP = .55; drawSunset(0); }
       else for (var i = 0; i < 40; i++) step();
       return;
     }
-    lastLeaf = 0;
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(loop);
   }
@@ -243,7 +231,7 @@
       mode = "";
       ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      canvas.classList.remove("is-leaves");
+      canvas.classList.remove("is-sunset");
     }, FADE_MS);
   }
 
@@ -256,6 +244,8 @@
     }
     var accent = getComputedStyle(w.item).getPropertyValue("--accent").trim();
     if (accent) rainColor = accent;
+    var glow = (getComputedStyle(w.item).getPropertyValue("--glow").match(/[\d.]+/g) || []);
+    if (glow.length >= 3) { glowRGB = glow.slice(0, 3).join(","); glowA = glow.length > 3 ? parseFloat(glow[3]) : 1; }
     var same = fxWork && fxWork.fx === kind;
     fxWork = w;
     if (!same) startFx(kind);

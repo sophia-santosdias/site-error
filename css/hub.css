@@ -229,14 +229,14 @@ body::before {
   .work-soon.em-construcao .work-soon-caminhao-carga { transition-delay: 0s; }
 }
 
-/* Efeito de fundo (chuva de binários no Error, folhas caindo na Espatódea): camada atrás do conteúdo,
-   só aparece enquanto o mouse está sobre o banner. As folhas já têm transparência própria, então ficam mais fortes. */
+/* Efeito de fundo (chuva de binários no Error, pôr do sol no mar na Espatódea): camada atrás do conteúdo,
+   só aparece enquanto o mouse está sobre o banner. O pôr do sol é feito só de linhas, então fica mais forte. */
 .hub-rain {
   position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%;
   pointer-events: none; opacity: 0; transition: opacity .6s ease;
 }
 .hub-rain.is-on { opacity: .55; }
-.hub-rain.is-leaves.is-on { opacity: .9; }
+.hub-rain.is-sunset.is-on { opacity: .9; }
 
 /* Sinopse: painel embaixo da tela, com a cor (--accent) da obra ativa. No computador abre com o mouse (sem botões);
    no celular (sem hover) abre com o toque e mostra o botão de confirmar a leitura. */
