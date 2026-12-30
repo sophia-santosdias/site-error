@@ -117,6 +117,7 @@
       // fase 2: depois do glitch, fade + remove
       setTimeout(function () {
         overlay.classList.add('intro-out');
+        document.dispatchEvent(new Event('intro-fim')); // avisa o site que a tela de erro começou a sumir
         document.body.style.overflow = '';
         overlay.addEventListener('transitionend', function () {
           overlay.classList.add('intro-gone');

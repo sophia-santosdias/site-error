@@ -3318,7 +3318,15 @@
         }
       }
 
-      setTimeout(function () { phase1(0); }, 300);
+      // Se a tela de erro 404 (error/index.html) ainda estiver cobrindo a página, espera ela
+      // começar a sumir (evento "intro-fim") pra digitar; senão a animação acabava por trás dela.
+      var intro = document.getElementById("intro-overlay");
+      var introAtiva = intro && !intro.classList.contains("intro-out") && !intro.classList.contains("intro-gone");
+      if (introAtiva) {
+        document.addEventListener("intro-fim", function () { setTimeout(function () { phase1(0); }, 300); }, { once: true });
+      } else {
+        setTimeout(function () { phase1(0); }, 300);
+      }
     }
 
     if (cfg.sinopse && cfg.sinopse.length) {
