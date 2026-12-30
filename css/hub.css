@@ -299,6 +299,7 @@ body::before {
      do bloco (texto do título + capas) cair no meio da tela. */
   .hub {
     --cw: min(50vw, 215px);   /* largura de cada capa */
+    touch-action: pan-y;   /* deslizar de lado gira as capas (hub.js); rolar na vertical segue normal */
     grid-template-rows: auto auto; row-gap: 8vw; align-content: center; padding: 36px 20px calc(36px + 18vw);
   }
   .hub-head { height: auto; align-self: end; display: block; width: 100%; padding-bottom: 0; }
@@ -349,22 +350,40 @@ body::before {
   }
   .hub-title { font-size: 11.5vw; }
   .hub-head .hub-sub { margin: 2vw -6vw 0 7.1vw; font-size: 4.7vw; text-wrap: balance; }
-  /* Capas empilhadas feito baralho: cada uma inclinada/deslocada pro lado, se sobrepondo.
-     A ordem inicial (z-index) é essa aqui; tocar numa capa traz ela pro topo (hub.js cuida disso). */
+  /* Capas empilhadas feito baralho: a do meio fica na frente e as outras duas ficam atrás dela,
+     uma pra esquerda e outra pra direita. Tocar numa capa de trás troca ela com a da frente (hub.js cuida disso). */
   .works {
     position: relative; display: block; width: 100%; max-width: 320px; margin: 0 auto;
     height: calc(var(--cw) * 4 / 3 + 30px);
   }
-  .work { --tilt-k: 0; position: absolute; top: 0; left: 50%; width: var(--cw); }
-  .work:nth-child(1) { transform: translateX(calc(-50% - 62px)) translateY(12px) rotate(-9deg); z-index: 1; }
-  .work:nth-child(2) { transform: translateX(-50%) rotate(4deg); z-index: 2; }
-  .work:nth-child(3) { transform: translateX(calc(-50% + 60px)) translateY(4px) rotate(11deg); z-index: 3; }
+  .work { --tilt-k: 0; position: absolute; top: 0; left: 50%; width: var(--cw); transition: transform .6s cubic-bezier(.3, .7, .3, 1); }
+  /* Posições (hub.js troca o data-pos ao tocar): esq/dir = atrás, frente = no meio. As regras :nth-child valem
+     só até o JS rodar (o :where() zera a especificidade, pra o data-pos sempre vencer). A capa que estava na
+     frente (.vai-esq / .vai-dir) sai pro lado de onde veio a tocada e desliza pra trás, enquanto a tocada vem pra frente. */
+  .work:where(:nth-child(1)), .work[data-pos="esq"] { transform: translateX(calc(-50% - 62px)) translateY(12px) rotate(-9deg); z-index: 1; }
+  .work:where(:nth-child(2)), .work[data-pos="frente"] { transform: translateX(-50%) rotate(2deg); z-index: 3; }
+  .work:where(:nth-child(3)), .work[data-pos="dir"] { transform: translateX(calc(-50% + 62px)) translateY(12px) rotate(9deg); z-index: 1; }
+  .work.vai-esq { animation: work-vai-esq .6s ease-in-out; }
+  .work.vai-dir { animation: work-vai-dir .6s ease-in-out; }
+  @keyframes work-vai-esq {
+    0%   { transform: translateX(-50%) rotate(2deg); z-index: 4; }
+    40%  { transform: translateX(calc(-50% - 150px)) translateY(-8px) rotate(-19deg); z-index: 4; }
+    41%  { z-index: 1; }
+    100% { transform: translateX(calc(-50% - 62px)) translateY(12px) rotate(-9deg); z-index: 1; }
+  }
+  @keyframes work-vai-dir {
+    0%   { transform: translateX(-50%) rotate(2deg); z-index: 4; }
+    40%  { transform: translateX(calc(-50% + 150px)) translateY(-8px) rotate(19deg); z-index: 4; }
+    41%  { z-index: 1; }
+    100% { transform: translateX(calc(-50% + 62px)) translateY(12px) rotate(9deg); z-index: 1; }
+  }
   .work-soon { font-size: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .synopsis, .hub-rain { transition: none; }
   .work { --tilt-k: 0; transition: none; }
+  .work.vai-esq, .work.vai-dir { animation: none; }
   .work:hover, .work:focus-within { transform: none; }
   .work-cover { transition: none; }
 }

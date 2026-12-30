@@ -292,19 +292,54 @@
   function hoverOn(w) { if (w.sinopse.length) open(w); else setFx(w); }
   function hoverOff(w) { if (current === w) close(false); else if (fxWork === w) setFx(null); }
 
-  // Celular: as capas ficam empilhadas feito baralho (ver .works no hub.css); tocar
-  // numa capa traz ela pro topo da pilha. Não atrapalha o computador: lá elas não
-  // se sobrepõem, então mudar o z-index não muda nada visualmente.
-  // Fica em window porque a capa "Em breve" (sem link, não entra nesse array "works")
-  // também precisa entrar nessa mesma pilha — ver o bloco dela mais abaixo no arquivo.
-  window.pilhaZTopo = window.pilhaZTopo || 10;
-  function trazerParaTopo(item) {
-    window.pilhaZTopo++;
-    item.style.zIndex = window.pilhaZTopo;
+  // Celular: as capas ficam empilhadas feito baralho (ver .works no hub.css): a do meio na
+  // frente, uma atrás à esquerda e outra atrás à direita. Deslizar o dedo de lado na tela gira
+  // as três, uma de cada vez. "posicoes" tem a posição de cada capa, na mesma ordem de "cartas".
+  // Não atrapalha o computador: lá as capas não se sobrepõem, e o data-pos / a animação
+  // só valem no layout do celular.
+  var cartas = Array.prototype.slice.call(document.querySelectorAll(".work"));
+  var posicoes = ["esq", "frente", "dir"];
+  function marcarPilha() {
+    cartas.forEach(function (it, i) { it.setAttribute("data-pos", posicoes[i]); });
+  }
+  cartas.forEach(function (it) {
+    it.addEventListener("animationend", function () { it.classList.remove("vai-esq", "vai-dir"); });
+  });
+  marcarPilha();
+
+  // sentido 1 (dedo pra esquerda): a da direita vem pra frente e a da frente sai pela esquerda.
+  // sentido -1 (dedo pra direita): o contrário. A terceira passa por trás pro outro lado.
+  function girar(sentido) {
+    var f = posicoes.indexOf("frente");
+    var e = posicoes.indexOf("esq");
+    var d = posicoes.indexOf("dir");
+    var frente = cartas[f];
+    var lado = sentido > 0 ? "esq" : "dir"; // pra onde a da frente vai
+    if (sentido > 0) { posicoes[f] = "esq"; posicoes[d] = "frente"; posicoes[e] = "dir"; }
+    else { posicoes[f] = "dir"; posicoes[e] = "frente"; posicoes[d] = "esq"; }
+    if (current) close(false);
+    frente.classList.remove("vai-esq", "vai-dir");
+    void frente.offsetWidth; // reinicia a animação se deslizar de novo logo em seguida
+    frente.classList.add("vai-" + lado);
+    marcarPilha();
   }
 
+  // Deslizar o dedo na horizontal em qualquer lugar da tela (só no layout empilhado).
+  var pilhaQuery = window.matchMedia("(max-width: 860px)");
+  var toqueIni = null;
+  var hubEl = document.querySelector(".hub");
+  hubEl.addEventListener("pointerdown", function (e) {
+    toqueIni = (e.pointerType !== "mouse" && pilhaQuery.matches) ? { x: e.clientX, y: e.clientY } : null;
+  });
+  hubEl.addEventListener("pointerup", function (e) {
+    if (!toqueIni) return;
+    var dx = e.clientX - toqueIni.x, dy = e.clientY - toqueIni.y;
+    toqueIni = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) girar(dx < 0 ? 1 : -1);
+  });
+  hubEl.addEventListener("pointercancel", function () { toqueIni = null; });
+
   works.forEach(function (w) {
-    w.item.addEventListener("pointerdown", function () { trazerParaTopo(w.item); });
     w.item.addEventListener("pointerenter", function (e) {
       if (e.pointerType === "mouse") hoverOn(w);
     });
@@ -324,12 +359,6 @@
       e.preventDefault();
       open(w);
     });
-  });
-
-  // Capas sem link (ex.: Serendipia) também sobem pro topo da pilha ao tocar.
-  Array.prototype.forEach.call(document.querySelectorAll(".work"), function (item) {
-    if (item.querySelector(".work-link")) return;
-    item.addEventListener("pointerdown", function () { trazerParaTopo(item); });
   });
 
   document.addEventListener("click", function (e) {
